@@ -1,0 +1,24 @@
+# Maven
+target/
+*.log
+
+# Maven Wrapper
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+*.iws
+out/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# OS Junk
+.DS_Store
+Thumbs.db
