@@ -1,0 +1,44 @@
+package com.group32.sexual_health_app.models;
+
+import java.util.UUID;
+
+public class User {
+
+    UUID userId;
+    String username;
+    String firstName;
+    String surname;
+    String email;
+    Boolean isGuest = false;
+    Boolean isAdmin = false;
+
+    // Creates a user. Defaults to not admin and not guest.
+    public User(UUID userId, String username, String firstName, String surname, String email){
+        this.userId = userId;
+        this.username = username;
+        this.firstName = firstName;
+        this.surname = surname;
+        this.email = email;
+    }
+
+    // Creates a user specifying guest and admin status.
+    public User(UUID userId, String username, String firstName, String surname, String email, Boolean isAdmin, Boolean isGuest){
+        this.userId = userId;
+        this.username = username;
+        this.firstName = firstName;
+        this.surname = surname;
+        this.email = email;
+        this.isAdmin = isAdmin;
+        this.isGuest = isGuest;
+    }
+
+    // could maybe make a factory for this / have separate class for guest/admin?
+
+
+    // TODO: implement toJSON
+    public String toJSON() {
+        return "";
+    }
+
+
+}
