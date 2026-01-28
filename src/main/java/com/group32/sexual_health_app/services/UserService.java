@@ -1,13 +1,10 @@
-package com.group32.sexual_health_app;
+package com.group32.sexual_health_app.services;
 
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
-
-import javafx.concurrent.Task;
 
 public class UserService {
 

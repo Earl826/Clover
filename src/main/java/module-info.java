@@ -6,4 +6,8 @@ module com.group32.sexual_health_app {
 
     opens com.group32.sexual_health_app to javafx.fxml;
     exports com.group32.sexual_health_app;
+    exports com.group32.sexual_health_app.controllers;
+    opens com.group32.sexual_health_app.controllers to javafx.fxml;
+    exports com.group32.sexual_health_app.services;
+    opens com.group32.sexual_health_app.services to javafx.fxml;
 }
