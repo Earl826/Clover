@@ -14,11 +14,24 @@ import com.group32.sexual_health_app.utils.UserSession;
 
 public class AuthService {
 
-    // TODO: convert into singleton
+    // singleton instance
+    private static AuthService instance;
+
+    public static AuthService getInstance(){
+        if (instance == null){
+            instance = new AuthService();
+        }
+        return instance;
+    }
+
+
+    private AuthService() {}
 
     public static final String PROJECT_URL = "https://wwducduoknthhmhtvauf.supabase.co/rest/v1";
     public static final String AUTH_URL = "https://wwducduoknthhmhtvauf.supabase.co/auth/v1";
     public static final String API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3ZHVjZHVva250aGhtaHR2YXVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzOTAwMDUsImV4cCI6MjA4MDk2NjAwNX0.6eLgQWV6EPcqTUGFU515juvzX0JhqkdHIxYkTha9Bi8";
+
+    private static final String USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
     private final HttpClient client = HttpClient.newHttpClient();
 
 
@@ -39,7 +52,9 @@ public class AuthService {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(AUTH_URL + "/token?grant_type=password"))
                 .header("apikey", API_KEY)
+                .header("Authorization", "Bearer " + API_KEY)
                 .header("Content-Type", "application/json")
+                .header("User-Agent", USER_AGENT)
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString()))
                 .build();
 
@@ -50,7 +65,7 @@ public class AuthService {
                 JsonObject jsonResponse = new Gson().fromJson(response.body(), JsonObject.class);
                 String token = jsonResponse.get("access_token").getAsString();
 
-
+                System.out.println(jsonResponse);
                 // TODO: initialise session by fetching user from the database.
                 //UserSession.initialize(token, new User());
 
@@ -63,6 +78,42 @@ public class AuthService {
         }
 
         return true;
+    }
+
+    public boolean signUp(String email, String password, String firstName, String lastName, Boolean isGuest, Boolean isAdmin){
+
+        JsonObject body = new JsonObject();
+        body.addProperty("email", email);
+        body.addProperty("password", password);
+
+        JsonObject data = new JsonObject();
+        data.addProperty("first_name", firstName);
+        data.addProperty("last_name", lastName);
+        data.addProperty("is_admin", isAdmin);
+        data.addProperty("is_guest", isGuest);
+
+        body.add("data", data);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(AUTH_URL + "/signup"))
+                .header("apikey", API_KEY)
+                .header("Authorization", "Bearer " + API_KEY)
+                .header("Content-Type", "application/json")
+                .header("User-Agent", USER_AGENT)
+                .header("Accept", "*/*")
+                .POST(HttpRequest.BodyPublishers.ofString(new Gson().toJson(body)))
+                .build();
+
+        try{
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            System.out.println(response);
+            System.out.println(response.body());
+            return response.statusCode() == 200;
+        }
+        catch (Exception e){
+            System.out.println("signup failed");
+            return false;
+        }
     }
 
 

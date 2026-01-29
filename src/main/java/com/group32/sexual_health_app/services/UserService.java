@@ -8,15 +8,26 @@ import java.util.concurrent.CompletableFuture;
 
 public class UserService {
 
+    // singleton instance
+    private static UserService instance;
+
+    public static UserService getInstance(){
+        if (instance == null){
+            instance = new UserService();
+        }
+        return instance;
+    }
+
     public static final String PROJECT_URL = "https://wwducduoknthhmhtvauf.supabase.co/rest/v1";
     public static final String API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3ZHVjZHVva250aGhtaHR2YXVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzOTAwMDUsImV4cCI6MjA4MDk2NjAwNX0.6eLgQWV6EPcqTUGFU515juvzX0JhqkdHIxYkTha9Bi8";
 
     private final HttpClient client = HttpClient.newHttpClient();
 
-    public UserService() {
+    private UserService() {
         System.out.println(getUserByEmail("jdoe@example.com").join().body());
     }
 
+    // TODO : use session key instead of anon key
     private HttpRequest.Builder getBaseRequest(String endPoint) {
         return HttpRequest.newBuilder()
                 .uri(URI.create(PROJECT_URL + endPoint))

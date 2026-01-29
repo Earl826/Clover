@@ -7,26 +7,26 @@ public class User {
     UUID userId;
     String username;
     String firstName;
-    String surname;
+    String lastName;
     String email;
     Boolean isGuest = false;
     Boolean isAdmin = false;
 
     // Creates a user. Defaults to not admin and not guest.
-    public User(UUID userId, String username, String firstName, String surname, String email){
+    public User(UUID userId, String username, String firstName, String lastName, String email){
         this.userId = userId;
         this.username = username;
         this.firstName = firstName;
-        this.surname = surname;
+        this.lastName = lastName;
         this.email = email;
     }
 
     // Creates a user specifying guest and admin status.
-    public User(UUID userId, String username, String firstName, String surname, String email, Boolean isAdmin, Boolean isGuest){
+    public User(UUID userId, String username, String firstName, String lastName, String email, Boolean isAdmin, Boolean isGuest){
         this.userId = userId;
         this.username = username;
         this.firstName = firstName;
-        this.surname = surname;
+        this.lastName = lastName;
         this.email = email;
         this.isAdmin = isAdmin;
         this.isGuest = isGuest;

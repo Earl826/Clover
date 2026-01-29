@@ -16,10 +16,11 @@ public class HelloController {
     protected void onHelloButtonClick() {
         welcomeText.setText("Welcome to JavaFX Application!");
         authService.login("e@e.com", "password");
+        authService.signUp("jd@emai.com", "123", "john", "doe", false, true);
     }
 
-    public UserService userService = new UserService();
-    public AuthService authService = new AuthService();
+    public UserService userService = UserService.getInstance();
+    public AuthService authService = AuthService.getInstance();
 
 
 
