@@ -11,7 +11,9 @@
 
     <Label fx:id="welcomeText" />
 
-    <ListView fx:id="tagListView" prefHeight="200.0" />
+    <ListView fx:id="tagListView" prefHeight="300.0" />
+    <Label text="Related Articles" style="-fx-font-weight: bold;" />
+    <ListView fx:id="articleListView" prefHeight="300.0" />
 
     <Button onAction="#onHelloButtonClick" text="Hello!" />
 </VBox>
