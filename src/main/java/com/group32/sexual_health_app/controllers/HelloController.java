@@ -15,8 +15,8 @@ public class HelloController {
     @FXML
     protected void onHelloButtonClick() {
         welcomeText.setText("Welcome to JavaFX Application!");
-        authService.login("e@e.com", "password");
-        authService.signUp("jd@emai.com", "123", "john", "doe", false, true);
+        //authService.login("pxvgfdlwsmscrcyxbl@nespf.com", "password");
+        authService.signUp("1@2.3", "password", "john", "doe", false, true);
     }
 
     public UserService userService = UserService.getInstance();

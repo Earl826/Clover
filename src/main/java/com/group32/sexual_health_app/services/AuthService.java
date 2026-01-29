@@ -71,9 +71,16 @@ public class AuthService {
 
                 return true;
             }
+            else{
+                System.out.println(response.body());
+            }
+
+
+            // TODO : add error handling for specific login errors
 
 
         } catch (IOException | InterruptedException e) {
+            System.out.println(e);
             return false;
         }
 
@@ -86,10 +93,11 @@ public class AuthService {
         body.addProperty("email", email);
         body.addProperty("password", password);
 
+
         JsonObject data = new JsonObject();
         data.addProperty("first_name", firstName);
         data.addProperty("last_name", lastName);
-        data.addProperty("is_admin", isAdmin);
+        data.addProperty("is_ad", isAdmin);
         data.addProperty("is_guest", isGuest);
 
         body.add("data", data);
@@ -104,6 +112,8 @@ public class AuthService {
                 .POST(HttpRequest.BodyPublishers.ofString(new Gson().toJson(body)))
                 .build();
 
+        // TODO : initialise session after sign up
+        // TODO : add proper error handling for different sign up errors
         try{
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             System.out.println(response);

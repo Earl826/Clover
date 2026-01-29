@@ -23,9 +23,7 @@ public class UserService {
 
     private final HttpClient client = HttpClient.newHttpClient();
 
-    private UserService() {
-        System.out.println(getUserByEmail("jdoe@example.com").join().body());
-    }
+    private UserService() {}
 
     // TODO : use session key instead of anon key
     private HttpRequest.Builder getBaseRequest(String endPoint) {
