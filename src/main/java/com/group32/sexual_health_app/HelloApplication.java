@@ -7,6 +7,9 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+// this is the root of the application from the default project set up
+// we can probably just rename and use it
+
 public class HelloApplication extends Application {
     @Override
     public void start(Stage stage) throws IOException {
