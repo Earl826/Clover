@@ -2,32 +2,26 @@ package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.models.Article;
 import com.group32.sexual_health_app.models.Tag;
-import com.group32.sexual_health_app.services.AuthService;
-import com.group32.sexual_health_app.services.UserService;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.Label;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import static javafx.collections.FXCollections.observableArrayList;
 
-// this is just a controller from the initial project setup that ive been testing things in
-// feel free to delete once we have an actual interface set up
-public class HelloController {
-    @FXML
-    private Label welcomeText;
+public class KnowledgeBaseController {
 
-    @FXML
-    private ListView<String> tagListView;
     private List<Article> allArticles = new ArrayList<>();
     private ObservableList<String> filteredArticleTitles = observableArrayList();
-    @FXML
-    private ListView<String> articleListView;
+
+    @FXML private ListView<String> tagListView;
+    @FXML private ListView<String> articleListView;
+    @FXML private Label headerText;
 
     @FXML
-    public void initialize(){
+    public void initialize() {
         Tag stiTestTag = new Tag("STI Testing");
         Tag contraceptionTag = new Tag("Contraception");
         Tag heteroTag = new Tag("Heterosexual");
@@ -47,7 +41,7 @@ public class HelloController {
         tagListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null){
                 System.out.println("Selected tag: " + newValue);
-                welcomeText.setText("Articles for: " + newValue);
+                headerText.setText("Articles for: " + newValue);
             }
         });
 
@@ -72,17 +66,4 @@ public class HelloController {
         filteredArticleTitles.sort(null);
         articleListView.setItems(filteredArticleTitles);
     }
-
-    @FXML
-    protected void onHelloButtonClick() {
-        welcomeText.setText("Welcome to JavaFX Application!");
-        authService.login("e@e.com", "password");
-        authService.signUp("jd@emai.com", "123", "john", "doe", false, true);
-    }
-
-    public UserService userService = UserService.getInstance();
-    public AuthService authService = AuthService.getInstance();
-
-
-
 }

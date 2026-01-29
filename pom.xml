@@ -83,7 +83,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.group32.sexual_health_app/com.group32.sexual_health_app.HelloApplication
+                            <mainClass>com.group32.sexual_health_app/com.group32.sexual_health_app.SexualHealthApp
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
@@ -100,7 +100,7 @@
                 <artifactId>gluonfx-maven-plugin</artifactId>
                 <version>1.0.23</version> <configuration>
                 <target>android</target>
-                <mainClass>com.group32.sexual_health_app.HelloApplication</mainClass> <attachList>
+                <mainClass>com.group32.sexual_health_app.SexualHealthApp</mainClass> <attachList>
                 <list>display</list>
                 <list>storage</list>
                 <list>lifecycle</list>

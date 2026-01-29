@@ -7,15 +7,11 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-// this is the root of the application from the default project set up
-// we can probably just rename and use it
-
-public class HelloApplication extends Application {
+public class SexualHealthApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
         stage.setScene(scene);
         stage.show();
     }
