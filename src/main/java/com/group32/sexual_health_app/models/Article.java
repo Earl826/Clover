@@ -3,6 +3,12 @@ package com.group32.sexual_health_app.models;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a single knowledge base article.
+ * Contains title, author and content (body, image path)
+ * used to display in the ArticleView.
+ */
+
 public class Article {
     private String title;
     private String author;

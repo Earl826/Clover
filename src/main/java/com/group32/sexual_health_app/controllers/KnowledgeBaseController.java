@@ -30,6 +30,12 @@ public class KnowledgeBaseController {
     @FXML private Label headerText;
     @FXML private javafx.scene.layout.VBox filterContainer;
 
+    /**
+     * Initializes the controller.
+     * Sets up the custom CellFactory to render tags as clickable 'pills' as per the lo-fi prototypes
+     * and handles the toggle logic so the user can select multiple filter tags
+     */
+
     @FXML
     public void initialize() {
         setupDummyData();
@@ -95,6 +101,12 @@ public class KnowledgeBaseController {
         });
     }
 
+    /**
+     * Filters the displayed articles based on the currently selected tags.
+     * If no tags are selected, show all. If tags are selected,
+     * show articles that match any of the active tags.
+     */
+
     private void updateArticleList() {
         filteredArticleTitles.clear();
 
@@ -150,6 +162,11 @@ public class KnowledgeBaseController {
 
         updateArticleList();
     }
+
+    /**
+     * Navigates to the article view.
+     * Loads the new FXML and passes the selected article object to the ArticleViewController controller.
+     */
 
     private void openArticleView(Article article) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/article-view.fxml"));

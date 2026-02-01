@@ -18,6 +18,11 @@ public class ArticleViewController {
     @FXML private Label bodyLabel;
     @FXML private ImageView articleImage;
 
+    /**
+     * Receives the Article object from the previous screen (KnowledgeBaseController)
+     * and adds the UI labels and image.
+     */
+
     public void setArticleData(Article article) {
         titleLabel.setText(article.getTitle());
         authorLabel.setText("By " + article.getAuthor());
