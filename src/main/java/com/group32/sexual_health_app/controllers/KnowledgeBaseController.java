@@ -4,9 +4,14 @@ import com.group32.sexual_health_app.models.Article;
 import com.group32.sexual_health_app.models.Tag;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -70,6 +75,24 @@ public class KnowledgeBaseController {
                 updateArticleList();
             }
         });
+
+        articleListView.setOnMouseClicked(event -> {
+            String selectedTitle = articleListView.getSelectionModel().getSelectedItem();
+            if (selectedTitle != null) {
+                Article selectedArticle = allArticles.stream()
+                        .filter(a -> a.getTitle().equals(selectedTitle))
+                        .findFirst()
+                        .orElse(null);
+
+                if (selectedArticle != null) {
+                    try {
+                        openArticleView(selectedArticle);
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
     }
 
     private void updateArticleList() {
@@ -110,16 +133,32 @@ public class KnowledgeBaseController {
         Tag heteroTag = new Tag("Heterosexual");
         Tag clinicInfoTag = new Tag("Clinic Information");
 
-        Article a1 = new Article("How to get tested", "Navigate to the testing hub...");
+        Article a1 = new Article("How to get tested", "Dr. Geronimo Cookies", "Navigate to the testing hub...", null);
         a1.addTag(stiTestTag);
         a1.addTag(clinicInfoTag);
 
-        Article a2 = new Article("Types of Contraception", "There are many options...");
+        Article a2 = new Article("Types of Contraception", "Dr. Jace Meteor", "Lorem ipsum dolor sit amet, consectetur adipiscing elit," +
+                " sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." +
+                " Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia " +
+                "deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim " +
+                "veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat " +
+                "nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.", null);
         a2.addTag(contraceptionTag);
 
         allArticles.addAll(java.util.Arrays.asList(a1, a2));
         tagListView.getItems().addAll("STI Testing", "Contraception", "Heterosexual", "Clinic Information");
 
         updateArticleList();
+    }
+
+    private void openArticleView(Article article) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/article-view.fxml"));
+        javafx.scene.Parent root = loader.load();
+
+        ArticleViewController controller = loader.getController();
+        controller.setArticleData(article);
+
+        Stage stage = (Stage) articleListView.getScene().getWindow();
+        stage.setScene(new Scene(root, 335, 720));
     }
 }

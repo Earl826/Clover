@@ -17,7 +17,7 @@
     </padding>
     <Button text="← Back" onAction="#onBackClicked" style="-fx-background-color: transparent; -fx-text-fill: #00897b; -fx-font-weight: bold;"/>
 
-    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: white;" vbarPolicy="AS_NEEDED">
+    <ScrollPane fitToWidth="true" VBox.vgrow="always" style="-fx-background-color: transparent; -fx-background: white;" vbarPolicy="AS_NEEDED">
         <content>
             <VBox spacing="15.0">
                 <padding>
