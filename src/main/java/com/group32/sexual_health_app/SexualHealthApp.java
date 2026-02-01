@@ -11,8 +11,9 @@ public class SexualHealthApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
+        Scene scene = new Scene(fxmlLoader.load(), 335, 720);
         stage.setScene(scene);
+        stage.setResizable(false);
         stage.show();
     }
 
