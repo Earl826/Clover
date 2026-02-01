@@ -26,7 +26,7 @@
     <VBox fx:id="filterContainer" visible="false" spacing="5.0">
 
         <ListView fx:id="tagListView" orientation="HORIZONTAL" prefHeight="50.0"
-                  style="-fx-background-color: transparent;"/>
+                  style="-fx-background-color: #e0e0e0;"/>
     </VBox>
 
     <Label fx:id="headerText" text="All Articles" textFill="#666666">

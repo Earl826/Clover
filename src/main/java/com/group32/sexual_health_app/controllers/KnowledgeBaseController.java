@@ -6,15 +6,19 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import static javafx.collections.FXCollections.observableArrayList;
 
 public class KnowledgeBaseController {
 
     private List<Article> allArticles = new ArrayList<>();
     private ObservableList<String> filteredArticleTitles = observableArrayList();
+    private Set<String> selectedTags = new HashSet<>();
 
     @FXML private ListView<String> tagListView;
     @FXML private ListView<String> articleListView;
@@ -23,6 +27,84 @@ public class KnowledgeBaseController {
 
     @FXML
     public void initialize() {
+        setupDummyData();
+
+        filterContainer.managedProperty().bind(filterContainer.visibleProperty());
+
+        tagListView.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(String tagName, boolean empty) {
+                super.updateItem(tagName, empty);
+
+                if (empty || tagName == null) {
+                    setText(null);
+                    setStyle(null);
+                } else {
+                    setText(tagName);
+
+                    boolean isActive = selectedTags.contains(tagName);
+
+                    if (isActive) {
+                        setStyle("-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2; -fx-font-weight: bold;");
+                    } else {
+                        setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2;");
+                    }
+                }
+            }
+        });
+
+        tagListView.setOnMouseClicked(event -> {
+            String clickedTag = tagListView.getSelectionModel().getSelectedItem();
+
+            if (clickedTag != null) {
+                if (selectedTags.contains(clickedTag)) {
+                    selectedTags.remove(clickedTag);
+                } else {
+                    selectedTags.add(clickedTag);
+                }
+
+                tagListView.getSelectionModel().clearSelection();
+
+                tagListView.refresh();
+
+                updateArticleList();
+            }
+        });
+    }
+
+    private void updateArticleList() {
+        filteredArticleTitles.clear();
+
+        if (selectedTags.isEmpty()) {
+            headerText.setText("All Articles");
+            for (Article a : allArticles) {
+                filteredArticleTitles.add(a.getTitle());
+            }
+        } else {
+            headerText.setText("Filtered Results");
+            for (Article article : allArticles) {
+                boolean matchFound = false;
+                for (Tag tag : article.getTags()) {
+                    if (selectedTags.contains(tag.getName())) {
+                        matchFound = true;
+                        break;
+                    }
+                }
+                if (matchFound) {
+                    filteredArticleTitles.add(article.getTitle());
+                }
+            }
+        }
+        filteredArticleTitles.sort(null);
+        articleListView.setItems(filteredArticleTitles);
+    }
+
+    @FXML
+    protected void onFilterButtonClick() {
+        filterContainer.setVisible(!filterContainer.isVisible());
+    }
+
+    private void setupDummyData() {
         Tag stiTestTag = new Tag("STI Testing");
         Tag contraceptionTag = new Tag("Contraception");
         Tag heteroTag = new Tag("Heterosexual");
@@ -35,43 +117,9 @@ public class KnowledgeBaseController {
         Article a2 = new Article("Types of Contraception", "There are many options...");
         a2.addTag(contraceptionTag);
 
-        allArticles.addAll(Arrays.asList(a1, a2));
+        allArticles.addAll(java.util.Arrays.asList(a1, a2));
+        tagListView.getItems().addAll("STI Testing", "Contraception", "Heterosexual", "Clinic Information");
 
-        tagListView.getItems().addAll("STI Testing", "Contraception", "Heterosexual", "Clinic information");
-
-        filterContainer.managedProperty().bind(filterContainer.visibleProperty());
-
-        tagListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null){
-                System.out.println("Selected tag: " + newValue);
-                headerText.setText("Articles for: " + newValue);
-            }
-        });
-
-        tagListView.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal != null) {
-                filterArticlesByTag(newVal);
-            }
-        });
-    }
-
-    @FXML
-    protected void onFilterButtonClick() {
-        filterContainer.setVisible(!filterContainer.isVisible());
-    }
-
-    @FXML
-    private void filterArticlesByTag(String tagName) {
-        filteredArticleTitles.clear();
-
-        for (Article article : allArticles) {
-            for (Tag tag : article.getTags()) {
-                if (tag.getName().equals(tagName)) {
-                    filteredArticleTitles.add(article.getTitle());
-                }
-            }
-        }
-        filteredArticleTitles.sort(null);
-        articleListView.setItems(filteredArticleTitles);
+        updateArticleList();
     }
 }
