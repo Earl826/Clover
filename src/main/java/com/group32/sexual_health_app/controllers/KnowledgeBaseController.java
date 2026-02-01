@@ -19,6 +19,7 @@ public class KnowledgeBaseController {
     @FXML private ListView<String> tagListView;
     @FXML private ListView<String> articleListView;
     @FXML private Label headerText;
+    @FXML private javafx.scene.layout.VBox filterContainer;
 
     @FXML
     public void initialize() {
@@ -38,6 +39,8 @@ public class KnowledgeBaseController {
 
         tagListView.getItems().addAll("STI Testing", "Contraception", "Heterosexual", "Clinic information");
 
+        filterContainer.managedProperty().bind(filterContainer.visibleProperty());
+
         tagListView.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null){
                 System.out.println("Selected tag: " + newValue);
@@ -50,6 +53,11 @@ public class KnowledgeBaseController {
                 filterArticlesByTag(newVal);
             }
         });
+    }
+
+    @FXML
+    protected void onFilterButtonClick() {
+        filterContainer.setVisible(!filterContainer.isVisible());
     }
 
     @FXML
