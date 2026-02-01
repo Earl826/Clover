@@ -5,17 +5,23 @@ import java.util.List;
 
 public class Article {
     private String title;
+    private String author;
     private String body;
+    private String imagePath;
     private List<Tag> tags;
 
-    public Article(String title, String body) {
+    public Article(String title, String author, String body, String imagePath) {
         this.title = title;
+        this.author = author;
         this.body = body;
+        this.imagePath = imagePath;
         this.tags = new ArrayList<>();
     }
 
     public String getTitle() {return title;}
+    public String getAuthor() {return author;}
     public String getBody() {return body;}
+    public String getImagePath(){return imagePath;}
     public List<Tag> getTags() {return tags;}
 
     public void addTag(Tag tag) {
