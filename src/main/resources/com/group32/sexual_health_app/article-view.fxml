@@ -21,10 +21,8 @@
         <content>
             <VBox spacing="15.0">
                 <padding>
-                    <Insets top="10" left="5" right="5" bottom="20"/>
+                    <Insets top="10" left="10" right="10" bottom="20"/>
                 </padding>
-
-                <ImageView fx:id="articleImage" fitWidth="300.0" preserveRatio="true"/>
 
                 <Label fx:id="titleLabel" wrapText="true">
                     <font>
@@ -37,6 +35,8 @@
                         <Font name="System Italic" size="14.0"/>
                     </font>
                 </Label>
+
+                <ImageView fx:id="articleImage" fitWidth="300.0" preserveRatio="true"/>
 
                 <Label fx:id="bodyLabel" wrapText="true" style="-fx-line-spacing: 5;">
                     <font>

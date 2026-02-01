@@ -133,7 +133,7 @@ public class KnowledgeBaseController {
         Tag heteroTag = new Tag("Heterosexual");
         Tag clinicInfoTag = new Tag("Clinic Information");
 
-        Article a1 = new Article("How to get tested", "Dr. Geronimo Cookies", "Navigate to the testing hub...", null);
+        Article a1 = new Article("How to get tested", "Dr. Geronimo Cookies", "Navigate to the testing hub...", "/com/group32/sexual_health_app/images/blog-image_obgyn_how-are-stis-tested.png");
         a1.addTag(stiTestTag);
         a1.addTag(clinicInfoTag);
 
