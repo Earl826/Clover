@@ -5,7 +5,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.VBox?>
-<?import com.group32.sexual_health_app.custom_views.NavigationBar?>
+<?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import javafx.scene.text.Font?>
 
 <VBox alignment="TOP_LEFT" spacing="10.0" xmlns:fx="http://javafx.com/fxml"
@@ -38,5 +38,5 @@
 
     <ListView fx:id="articleListView" VBox.vgrow="ALWAYS"
               style="-fx-background-color: transparent;"/>
-    <NavigationBar fx:id="navBarView" />
+    <NavigationBar/>
 </VBox>

@@ -1,13 +1,13 @@
-package com.group32.sexual_health_app.custom_views;
+package com.group32.sexual_health_app.models;
 
 import javafx.scene.control.Button;
 import javafx.scene.layout.HBox;
 
 public class NavigationBar extends HBox {
-    public Button home;
-    public Button kBase;
-    public Button notifs;
-    public Button testHub;
+    private Button home;
+    private Button kBase;
+    private Button notifs;
+    private Button testHub;
 
     public NavigationBar() {
         home = new Button("Home");
