@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.layout.VBox?>
+<?import com.group32.sexual_health_app.custom_views.NavigationBar?>
 
 <VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.group32.sexual_health_app.controllers.KnowledgeBaseController">
@@ -16,4 +17,6 @@
 
     <Label fx:id="headerText" text="Articles" style="-fx-font-weight: bold;"/>
     <ListView fx:id="articleListView" prefHeight="200.0"/>
+
+    <NavigationBar fx:id="navBarView" />
 </VBox>
