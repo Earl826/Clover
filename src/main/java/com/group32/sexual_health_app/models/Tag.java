@@ -1,8 +1,12 @@
 package com.group32.sexual_health_app.models;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.Objects;
 
 public class Tag {
+
+    @SerializedName("tag_name")
     private String name;
 
     public Tag(String name){

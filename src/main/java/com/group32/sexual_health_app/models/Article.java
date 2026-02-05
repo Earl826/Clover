@@ -1,5 +1,7 @@
 package com.group32.sexual_health_app.models;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,12 +12,26 @@ import java.util.List;
  */
 
 public class Article {
+
+    @SerializedName("article_id")
+    private int id;
     private String title;
     private String author;
     private String body;
+
+    @SerializedName("image_path")
     private String imagePath;
+
     private List<Tag> tags;
 
+    public Article(int id, String title, String author, String body, String imagePath) {
+        this.id = id;
+        this.title = title;
+        this.author = author;
+        this.body = body;
+        this.imagePath = imagePath;
+        this.tags = new ArrayList<>();
+    }
     public Article(String title, String author, String body, String imagePath) {
         this.title = title;
         this.author = author;
@@ -23,6 +39,7 @@ public class Article {
         this.imagePath = imagePath;
         this.tags = new ArrayList<>();
     }
+
 
     public String getTitle() {return title;}
     public String getAuthor() {return author;}
