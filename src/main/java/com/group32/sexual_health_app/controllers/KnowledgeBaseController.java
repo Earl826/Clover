@@ -2,6 +2,7 @@ package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.models.Article;
 import com.group32.sexual_health_app.models.Tag;
+import com.group32.sexual_health_app.services.KnowledgeBaseService;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,13 +18,18 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
+
 import static javafx.collections.FXCollections.observableArrayList;
 
 public class KnowledgeBaseController {
 
+
     private List<Article> allArticles = new ArrayList<>();
     private ObservableList<String> filteredArticleTitles = observableArrayList();
     private Set<String> selectedTags = new HashSet<>();
+
+    public KnowledgeBaseService kbService;
 
     @FXML private ListView<String> tagListView;
     @FXML private ListView<String> articleListView;
@@ -37,8 +43,23 @@ public class KnowledgeBaseController {
      */
 
     @FXML
-    public void initialize() {
-        setupDummyData();
+    public void initialize() throws ExecutionException, InterruptedException {
+
+        kbService = KnowledgeBaseService.getInstance();
+
+        allArticles = kbService.getArticles().get();
+        List<Tag> allTags = kbService.getAllTags().get();
+
+        List<String> tagNames = new  ArrayList<>();
+        for (Tag tag : allTags) {
+            tagNames.add(tag.getName());
+        }
+        System.out.println(tagNames);
+        tagListView.getItems().addAll(tagNames);
+
+        updateArticleList();
+
+        //setupDummyData();
 
         filterContainer.managedProperty().bind(filterContainer.visibleProperty());
 
@@ -145,11 +166,11 @@ public class KnowledgeBaseController {
         Tag heteroTag = new Tag("Heterosexual");
         Tag clinicInfoTag = new Tag("Clinic Information");
 
-        Article a1 = new Article("How to get tested", "Dr. Geronimo Cookies", "Navigate to the testing hub...", "/com/group32/sexual_health_app/images/blog-image_obgyn_how-are-stis-tested.png");
+        Article a1 = new Article( "How to get tested", "Dr. Geronimo Cookies", "Navigate to the testing hub...", "/com/group32/sexual_health_app/images/blog-image_obgyn_how-are-stis-tested.png");
         a1.addTag(stiTestTag);
         a1.addTag(clinicInfoTag);
 
-        Article a2 = new Article("Types of Contraception", "Dr. Jace Meteor", "Lorem ipsum dolor sit amet, consectetur adipiscing elit," +
+        Article a2 = new Article( "Types of Contraception", "Dr. Jace Meteor", "Lorem ipsum dolor sit amet, consectetur adipiscing elit," +
                 " sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." +
                 " Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia " +
                 "deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim " +

@@ -1,5 +1,8 @@
 package com.group32.sexual_health_app.services;
 
+import com.google.gson.Gson;
+import javafx.scene.effect.GaussianBlur;
+
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -17,6 +20,8 @@ public class UserService {
         }
         return instance;
     }
+
+    Gson gson = new Gson();
 
     public static final String PROJECT_URL = "https://wwducduoknthhmhtvauf.supabase.co/rest/v1";
     public static final String API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3ZHVjZHVva250aGhtaHR2YXVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzOTAwMDUsImV4cCI6MjA4MDk2NjAwNX0.6eLgQWV6EPcqTUGFU515juvzX0JhqkdHIxYkTha9Bi8";
