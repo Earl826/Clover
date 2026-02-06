@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import com.google.gson.Gson;
+import com.group32.sexual_health_app.models.Tag;
 
 public class KnowledgeBaseService {
 
@@ -44,6 +45,18 @@ public class KnowledgeBaseService {
                     if (response.statusCode() == 200) {
                         Article[] articlesArray = gson.fromJson(response.body(), Article[].class);
                         return Arrays.asList(articlesArray);
+                    }
+                    return new ArrayList<>();
+                });
+    }
+
+    public CompletableFuture<List<Tag>> getAllTags() {
+        HttpRequest request = getBaseRequest("/tag?select=*").GET().build();
+        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                .thenApply(response -> {
+                    if (response.statusCode() == 200) {
+                        Tag[] tagArray = gson.fromJson(response.body(), Tag[].class);
+                        return Arrays.asList(tagArray);
                     }
                     return new ArrayList<>();
                 });
