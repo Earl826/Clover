@@ -51,7 +51,7 @@ public class KnowledgeBaseService {
                     return new ArrayList<Article>();
                 }).exceptionally(ex -> {
                     LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
-                    return new  ArrayList<Article>();
+                    return new  ArrayList<>();
                 });
     }
 
