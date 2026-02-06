@@ -11,13 +11,16 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
-import com.google.gson.Gson;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 import com.group32.sexual_health_app.models.Tag;
 
 public class KnowledgeBaseService {
 
     private  static KnowledgeBaseService instance;
+
+    private static final Logger LOGGER = Logger.getLogger(KnowledgeBaseService.class.getName());
 
     public static KnowledgeBaseService getInstance() {
         if (instance == null){
@@ -27,12 +30,7 @@ public class KnowledgeBaseService {
     }
 
     private KnowledgeBaseService(){
-        try {
-            System.out.println(getArticles().get());
-        }
-        catch(Exception e){
-            e.printStackTrace();
-        }
+        LOGGER.info("Initializing KnowledgeBaseService");
     }
 
     Gson gson = new Gson();
@@ -44,9 +42,16 @@ public class KnowledgeBaseService {
                 .thenApply(response -> {
                     if (response.statusCode() == 200) {
                         Article[] articlesArray = gson.fromJson(response.body(), Article[].class);
+                        LOGGER.info("Retrieved articles from DB: " + articlesArray.length);
                         return Arrays.asList(articlesArray);
                     }
-                    return new ArrayList<>();
+                    else {
+                        LOGGER.warning("Failed to retrieve articles from DB: " + response.statusCode());
+                    }
+                    return new ArrayList<Article>();
+                }).exceptionally(ex -> {
+                    LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
+                    return new  ArrayList<Article>();
                 });
     }
 
@@ -56,9 +61,14 @@ public class KnowledgeBaseService {
                 .thenApply(response -> {
                     if (response.statusCode() == 200) {
                         Tag[] tagArray = gson.fromJson(response.body(), Tag[].class);
+                        LOGGER.info("Retrieved tags from DB: " + tagArray.length);
                         return Arrays.asList(tagArray);
                     }
-                    return new ArrayList<>();
+                    LOGGER.warning("Failed to retrieve tags from DB: " + response.statusCode());
+                    return new ArrayList<Tag>();
+                }).exceptionally(ex -> {
+                   LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
+                   return new ArrayList<>();
                 });
     }
 
