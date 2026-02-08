@@ -2,27 +2,28 @@ package com.group32.sexual_health_app.models;
 
 import com.group32.sexual_health_app.SexualHealthApp;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.io.InputStream;
 
 public class NavigationBar extends HBox {
     private Button home;
     private Button kBase;
     private Button notifs;
     private Button testHub;
+    private final double buttonSize = 30;
 
     public NavigationBar() {
         home = new Button();
-        kBase = new Button("Knowledge base");
-        notifs = new Button("Notifications");
-        testHub = new Button("Testing hub");
+        kBase = new Button();
+        notifs = new Button();
+        testHub = new Button();
         getChildren().addAll(home, kBase, notifs, testHub);
 
         home.setOnAction(e -> goToHome());
@@ -30,9 +31,42 @@ public class NavigationBar extends HBox {
         notifs.setOnAction(e -> goToNotifs());
         testHub.setOnAction(e -> goToTestHub());
 
-        Image homeIcon = new Image(getClass().getResourceAsStream("/com/group32/sexual_health_app/images/home.png"),
-                50, 50, false, false);
-        home.setGraphic(new ImageView(homeIcon));
+        //Image homeIcon = new Image(getClass().getResourceAsStream("/com/group32/sexual_health_app/images/home.png"),
+        //        30, 30, false, false);
+        //home.setGraphic(new ImageView(homeIcon));
+
+        BackgroundImage homeIcon = bgIcon("/com/group32/sexual_health_app/images/home.png");
+        home.setBackground(new Background(homeIcon));
+        home.setPrefSize(buttonSize, buttonSize);
+        BackgroundImage bookIcon = bgIcon("/com/group32/sexual_health_app/images/book.png");
+        kBase.setBackground(new Background(bookIcon));
+        kBase.setPrefSize(buttonSize, buttonSize);
+        BackgroundImage bellIcon = bgIcon("/com/group32/sexual_health_app/images/bell.png");
+        notifs.setBackground(new Background(bellIcon));
+        notifs.setPrefSize(buttonSize, buttonSize);
+        BackgroundImage flaskIcon = bgIcon("/com/group32/sexual_health_app/images/flask.png");
+        testHub.setBackground(new Background(flaskIcon));
+        testHub.setPrefSize(buttonSize, buttonSize);
+
+        setAlignment(Pos.CENTER);
+        setSpacing(50);
+    }
+
+    private BackgroundImage bgIcon(String resource)
+    {
+        BackgroundSize size = new BackgroundSize(
+                50,
+                50,
+                true,
+                true,
+                true,
+                false);
+        BackgroundImage icon = new BackgroundImage(new Image(getClass().getResourceAsStream(resource)),
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundRepeat.NO_REPEAT,
+                BackgroundPosition.CENTER,
+                size);
+        return icon;
     }
 
     private void goToHome() {}
