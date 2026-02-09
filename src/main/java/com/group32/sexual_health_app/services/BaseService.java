@@ -1,5 +1,8 @@
 package com.group32.sexual_health_app.services;
 
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.utils.UserSession;
+
 import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -35,12 +38,21 @@ public abstract class BaseService {
     }
 
     protected HttpRequest.Builder getBaseRequest(String endPoint){
+
+
+        String token = API_KEY;
+        UserSession session = UserSession.getInstance();
+
+        if (session != null && session.getAuthToken() != null){
+            token = session.getAuthToken();
+        }
+
         String url = endPoint.startsWith("http") ? endPoint : PROJECT_URL + endPoint;
 
         return HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
+                .header("Authorization", "Bearer " + token)
                 .header("Accept-Profile", "app");
     }
 
