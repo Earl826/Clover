@@ -48,17 +48,10 @@ public class EditorViewController {
 
         l.setOnMouseClicked(e -> {
             if (!selectedTags.contains(l)) {
-                if (!e.isControlDown()) {
-                    clearSelection();
-                }
                 selectLabel(l);
                 //doSomething();
             } else {
-                if (e.isControlDown()) {
-                    clearSelection(l);
-                } else {
-                    clearSelection();
-                }
+                clearSelection(l);
             }
         });
         tagListView.getChildren().add(l);
@@ -75,21 +68,6 @@ public class EditorViewController {
             selectedTags.remove(label);
         }
     }
-
-    private void clearSelection() {
-
-        for (Label l : selectedTags) {
-            l.setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2;");
-        }
-
-        selectedTags.clear();
-    }
-
-    //public void init(String currentUser)
-    //{
-    //    article = new Article("", currentUser, "", "");
-    //}
-    //public void init(Article toEdit) { article = toEdit; }
 
     public void onFilterButtonClick(ActionEvent actionEvent) { filterContainer.setVisible(!filterContainer.isVisible()); }
 }
