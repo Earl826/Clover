@@ -5,11 +5,9 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.concurrent.CompletableFuture;
+
 import com.google.gson.JsonObject;
 import com.google.gson.Gson;
-import com.group32.sexual_health_app.models.User;
-import com.group32.sexual_health_app.utils.UserSession;
 
 
 public class AuthService {
@@ -87,7 +85,7 @@ public class AuthService {
         return true;
     }
 
-    public boolean signUp(String email, String password, String firstName, String lastName, Boolean isGuest, Boolean isAdmin){
+    public boolean signUp(String email, String password, String username, String firstName, String lastName, String sexuality, String gender, String address, Boolean isGuest, Boolean isAdmin){
 
         JsonObject body = new JsonObject();
         body.addProperty("email", email);
@@ -95,8 +93,12 @@ public class AuthService {
 
 
         JsonObject data = new JsonObject();
+        data.addProperty("username", username);
         data.addProperty("first_name", firstName);
         data.addProperty("last_name", lastName);
+        data.addProperty("sexuality", sexuality);
+        data.addProperty("gender", gender);
+        data.addProperty("address", address);
         data.addProperty("is_ad", isAdmin);
         data.addProperty("is_guest", isGuest);
 
