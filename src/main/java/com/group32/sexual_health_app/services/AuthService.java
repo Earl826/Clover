@@ -6,9 +6,12 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.UUID;
 
 import com.google.gson.JsonObject;
 import com.google.gson.Gson;
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.utils.UserSession;
 
 
 public class AuthService extends BaseService{
@@ -16,7 +19,6 @@ public class AuthService extends BaseService{
     // singleton instance
     private static AuthService instance;
 
-    private static final Logger LOGGER = Logger.getLogger(AuthService.class.getName());
 
     public static AuthService getInstance(){
         if (instance == null){
