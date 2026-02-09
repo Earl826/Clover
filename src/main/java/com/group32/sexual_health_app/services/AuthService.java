@@ -6,11 +6,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Properties;
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import com.google.gson.JsonObject;
 import com.google.gson.Gson;
@@ -23,7 +19,6 @@ public class AuthService extends BaseService{
     // singleton instance
     private static AuthService instance;
 
-    private static final Logger LOGGER = Logger.getLogger(AuthService.class.getName());
 
     public static AuthService getInstance(){
         if (instance == null){
@@ -87,7 +82,7 @@ public class AuthService extends BaseService{
         return true;
     }
 
-    public boolean signUp(String email, String password, String firstName, String lastName, Boolean isGuest, Boolean isAdmin){
+    public boolean signUp(String email, String password, String username, String firstName, String lastName, String sexuality, String gender, String address, Boolean isGuest, Boolean isAdmin){
 
         JsonObject body = new JsonObject();
         body.addProperty("email", email);
@@ -95,8 +90,12 @@ public class AuthService extends BaseService{
 
 
         JsonObject data = new JsonObject();
+        data.addProperty("username", username);
         data.addProperty("first_name", firstName);
         data.addProperty("last_name", lastName);
+        data.addProperty("sexuality", sexuality);
+        data.addProperty("gender", gender);
+        data.addProperty("address", address);
         data.addProperty("is_ad", isAdmin);
         data.addProperty("is_guest", isGuest);
 
