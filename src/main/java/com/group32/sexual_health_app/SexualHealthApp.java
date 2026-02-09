@@ -1,5 +1,7 @@
 package com.group32.sexual_health_app;
 
+import com.group32.sexual_health_app.services.AuthService;
+import com.group32.sexual_health_app.services.UserService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -14,6 +16,9 @@ public class SexualHealthApp extends Application {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
+
+
+        AuthService.getInstance();
     }
 
     public static void main(String[] args) {
