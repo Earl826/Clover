@@ -7,9 +7,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.layout.TilePane?>
 
-
-<?import javafx.scene.control.ListView?>
 <VBox alignment="TOP_LEFT" spacing="10.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.group32.sexual_health_app.controllers.EditorViewController">
    <padding>
@@ -21,12 +20,12 @@
       </font>
    </Label>
    <TextField promptText="Enter article title..." />
-   <Button text="Filters ▼" onAction="#onFilterButtonClick"
+   <Button text="Tags ▼" onAction="#onFilterButtonClick"
            style="-fx-background-color: #e0e0e0; -fx-background-radius: 15;"/>
 
    <VBox fx:id="filterContainer" visible="false" spacing="5.0">
 
-      <ListView fx:id="tagListView" orientation="VERTICAL" prefHeight="50.0"
+      <TilePane fx:id="tagListView" prefHeight="50.0" prefColumns="3"
                 style="-fx-background-color: #e0e0e0;"/>
    </VBox>
    <Label text="Body">
