@@ -1,0 +1,56 @@
+package com.group32.sexual_health_app.services;
+
+import java.io.InputStream;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+public abstract class BaseService {
+
+    protected static final Logger LOGGER = Logger.getLogger(BaseService.class.getName());
+    protected static final HttpClient client = HttpClient.newHttpClient();
+
+    protected static String PROJECT_URL;
+    protected static String API_KEY;
+    protected static String AUTH_URL;
+
+    static {
+        Properties props = new Properties();
+        try (InputStream input = BaseService.class.getResourceAsStream("/config.properties")) {
+            if (input == null) {
+                LOGGER.log(Level.SEVERE, "Unable to find config.properties");
+            } else {
+                props.load(input);
+                PROJECT_URL = props.getProperty("supabase.url");
+                API_KEY = props.getProperty("supabase.key");
+                AUTH_URL = props.getProperty("supabase.auth");
+                LOGGER.info("Configuration loaded successfully.");
+            }
+        } catch (Exception ex) {
+            LOGGER.log(Level.SEVERE, "Error loading configuration", ex);
+        }
+    }
+
+    protected HttpRequest.Builder getBaseRequest(String endPoint){
+        String url = endPoint.startsWith("http") ? endPoint : PROJECT_URL + endPoint;
+
+        return HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .header("apikey", API_KEY)
+                .header("Authorization", "Bearer " + API_KEY)
+                .header("Accept-Profile", "app");
+    }
+
+    protected  HttpRequest.Builder getAuthRequest(String endPoint){
+        String url = endPoint.startsWith("http") ? endPoint : AUTH_URL + endPoint;
+
+        return HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .header("apikey", API_KEY)
+                .header("Authorization", "Bearer " + API_KEY)
+                .header("Accept-Profile", "app");
+    }
+}

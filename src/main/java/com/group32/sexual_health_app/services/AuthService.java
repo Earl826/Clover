@@ -18,7 +18,7 @@ import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.utils.UserSession;
 
 
-public class AuthService {
+public class AuthService extends BaseService{
 
     // singleton instance
     private static AuthService instance;
@@ -32,45 +32,8 @@ public class AuthService {
         return instance;
     }
 
+    private AuthService() {}
 
-    private AuthService() {
-        login("1@2.3", "password");
-    }
-
-    public static String PROJECT_URL;
-    public static String AUTH_URL;
-    public static String API_KEY;
-
-    static {
-        Properties props = new Properties();
-        try (InputStream input = KnowledgeBaseService.class.getResourceAsStream("/config.properties")) {
-            if (input == null) {
-                LOGGER.log(Level.SEVERE, "Sorry, unable to find config.properties");
-                PROJECT_URL = "";
-                API_KEY = "";
-            } else {
-                props.load(input);
-                PROJECT_URL = props.getProperty("supabase.url");
-                API_KEY = props.getProperty("supabase.key");
-                AUTH_URL = props.getProperty("supabase.auth");
-                LOGGER.info("Configuration loaded successfully.");
-            }
-        } catch (Exception ex) {
-            LOGGER.log(Level.SEVERE, "Error loading configuration", ex);
-        }
-    }
-
-    private static final String USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-    private final HttpClient client = HttpClient.newHttpClient();
-
-
-    private HttpRequest.Builder getBaseRequest(String endPoint) {
-        return HttpRequest.newBuilder()
-                .uri(URI.create(PROJECT_URL + endPoint))
-                .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
-                .header("Accept-Profile", "app");
-    }
 
     public boolean login(String email, String password){
 
@@ -78,12 +41,7 @@ public class AuthService {
         body.addProperty("email", email);
         body.addProperty("password", password);
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(AUTH_URL + "/token?grant_type=password"))
-                .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
-                .header("Content-Type", "application/json")
-                .header("User-Agent", USER_AGENT)
+        HttpRequest request = getAuthRequest("/token?grant_type=password")
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString()))
                 .build();
 
@@ -108,7 +66,6 @@ public class AuthService {
                 UserSession.initialize(token, user);
 
                 LOGGER.info("Logged in " + firstName + " " + lastName + ": " + token);
-                //UserSession.initialize(token, new User());
 
                 return true;
             }
@@ -143,13 +100,7 @@ public class AuthService {
 
         body.add("data", data);
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(AUTH_URL + "/signup"))
-                .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
-                .header("Content-Type", "application/json")
-                .header("User-Agent", USER_AGENT)
-                .header("Accept", "*/*")
+        HttpRequest request = getAuthRequest("/signup")
                 .POST(HttpRequest.BodyPublishers.ofString(new Gson().toJson(body)))
                 .build();
 

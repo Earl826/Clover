@@ -19,11 +19,9 @@ import java.util.logging.Logger;
 
 import com.group32.sexual_health_app.models.Tag;
 
-public class KnowledgeBaseService {
+public class KnowledgeBaseService extends BaseService{
 
     private  static KnowledgeBaseService instance;
-
-    private static final Logger LOGGER = Logger.getLogger(KnowledgeBaseService.class.getName());
 
     public static KnowledgeBaseService getInstance() {
         if (instance == null){
@@ -32,29 +30,8 @@ public class KnowledgeBaseService {
         return instance;
     }
 
-    public static String PROJECT_URL;
-    public static String API_KEY;
-
     private KnowledgeBaseService(){
         LOGGER.info("Initializing KnowledgeBaseService");
-    }
-
-    static {
-        Properties props = new Properties();
-        try (InputStream input = KnowledgeBaseService.class.getResourceAsStream("/config.properties")) {
-            if (input == null) {
-                LOGGER.log(Level.SEVERE, "Sorry, unable to find config.properties");
-                PROJECT_URL = "";
-                API_KEY = "";
-            } else {
-                props.load(input);
-                PROJECT_URL = props.getProperty("supabase.url");
-                API_KEY = props.getProperty("supabase.key");
-                LOGGER.info("Configuration loaded successfully.");
-            }
-        } catch (Exception ex) {
-            LOGGER.log(Level.SEVERE, "Error loading configuration", ex);
-        }
     }
 
     Gson gson = new Gson();
@@ -95,19 +72,4 @@ public class KnowledgeBaseService {
                    return new ArrayList<>();
                 });
     }
-
-
-
-    private final HttpClient client = HttpClient.newHttpClient();
-
-    private HttpRequest.Builder getBaseRequest(String endPoint) {
-        return HttpRequest.newBuilder()
-                .uri(URI.create(PROJECT_URL + endPoint))
-                .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
-                .header("Accept-Profile", "app");
-    }
-
-
-
 }
