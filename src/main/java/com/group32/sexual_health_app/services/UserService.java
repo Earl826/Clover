@@ -3,11 +3,15 @@ package com.group32.sexual_health_app.services;
 import com.google.gson.Gson;
 import javafx.scene.effect.GaussianBlur;
 
+import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class UserService {
 
@@ -22,9 +26,28 @@ public class UserService {
     }
 
     Gson gson = new Gson();
+    private static final Logger LOGGER = Logger.getLogger(UserService.class.getName());
 
-    public static final String PROJECT_URL = "https://wwducduoknthhmhtvauf.supabase.co/rest/v1";
-    public static final String API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3ZHVjZHVva250aGhtaHR2YXVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzOTAwMDUsImV4cCI6MjA4MDk2NjAwNX0.6eLgQWV6EPcqTUGFU515juvzX0JhqkdHIxYkTha9Bi8";
+    public static String PROJECT_URL;
+    public static String API_KEY;
+
+    static {
+        Properties props = new Properties();
+        try (InputStream input = KnowledgeBaseService.class.getResourceAsStream("/config.properties")) {
+            if (input == null) {
+                LOGGER.log(Level.SEVERE, "Sorry, unable to find config.properties");
+                PROJECT_URL = "";
+                API_KEY = "";
+            } else {
+                props.load(input);
+                PROJECT_URL = props.getProperty("supabase.url");
+                API_KEY = props.getProperty("supabase.key");
+                LOGGER.info("Configuration loaded successfully.");
+            }
+        } catch (Exception ex) {
+            LOGGER.log(Level.SEVERE, "Error loading configuration", ex);
+        }
+    }
 
     private final HttpClient client = HttpClient.newHttpClient();
 

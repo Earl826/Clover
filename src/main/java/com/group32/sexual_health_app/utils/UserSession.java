@@ -1,8 +1,28 @@
 package com.group32.sexual_health_app.utils;
 
 import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.services.KnowledgeBaseService;
+
+import java.io.InputStream;
+import java.util.Properties;
+import java.util.logging.Level;
 
 public class UserSession {
+
+    private static String ANON_KEY;
+
+    static {
+        Properties props = new Properties();
+        try (InputStream input = KnowledgeBaseService.class.getResourceAsStream("/config.properties")) {
+            if (input == null) {
+                ANON_KEY = "";
+            } else {
+                props.load(input);
+                ANON_KEY = props.getProperty("supabase.key");
+            }
+        } catch (Exception _) {
+        }
+    }
 
     private static UserSession instance;
 
@@ -37,7 +57,12 @@ public class UserSession {
     }
 
     // public getters
-    public String getAuthToken() {return authToken;}
+    public String getAuthToken() {
+        if (authToken == null){
+            return ANON_KEY;
+        }
+        return authToken;
+    }
     public User getUser() {return user;}
 
 }
