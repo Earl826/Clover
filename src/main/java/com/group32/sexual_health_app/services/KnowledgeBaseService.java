@@ -74,4 +74,6 @@ public class KnowledgeBaseService extends BaseService{
                    return new ArrayList<>();
                 });
     }
+
+    //TODO: make save function for
 }
