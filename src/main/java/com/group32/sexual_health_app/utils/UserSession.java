@@ -1,8 +1,14 @@
 package com.group32.sexual_health_app.utils;
 
 import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.services.KnowledgeBaseService;
+
+import java.io.InputStream;
+import java.util.Properties;
+import java.util.logging.Level;
 
 public class UserSession {
+
 
     private static UserSession instance;
 
@@ -17,9 +23,6 @@ public class UserSession {
 
     // gets singleton instance
     public static UserSession getInstance() {
-        if (instance == null) {
-            throw new IllegalStateException("User session not initialised yet");
-        }
         return instance;
     }
 
@@ -37,7 +40,7 @@ public class UserSession {
     }
 
     // public getters
-    public String getAuthToken() {return authToken;}
+    public String getAuthToken() { return authToken;}
     public User getUser() {return user;}
 
 }

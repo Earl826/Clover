@@ -1,21 +1,29 @@
 package com.group32.sexual_health_app.services;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.Properties;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
 import com.google.gson.JsonObject;
 import com.google.gson.Gson;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.utils.UserSession;
 
 
-public class AuthService {
+public class AuthService extends BaseService{
 
     // singleton instance
     private static AuthService instance;
+
+    private static final Logger LOGGER = Logger.getLogger(AuthService.class.getName());
 
     public static AuthService getInstance(){
         if (instance == null){
@@ -24,24 +32,10 @@ public class AuthService {
         return instance;
     }
 
-
-    private AuthService() {}
-
-    public static final String PROJECT_URL = "https://wwducduoknthhmhtvauf.supabase.co/rest/v1";
-    public static final String AUTH_URL = "https://wwducduoknthhmhtvauf.supabase.co/auth/v1";
-    public static final String API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind3ZHVjZHVva250aGhtaHR2YXVmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUzOTAwMDUsImV4cCI6MjA4MDk2NjAwNX0.6eLgQWV6EPcqTUGFU515juvzX0JhqkdHIxYkTha9Bi8";
-
-    private static final String USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
-    private final HttpClient client = HttpClient.newHttpClient();
-
-
-    private HttpRequest.Builder getBaseRequest(String endPoint) {
-        return HttpRequest.newBuilder()
-                .uri(URI.create(PROJECT_URL + endPoint))
-                .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
-                .header("Accept-Profile", "app");
+    private AuthService() {
+        login("1@2.3", "password");
     }
+
 
     public boolean login(String email, String password){
 
@@ -49,12 +43,7 @@ public class AuthService {
         body.addProperty("email", email);
         body.addProperty("password", password);
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(AUTH_URL + "/token?grant_type=password"))
-                .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
-                .header("Content-Type", "application/json")
-                .header("User-Agent", USER_AGENT)
+        HttpRequest request = getAuthRequest("/token?grant_type=password")
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString()))
                 .build();
 
@@ -65,9 +54,20 @@ public class AuthService {
                 JsonObject jsonResponse = new Gson().fromJson(response.body(), JsonObject.class);
                 String token = jsonResponse.get("access_token").getAsString();
 
-                System.out.println(jsonResponse);
-                // TODO: initialise session by fetching user from the database.
-                //UserSession.initialize(token, new User());
+                JsonObject userJson = jsonResponse.getAsJsonObject("user");
+                JsonObject metadata = userJson.getAsJsonObject("user_metadata");
+
+                String firstName = metadata.get("first_name").getAsString();
+                String lastName = metadata.get("last_name").getAsString();
+                Boolean isAdmin = metadata.get("is_ad").getAsBoolean();
+                Boolean isGuest = metadata.get("is_guest").getAsBoolean();
+                UUID id = UUID.fromString(userJson.get("id").getAsString());
+
+                User user = new User(id, "", firstName, lastName, email, isAdmin, isGuest);
+
+                UserSession.initialize(token, user);
+
+                LOGGER.info("Logged in " + firstName + " " + lastName + ": " + token);
 
                 return true;
             }
@@ -102,13 +102,7 @@ public class AuthService {
 
         body.add("data", data);
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(AUTH_URL + "/signup"))
-                .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
-                .header("Content-Type", "application/json")
-                .header("User-Agent", USER_AGENT)
-                .header("Accept", "*/*")
+        HttpRequest request = getAuthRequest("/signup")
                 .POST(HttpRequest.BodyPublishers.ofString(new Gson().toJson(body)))
                 .build();
 
