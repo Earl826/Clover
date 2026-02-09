@@ -7,6 +7,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Properties;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -32,7 +33,9 @@ public class AuthService {
     }
 
 
-    private AuthService() {}
+    private AuthService() {
+        login("1@2.3", "password");
+    }
 
     public static String PROJECT_URL;
     public static String AUTH_URL;
@@ -91,8 +94,20 @@ public class AuthService {
                 JsonObject jsonResponse = new Gson().fromJson(response.body(), JsonObject.class);
                 String token = jsonResponse.get("access_token").getAsString();
 
-                System.out.println(jsonResponse);
-                // TODO: initialise session by fetching user from the database.
+                JsonObject userJson = jsonResponse.getAsJsonObject("user");
+                JsonObject metadata = userJson.getAsJsonObject("user_metadata");
+
+                String firstName = metadata.get("first_name").getAsString();
+                String lastName = metadata.get("last_name").getAsString();
+                Boolean isAdmin = metadata.get("is_ad").getAsBoolean();
+                Boolean isGuest = metadata.get("is_guest").getAsBoolean();
+                UUID id = UUID.fromString(userJson.get("id").getAsString());
+
+                User user = new User(id, "", firstName, lastName, email, isAdmin, isGuest);
+
+                UserSession.initialize(token, user);
+
+                LOGGER.info("Logged in " + firstName + " " + lastName + ": " + token);
                 //UserSession.initialize(token, new User());
 
                 return true;
