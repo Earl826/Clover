@@ -51,10 +51,8 @@ public class Article {
     public String getBody() {return body;}
     public String getImagePath(){return imagePath;}
     public List<Tag> getTags() {return tags;}
-    public boolean isDraft(){
-        return isDraft;
-    }
-    public void setDraft(boolean b) { isDraft = b; }
+    public boolean isDraft(){return isDraft;}
+    public Integer getID() {return id;}
 
     public void addTag(Tag tag) {
         if (!tags.contains(tag)) {

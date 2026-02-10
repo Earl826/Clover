@@ -23,6 +23,7 @@ import java.util.*;
 import java.util.concurrent.ExecutionException;
 
 public class EditorViewController {
+    private Integer id;
     private String author;
     private StringProperty title;
     private StringProperty body;
@@ -64,6 +65,8 @@ public class EditorViewController {
         for (Tag tag : a.getTags()) {
             selectLabel(tagLabels.get(tag.getName()));
         }
+        author = a.getAuthor();
+        id = a.getID();
     }
 
     private void addTileNode(String text) {
@@ -103,14 +106,23 @@ public class EditorViewController {
 
     @FXML
     public void onSaveDraftButtonClick(ActionEvent actionEvent) {
-        Article article = new Article(title.getValue(), author, body.getValue(), "", true);
-        article.setDraft(true);
+        Article article;
+        if (id != null) {
+            article = new Article(id, title.getValue(), author, body.getValue(), "", true);
+        } else {
+            article = new Article(title.getValue(), author, body.getValue(), "", true);
+        }
         kbService.upsertArticle(article);
     }
 
     @FXML
     public void onPublishButtonClick(ActionEvent actionEvent) {
-        Article article = new Article(title.getValue(), author, body.getValue(), "", false);
+        Article article;
+        if (id != null) {
+            article = new Article(id, title.getValue(), author, body.getValue(), "", true);
+        } else {
+            article = new Article(title.getValue(), author, body.getValue(), "", true);
+        }
         kbService.upsertArticle(article);
     }
 
