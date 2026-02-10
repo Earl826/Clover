@@ -105,8 +105,9 @@ public class KnowledgeBaseController {
         articleListView.setOnMouseClicked(event -> {
             String selectedTitle = articleListView.getSelectionModel().getSelectedItem();
             if (selectedTitle != null) {
+                String realTitle = selectedTitle.replace(" (DRAFT)", "");
                 Article selectedArticle = allArticles.stream()
-                        .filter(a -> a.getTitle().equals(selectedTitle))
+                        .filter(a -> a.getTitle().equals(realTitle))
                         .findFirst()
                         .orElse(null);
 
@@ -156,7 +157,11 @@ public class KnowledgeBaseController {
             }
 
             if (matchFound) {
-                filteredArticleTitles.add(article.getTitle());
+                String displayTitle = article.getTitle();
+                if (article.isDraft()) {
+                    displayTitle += " (DRAFT)";
+                }
+                filteredArticleTitles.add(displayTitle);
             }
         }
         filteredArticleTitles.sort(null);
