@@ -15,9 +15,9 @@ public class WelcomeController {
 
         if (currentUser != null) {
             if (currentUser.isGuest()) {
-                welcomeLabel.setText("Welcome Guest");
+                welcomeLabel.setText("Welcome, Guest");
             } else {
-                welcomeLabel.setText("Welcome " + currentUser.getFirstName());
+                welcomeLabel.setText("Welcome, " + currentUser.getFirstName());
             }
         }
     }
