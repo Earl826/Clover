@@ -36,6 +36,8 @@ public class User {
         return firstName;
     }
 
+    public String getFullName() { return (firstName + " " + lastName); }
+
     public boolean isGuest(){
         return isGuest != null && isGuest;
     }

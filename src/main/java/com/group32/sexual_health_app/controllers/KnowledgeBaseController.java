@@ -1,5 +1,6 @@
 package com.group32.sexual_health_app.controllers;
 
+import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Article;
 import com.group32.sexual_health_app.models.Tag;
 import com.group32.sexual_health_app.models.User;
@@ -212,18 +213,36 @@ public class KnowledgeBaseController {
      */
 
     private void openArticleView(Article article) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/article-view.fxml"));
-        javafx.scene.Parent root = loader.load();
+        if (article.isDraft()) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/editor-view.fxml"));
+            javafx.scene.Parent root = loader.load();
 
-        ArticleViewController controller = loader.getController();
-        controller.setArticleData(article);
+            EditorViewController controller = loader.getController();
+            controller.setDraft(article);
 
-        Stage stage = (Stage) articleListView.getScene().getWindow();
-        stage.setScene(new Scene(root, 335, 720));
+            Stage stage = (Stage) articleListView.getScene().getWindow();
+            stage.setScene(new Scene(root, 335, 720));
+        }
+        else {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/article-view.fxml"));
+            javafx.scene.Parent root = loader.load();
+
+            ArticleViewController controller = loader.getController();
+            controller.setArticleData(article);
+
+            Stage stage = (Stage) articleListView.getScene().getWindow();
+            stage.setScene(new Scene(root, 335, 720));
+        }
     }
 
     @FXML
     public void onCreateArticleClicked() {
-        System.out.println("Create it then");
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("editor-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ((Stage) createArticleBtn.getScene().getWindow()).setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

@@ -52,6 +52,7 @@ public class Article {
     public boolean isDraft(){
         return isDraft;
     }
+    public void setDraft(boolean b) { isDraft = b; }
 
     public void addTag(Tag tag) {
         if (!tags.contains(tag)) {

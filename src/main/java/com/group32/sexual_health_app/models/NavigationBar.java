@@ -6,7 +6,6 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
@@ -48,7 +47,7 @@ public class NavigationBar extends HBox {
         testHub.setBackground(new Background(flaskIcon));
         testHub.setPrefSize(buttonSize, buttonSize);
 
-        setAlignment(Pos.CENTER);
+        setAlignment(Pos.BOTTOM_CENTER);
         setSpacing(50);
         this.setStyle("-fx-background-color: #004D4F; -fx-padding: 10;");
     }
