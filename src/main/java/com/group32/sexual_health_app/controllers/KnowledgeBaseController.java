@@ -212,4 +212,9 @@ public class KnowledgeBaseController {
         Stage stage = (Stage) articleListView.getScene().getWindow();
         stage.setScene(new Scene(root, 335, 720));
     }
+
+    @FXML
+    public void onCreateArticleClicked() {
+        System.out.println("Create it then");
+    }
 }
