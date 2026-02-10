@@ -1,19 +1,16 @@
 package com.group32.sexual_health_app.services;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.group32.sexual_health_app.models.Article;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URI;
-import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -76,4 +73,23 @@ public class KnowledgeBaseService extends BaseService{
     }
 
     //TODO: make save function for
+
+    public void upsertArticle(Article a) throws ExecutionException, InterruptedException {
+        String body = gson.toJson(a);
+        JsonObject article_data = new JsonObject();
+        article_data.add("article_data", gson.fromJson(body, JsonObject.class));
+
+        try{
+            HttpRequest request = getBaseRequest("/rpc/upsert_article")
+                    .POST(HttpRequest.BodyPublishers.ofString(article_data.toString()))
+                    .build();
+
+            HttpResponse<String> response = client.sendAsync(request, HttpResponse.BodyHandlers.ofString()).get();
+            LOGGER.info("Upserted article: " + response.body());
+        }
+        catch(Exception e){
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+        }
+
+    }
 }

@@ -16,9 +16,6 @@ public class SexualHealthApp extends Application {
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
-
-
-        AuthService.getInstance();
     }
 
     public static void main(String[] args) {

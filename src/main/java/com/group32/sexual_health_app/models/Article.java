@@ -14,7 +14,7 @@ import java.util.List;
 public class Article {
 
     @SerializedName("article_id")
-    private int id;
+    private Integer id;
     private String title;
     private String author;
     private String body;
@@ -24,20 +24,25 @@ public class Article {
 
     private List<Tag> tags;
 
-    public Article(int id, String title, String author, String body, String imagePath) {
+    @SerializedName("is_draft")
+    private Boolean isDraft = false;
+
+    public Article(int id, String title, String author, String body, String imagePath, Boolean isDraft) {
         this.id = id;
         this.title = title;
         this.author = author;
         this.body = body;
         this.imagePath = imagePath;
         this.tags = new ArrayList<>();
+        this.isDraft = isDraft;
     }
-    public Article(String title, String author, String body, String imagePath) {
+    public Article(String title, String author, String body, String imagePath, Boolean isDraft) {
         this.title = title;
         this.author = author;
         this.body = body;
         this.imagePath = imagePath;
         this.tags = new ArrayList<>();
+        this.isDraft = isDraft;
     }
 
 
