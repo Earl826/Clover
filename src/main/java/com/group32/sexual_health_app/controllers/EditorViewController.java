@@ -11,16 +11,15 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.TilePane;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+
+import java.util.*;
 import java.util.concurrent.ExecutionException;
 
 public class EditorViewController {
-    private Article article;
     private StringProperty title;
     private StringProperty body;
     public KnowledgeBaseService kbService;
+    private Dictionary<String, Label> tagLabels;
     private Set<Label> selectedTags = new HashSet<>();
 
     @FXML private TilePane tagListView;
@@ -30,6 +29,7 @@ public class EditorViewController {
 
     @FXML
     public void initialize() throws ExecutionException, InterruptedException {
+        tagLabels = new Hashtable<>();
         kbService = KnowledgeBaseService.getInstance();
 
         List<Tag> allTags = kbService.getAllTags().get();
@@ -47,8 +47,17 @@ public class EditorViewController {
         body.bind(bodyField.textProperty());
     }
 
+    public void setDraft(Article a) {
+        titleField.setText(a.getTitle());
+        bodyField.setText(a.getBody());
+        for (Tag tag : a.getTags()) {
+            selectLabel(tagLabels.get(tag.getName()));
+        }
+    }
+
     private void addTileNode(String text) {
         Label l = new Label(text);
+        tagLabels.put(text, l);
         l.setPrefHeight(50);
         l.setMinWidth(75);
 
@@ -81,7 +90,7 @@ public class EditorViewController {
     public void onFilterButtonClick(ActionEvent actionEvent) { filterContainer.setVisible(!filterContainer.isVisible()); }
 
     public void onSaveDraftButtonClick(ActionEvent actionEvent) {
-        article = new Article(title.getValue(), "hmm", body.getValue(), "");
+        Article article = new Article(title.getValue(), "hmm", body.getValue(), "");
         System.out.println(title.getValue());
     }
 }
