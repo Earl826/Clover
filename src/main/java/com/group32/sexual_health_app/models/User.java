@@ -32,6 +32,22 @@ public class User {
         this.isGuest = isGuest;
     }
 
+    public String getFirstName(){
+        return firstName;
+    }
+
+    public boolean isGuest(){
+        return isGuest != null && isGuest;
+    }
+
+    public String getUsername(){
+        return username;
+    }
+
+    public boolean isAdmin(){
+        return isAdmin != null && isAdmin;
+    }
+
     // could maybe make a factory for this / have separate class for guest/admin?
 
 

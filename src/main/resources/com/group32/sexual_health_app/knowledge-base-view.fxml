@@ -8,7 +8,7 @@
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import javafx.scene.text.Font?>
 
-<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.HBox?>
 <VBox alignment="TOP_LEFT" spacing="10.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.group32.sexual_health_app.controllers.KnowledgeBaseController">
 
@@ -22,8 +22,13 @@
         </font>
     </Label>
 
-    <Button text="Filter Topics ▼" onAction="#onFilterButtonClick"
-            style="-fx-background-color: #e0e0e0; -fx-background-radius: 15;"/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Filter Topics ▼" onAction="#onFilterButtonClick"
+                style="-fx-background-color: #e0e0e0; -fx-background-radius: 15;"/>
+
+        <Button fx:id="createArticleBtn" text="+ Create Article" onAction="#onCreateArticleClicked"
+                style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 15; -fx-font-weight: bold;"/>
+    </HBox>
 
     <VBox fx:id="filterContainer" visible="false" spacing="5.0">
 
