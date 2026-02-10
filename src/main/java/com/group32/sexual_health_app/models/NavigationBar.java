@@ -50,6 +50,7 @@ public class NavigationBar extends HBox {
 
         setAlignment(Pos.CENTER);
         setSpacing(50);
+        this.setStyle("-fx-background-color: #004D4F; -fx-padding: 10;");
     }
 
     private BackgroundImage bgIcon(String resource)
