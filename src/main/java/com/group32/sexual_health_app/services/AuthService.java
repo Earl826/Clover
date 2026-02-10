@@ -27,9 +27,7 @@ public class AuthService extends BaseService{
         return instance;
     }
 
-    private AuthService() {
-        login("1@2.3", "password");
-    }
+    private AuthService() {}
 
 
     public boolean login(String email, String password){
