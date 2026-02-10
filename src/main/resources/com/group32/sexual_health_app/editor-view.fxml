@@ -11,6 +11,7 @@
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import javafx.scene.layout.BorderPane?>
 
+<?import javafx.scene.control.TextArea?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.group32.sexual_health_app.controllers.EditorViewController"
             prefWidth="335.0" prefHeight="720.0">
@@ -42,8 +43,8 @@
                <Font name="System Bold" size="12.0" />
             </font>
          </Label>
-         <TextField alignment="TOP_LEFT" promptText="Insert text here..." style="-fx-pref-height: 300;"
-                    fx:id="bodyField"/>
+         <TextArea promptText="Insert text here..." style="-fx-pref-height: 300;"
+                   fx:id="bodyField"/>
          <HBox prefHeight="100.0" prefWidth="200.0">
             <Button mnemonicParsing="false" text="Save draft" onAction="#onSaveDraftButtonClick"/>
             <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick"/>

@@ -14,6 +14,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
@@ -34,7 +35,7 @@ public class EditorViewController {
     @FXML private TilePane tagListView;
     @FXML private javafx.scene.layout.VBox filterContainer;
     @FXML private TextField titleField;
-    @FXML private TextField bodyField;
+    @FXML private TextArea bodyField;
 
     @FXML
     public void initialize() throws ExecutionException, InterruptedException {
