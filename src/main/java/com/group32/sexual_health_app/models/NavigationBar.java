@@ -69,7 +69,15 @@ public class NavigationBar extends HBox {
         return icon;
     }
 
-    private void goToHome() {}
+    private void goToHome() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("welcome-page-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ((Stage) kBase.getScene().getWindow()).setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     private void goToKBase() {
         try {
