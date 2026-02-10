@@ -2,11 +2,14 @@ package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.models.Article;
 import com.group32.sexual_health_app.models.Tag;
+import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.KnowledgeBaseService;
+import com.group32.sexual_health_app.utils.UserSession;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -34,6 +37,7 @@ public class KnowledgeBaseController {
     @FXML private ListView<String> articleListView;
     @FXML private Label headerText;
     @FXML private javafx.scene.layout.VBox filterContainer;
+    @FXML private Button createArticleBtn;
 
     /**
      * Initializes the controller.
@@ -120,6 +124,11 @@ public class KnowledgeBaseController {
                 }
             }
         });
+
+        User currentUser = UserSession.getInstance().getUser();
+        boolean isAdmin = (currentUser != null && currentUser.isAdmin());
+        createArticleBtn.setVisible(isAdmin);
+        createArticleBtn.setManaged(isAdmin);
     }
 
     /**
@@ -211,5 +220,10 @@ public class KnowledgeBaseController {
 
         Stage stage = (Stage) articleListView.getScene().getWindow();
         stage.setScene(new Scene(root, 335, 720));
+    }
+
+    @FXML
+    public void onCreateArticleClicked() {
+        System.out.println("Create it then");
     }
 }
