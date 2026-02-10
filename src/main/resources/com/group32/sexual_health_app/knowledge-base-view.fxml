@@ -8,6 +8,7 @@
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import javafx.scene.text.Font?>
 
+<?import javafx.scene.layout.Region?>
 <VBox alignment="TOP_LEFT" spacing="10.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.group32.sexual_health_app.controllers.KnowledgeBaseController">
 

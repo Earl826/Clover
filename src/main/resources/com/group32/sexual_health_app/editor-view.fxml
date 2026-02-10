@@ -9,8 +9,11 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.layout.TilePane?>
 
+<?import com.group32.sexual_health_app.models.NavigationBar?>
+<?import javafx.scene.layout.Region?>
 <VBox alignment="TOP_LEFT" spacing="10.0" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.group32.sexual_health_app.controllers.EditorViewController">
+      fx:controller="com.group32.sexual_health_app.controllers.EditorViewController"
+      prefWidth="335.0" prefHeight="720.0">
    <padding>
       <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
    </padding>
@@ -19,7 +22,8 @@
          <Font name="System Bold" size="12.0" />
       </font>
    </Label>
-   <TextField promptText="Enter article title..." />
+   <TextField promptText="Enter article title..."
+              fx:id="titleField"/>
    <Button text="Tags ▼" onAction="#onFilterButtonClick"
            style="-fx-background-color: #e0e0e0; -fx-background-radius: 15;"/>
 
@@ -33,9 +37,12 @@
          <Font name="System Bold" size="12.0" />
       </font>
    </Label>
-   <TextField alignment="TOP_LEFT" promptText="Insert text here..." style="-fx-pref-height: 200;" />
+   <TextField alignment="TOP_LEFT" promptText="Insert text here..." style="-fx-pref-height: 200;"
+              fx:id="bodyField"/>
    <HBox prefHeight="100.0" prefWidth="200.0">
-      <Button mnemonicParsing="false" text="Save draft" />
+      <Button mnemonicParsing="false" text="Save draft" onAction="#onSaveDraftButtonClick"/>
       <Button mnemonicParsing="false" text="Publish" />
    </HBox>
+   <Region VBox.vgrow="ALWAYS"/>
+   <NavigationBar/>
 </VBox>

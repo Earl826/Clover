@@ -47,7 +47,7 @@ public class NavigationBar extends HBox {
         testHub.setBackground(new Background(flaskIcon));
         testHub.setPrefSize(buttonSize, buttonSize);
 
-        setAlignment(Pos.CENTER);
+        setAlignment(Pos.BOTTOM_CENTER);
         setSpacing(50);
     }
 
