@@ -113,6 +113,14 @@ public class EditorViewController {
             article = new Article(title.getValue(), author, body.getValue(), "", true);
         }
         kbService.upsertArticle(article);
+
+        try{
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            Stage stage = (Stage) titleField.getScene().getWindow();
+            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @FXML
@@ -124,6 +132,7 @@ public class EditorViewController {
             article = new Article(title.getValue(), author, body.getValue(), "", false);
         }
         kbService.upsertArticle(article);
+
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
             Stage stage = (Stage) titleField.getScene().getWindow();
