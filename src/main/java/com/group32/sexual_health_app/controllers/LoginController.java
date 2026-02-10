@@ -89,7 +89,7 @@ public class LoginController {
 
     private void navigateToMain() {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("welcome-page-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
             Stage stage = (Stage) usernameField.getScene().getWindow();
             stage.setScene(scene);
