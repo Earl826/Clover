@@ -5,6 +5,7 @@ import com.group32.sexual_health_app.services.KnowledgeBaseService;
 
 import java.io.InputStream;
 import java.util.Properties;
+import java.util.UUID;
 import java.util.logging.Level;
 
 public class UserSession {
@@ -21,8 +22,17 @@ public class UserSession {
         this.user = user;
     }
 
+    // Guest
+    private UserSession(){
+        authToken = null;
+        user = new User(UUID.randomUUID(), "Guest", "", "", "", false, true);
+    }
+
     // gets singleton instance
     public static UserSession getInstance() {
+        if (instance == null) {
+            instance = new UserSession();
+        }
         return instance;
     }
 
