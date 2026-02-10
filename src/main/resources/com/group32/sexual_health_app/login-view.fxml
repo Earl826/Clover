@@ -10,7 +10,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<?import com.group32.sexual_health_app.models.NavigationBar?>
 
 <VBox alignment="TOP_CENTER" prefHeight="720.0" prefWidth="335.0" spacing="10.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group32.sexual_health_app.controllers.LoginController">
     <padding>
@@ -68,7 +67,4 @@
 
         <Hyperlink alignment="CENTER" maxWidth="Infinity" onAction="#onGuestButtonClick" text="Continue as guest" textFill="#666666" />
     </VBox>
-
-    <NavigationBar/>
-
 </VBox>
