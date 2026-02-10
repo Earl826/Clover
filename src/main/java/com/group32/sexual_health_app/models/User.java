@@ -44,6 +44,10 @@ public class User {
         return username;
     }
 
+    public boolean isAdmin(){
+        return isAdmin != null && isAdmin;
+    }
+
     // could maybe make a factory for this / have separate class for guest/admin?
 
 
