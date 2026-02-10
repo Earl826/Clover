@@ -105,8 +105,9 @@ public class KnowledgeBaseController {
         articleListView.setOnMouseClicked(event -> {
             String selectedTitle = articleListView.getSelectionModel().getSelectedItem();
             if (selectedTitle != null) {
+                String realTitle = selectedTitle.replace(" (DRAFT)", "");
                 Article selectedArticle = allArticles.stream()
-                        .filter(a -> a.getTitle().equals(selectedTitle))
+                        .filter(a -> a.getTitle().equals(realTitle))
                         .findFirst()
                         .orElse(null);
 
@@ -129,25 +130,38 @@ public class KnowledgeBaseController {
 
     private void updateArticleList() {
         filteredArticleTitles.clear();
+        com.group32.sexual_health_app.models.User currentUser = com.group32.sexual_health_app.utils.UserSession.getInstance().getUser();
+        boolean isAdmin = (currentUser != null && currentUser.isAdmin());
 
         if (selectedTags.isEmpty()) {
             headerText.setText("All Articles");
-            for (Article a : allArticles) {
-                filteredArticleTitles.add(a.getTitle());
-            }
         } else {
             headerText.setText("Filtered Results");
-            for (Article article : allArticles) {
-                boolean matchFound = false;
+        }
+
+        for (Article article : allArticles) {
+            if (article.isDraft() && !isAdmin) {
+                continue;
+            }
+            boolean matchFound = false;
+            if (selectedTags.isEmpty()) {
+                matchFound = true;
+            }
+            else {
                 for (Tag tag : article.getTags()) {
                     if (selectedTags.contains(tag.getName())) {
                         matchFound = true;
                         break;
                     }
                 }
-                if (matchFound) {
-                    filteredArticleTitles.add(article.getTitle());
+            }
+
+            if (matchFound) {
+                String displayTitle = article.getTitle();
+                if (article.isDraft()) {
+                    displayTitle += " (DRAFT)";
                 }
+                filteredArticleTitles.add(displayTitle);
             }
         }
         filteredArticleTitles.sort(null);
