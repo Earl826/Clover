@@ -1,21 +1,29 @@
 package com.group32.sexual_health_app.controllers;
 
+import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Article;
 import com.group32.sexual_health_app.models.Tag;
+import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.KnowledgeBaseService;
+import com.group32.sexual_health_app.utils.UserSession;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.TilePane;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
 
 public class EditorViewController {
+    private String author;
     private StringProperty title;
     private StringProperty body;
     public KnowledgeBaseService kbService;
@@ -45,6 +53,9 @@ public class EditorViewController {
         title.bind(titleField.textProperty());
         body = new SimpleStringProperty();
         body.bind(bodyField.textProperty());
+
+        User currentUser = UserSession.getInstance().getUser();
+        author = currentUser.getFullName();
     }
 
     public void setDraft(Article a) {
@@ -87,10 +98,30 @@ public class EditorViewController {
         }
     }
 
+    @FXML
     public void onFilterButtonClick(ActionEvent actionEvent) { filterContainer.setVisible(!filterContainer.isVisible()); }
 
+    @FXML
     public void onSaveDraftButtonClick(ActionEvent actionEvent) {
-        Article article = new Article(title.getValue(), "hmm", body.getValue(), "");
-        System.out.println(title.getValue());
+        Article article = new Article(title.getValue(), author, body.getValue(), "");
+        article.setDraft(true);
+        System.out.println("Put it in the database then");
+    }
+
+    @FXML
+    public void onPublishButtonClick(ActionEvent actionEvent) {
+        Article article = new Article(title.getValue(), author, body.getValue(), "");
+        System.out.println("Put it in the database then");
+    }
+
+    @FXML
+    public void onBackClicked(){
+        try{
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            Stage stage = (Stage) titleField.getScene().getWindow();
+            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
