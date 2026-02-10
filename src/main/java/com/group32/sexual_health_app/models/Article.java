@@ -22,6 +22,9 @@ public class Article {
     @SerializedName("image_path")
     private String imagePath;
 
+    @SerializedName("is_draft")
+    private boolean isDraft;
+
     private List<Tag> tags;
 
     @SerializedName("is_draft")
@@ -51,6 +54,10 @@ public class Article {
     public String getBody() {return body;}
     public String getImagePath(){return imagePath;}
     public List<Tag> getTags() {return tags;}
+    public boolean isDraft(){
+        return isDraft;
+    }
+    public void setDraft(boolean b) { isDraft = b; }
 
     public void addTag(Tag tag) {
         if (!tags.contains(tag)) {

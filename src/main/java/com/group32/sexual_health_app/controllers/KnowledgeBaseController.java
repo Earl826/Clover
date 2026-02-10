@@ -1,12 +1,16 @@
 package com.group32.sexual_health_app.controllers;
 
+import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Article;
 import com.group32.sexual_health_app.models.Tag;
+import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.KnowledgeBaseService;
+import com.group32.sexual_health_app.utils.UserSession;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -34,6 +38,7 @@ public class KnowledgeBaseController {
     @FXML private ListView<String> articleListView;
     @FXML private Label headerText;
     @FXML private javafx.scene.layout.VBox filterContainer;
+    @FXML private Button createArticleBtn;
 
     /**
      * Initializes the controller.
@@ -105,8 +110,9 @@ public class KnowledgeBaseController {
         articleListView.setOnMouseClicked(event -> {
             String selectedTitle = articleListView.getSelectionModel().getSelectedItem();
             if (selectedTitle != null) {
+                String realTitle = selectedTitle.replace(" (DRAFT)", "");
                 Article selectedArticle = allArticles.stream()
-                        .filter(a -> a.getTitle().equals(selectedTitle))
+                        .filter(a -> a.getTitle().equals(realTitle))
                         .findFirst()
                         .orElse(null);
 
@@ -119,6 +125,11 @@ public class KnowledgeBaseController {
                 }
             }
         });
+
+        User currentUser = UserSession.getInstance().getUser();
+        boolean isAdmin = (currentUser != null && currentUser.isAdmin());
+        createArticleBtn.setVisible(isAdmin);
+        createArticleBtn.setManaged(isAdmin);
     }
 
     /**
@@ -129,25 +140,38 @@ public class KnowledgeBaseController {
 
     private void updateArticleList() {
         filteredArticleTitles.clear();
+        com.group32.sexual_health_app.models.User currentUser = com.group32.sexual_health_app.utils.UserSession.getInstance().getUser();
+        boolean isAdmin = (currentUser != null && currentUser.isAdmin());
 
         if (selectedTags.isEmpty()) {
             headerText.setText("All Articles");
-            for (Article a : allArticles) {
-                filteredArticleTitles.add(a.getTitle());
-            }
         } else {
             headerText.setText("Filtered Results");
-            for (Article article : allArticles) {
-                boolean matchFound = false;
+        }
+
+        for (Article article : allArticles) {
+            if (article.isDraft() && !isAdmin) {
+                continue;
+            }
+            boolean matchFound = false;
+            if (selectedTags.isEmpty()) {
+                matchFound = true;
+            }
+            else {
                 for (Tag tag : article.getTags()) {
                     if (selectedTags.contains(tag.getName())) {
                         matchFound = true;
                         break;
                     }
                 }
-                if (matchFound) {
-                    filteredArticleTitles.add(article.getTitle());
+            }
+
+            if (matchFound) {
+                String displayTitle = article.getTitle();
+                if (article.isDraft()) {
+                    displayTitle += " (DRAFT)";
                 }
+                filteredArticleTitles.add(displayTitle);
             }
         }
         filteredArticleTitles.sort(null);
@@ -189,13 +213,36 @@ public class KnowledgeBaseController {
      */
 
     private void openArticleView(Article article) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/article-view.fxml"));
-        javafx.scene.Parent root = loader.load();
+        if (article.isDraft()) {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/editor-view.fxml"));
+            javafx.scene.Parent root = loader.load();
 
-        ArticleViewController controller = loader.getController();
-        controller.setArticleData(article);
+            EditorViewController controller = loader.getController();
+            controller.setDraft(article);
 
-        Stage stage = (Stage) articleListView.getScene().getWindow();
-        stage.setScene(new Scene(root, 335, 720));
+            Stage stage = (Stage) articleListView.getScene().getWindow();
+            stage.setScene(new Scene(root, 335, 720));
+        }
+        else {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/article-view.fxml"));
+            javafx.scene.Parent root = loader.load();
+
+            ArticleViewController controller = loader.getController();
+            controller.setArticleData(article);
+
+            Stage stage = (Stage) articleListView.getScene().getWindow();
+            stage.setScene(new Scene(root, 335, 720));
+        }
+    }
+
+    @FXML
+    public void onCreateArticleClicked() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("editor-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ((Stage) createArticleBtn.getScene().getWindow()).setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

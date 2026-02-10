@@ -1,7 +1,9 @@
 package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.SexualHealthApp;
+import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.AuthService;
+import com.group32.sexual_health_app.utils.UserSession;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -12,6 +14,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.UUID;
 
 public class LoginController {
 
@@ -84,12 +87,13 @@ public class LoginController {
 
     @FXML
     protected void onGuestButtonClick() {
-        navigateToMain();
-    }
+        User guestUser = new User(UUID.randomUUID(), "Guest", "Guest", "", "", false, true);
+        UserSession.initialize(null, guestUser);
+        navigateToMain();}
 
     private void navigateToMain() {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("welcome-page-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
             Stage stage = (Stage) usernameField.getScene().getWindow();
             stage.setScene(scene);
