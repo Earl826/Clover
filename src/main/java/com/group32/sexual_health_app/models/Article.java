@@ -27,9 +27,6 @@ public class Article {
 
     private List<Tag> tags;
 
-    @SerializedName("is_draft")
-    private Boolean isDraft = false;
-
     public Article(int id, String title, String author, String body, String imagePath, Boolean isDraft) {
         this.id = id;
         this.title = title;

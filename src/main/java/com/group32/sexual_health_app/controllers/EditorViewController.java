@@ -103,15 +103,15 @@ public class EditorViewController {
 
     @FXML
     public void onSaveDraftButtonClick(ActionEvent actionEvent) {
-        Article article = new Article(title.getValue(), author, body.getValue(), "");
+        Article article = new Article(title.getValue(), author, body.getValue(), "", true);
         article.setDraft(true);
-        System.out.println("Put it in the database then");
+        kbService.upsertArticle(article);
     }
 
     @FXML
     public void onPublishButtonClick(ActionEvent actionEvent) {
-        Article article = new Article(title.getValue(), author, body.getValue(), "");
-        System.out.println("Put it in the database then");
+        Article article = new Article(title.getValue(), author, body.getValue(), "", false);
+        kbService.upsertArticle(article);
     }
 
     @FXML

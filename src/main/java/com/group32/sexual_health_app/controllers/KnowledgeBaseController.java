@@ -58,7 +58,7 @@ public class KnowledgeBaseController {
         for (Tag tag : allTags) {
             tagNames.add(tag.getName());
         }
-        System.out.println(tagNames);
+
         tagListView.getItems().addAll(tagNames);
 
         updateArticleList();

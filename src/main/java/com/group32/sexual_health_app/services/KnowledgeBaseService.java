@@ -72,9 +72,8 @@ public class KnowledgeBaseService extends BaseService{
                 });
     }
 
-    //TODO: make save function for
 
-    public void upsertArticle(Article a) throws ExecutionException, InterruptedException {
+    public void upsertArticle(Article a) {
         String body = gson.toJson(a);
         JsonObject article_data = new JsonObject();
         article_data.add("article_data", gson.fromJson(body, JsonObject.class));
