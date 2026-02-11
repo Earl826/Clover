@@ -14,7 +14,8 @@ import java.util.logging.Logger;
 public abstract class BaseService {
 
     protected static final Logger LOGGER = Logger.getLogger(BaseService.class.getName());
-    protected static final HttpClient client = HttpClient.newHttpClient();
+    // TODO : make final. only final so unit tests work.
+    protected static HttpClient client = HttpClient.newHttpClient();
 
     protected static String PROJECT_URL;
     protected static String API_KEY;
