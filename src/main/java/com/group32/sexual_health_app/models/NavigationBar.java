@@ -88,7 +88,16 @@ public class NavigationBar extends HBox {
             e.printStackTrace();
         }
     }
+//For now, I made the bell icon load the settings page.
+    private void goToNotifs() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("settings-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ((Stage) notifs.getScene().getWindow()).setScene(scene); // or testHub/home/kBase
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
-    private void goToNotifs() {}
     private void goToTestHub() {}
 }
