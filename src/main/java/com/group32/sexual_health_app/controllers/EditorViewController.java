@@ -23,17 +23,16 @@ import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
 
-import static java.util.Collections.list;
-
 public class EditorViewController {
     private Integer id;
     private String author;
     private StringProperty title;
     private StringProperty body;
     public KnowledgeBaseService kbService;
-    private List<Tag> allTags;
-    private Dictionary<String, Label> tagLabels;
-    private Set<Label> selectedTags = new HashSet<>();
+    private Dictionary<Tag, Label> tagToLabel = new Hashtable<>();
+    private Dictionary<Label, Tag> labelToTag = new Hashtable<>();
+    private Set<Tag> selectedTags = new HashSet<>();
+    private Set<Label> selectedLabels = new HashSet<>();
 
     @FXML private TilePane tagListView;
     @FXML private javafx.scene.layout.VBox filterContainer;
@@ -42,13 +41,12 @@ public class EditorViewController {
 
     @FXML
     public void initialize() throws ExecutionException, InterruptedException {
-        tagLabels = new Hashtable<>();
         kbService = KnowledgeBaseService.getInstance();
 
-        allTags = kbService.getAllTags().get();
+        List <Tag> allTags = kbService.getAllTags().get();
 
         for (Tag tag : allTags) {
-            addTileNode(tag.getName());
+            addTileNode(tag);
         }
         tagListView.setTileAlignment(Pos.CENTER_LEFT);
 
@@ -67,15 +65,17 @@ public class EditorViewController {
         titleField.setText(a.getTitle());
         bodyField.setText(a.getBody());
         for (Tag tag : a.getTags()) {
-            selectLabel(tagLabels.get(tag.getName()));
+            selectLabel(tagToLabel.get(tag.getName()));
         }
         author = a.getAuthor();
         id = a.getID();
     }
 
-    private void addTileNode(String text) {
+    private void addTileNode(Tag tag) {
+        String text = tag.getName();
         Label l = new Label(text);
-        tagLabels.put(text, l);
+        tagToLabel.put(tag, l);
+        labelToTag.put(l, tag);
         l.setPrefHeight(50);
         l.setMinWidth(75);
 
@@ -83,7 +83,7 @@ public class EditorViewController {
         l.setAlignment(Pos.CENTER);
 
         l.setOnMouseClicked(e -> {
-            if (!selectedTags.contains(l)) {
+            if (!selectedLabels.contains(l)) {
                 selectLabel(l);
                 //doSomething();
             } else {
@@ -95,13 +95,15 @@ public class EditorViewController {
 
     private void selectLabel(Label label) {
         label.setStyle("-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2; -fx-font-weight: bold;");
-        selectedTags.add(label);
+        selectedLabels.add(label);
+        selectedTags.add(labelToTag.get(label));
     }
 
     private void clearSelection(Label label) {
         if (label != null){
             label.setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2;");
-            selectedTags.remove(label);
+            selectedLabels.remove(label);
+            selectedTags.remove(labelToTag.get(label));
         }
     }
 
@@ -116,7 +118,7 @@ public class EditorViewController {
         } else {
             article = new Article(title.getValue(), author, body.getValue(), "", true);
         }
-        for (Tag tag : allTags) {
+        for (Tag tag : selectedTags) {
             article.addTag(tag);
         }
         kbService.upsertArticle(article);
@@ -138,7 +140,7 @@ public class EditorViewController {
         } else {
             article = new Article(title.getValue(), author, body.getValue(), "", false);
         }
-        for (Tag tag : allTags) {
+        for (Tag tag : selectedTags) {
             article.addTag(tag);
         }
         kbService.upsertArticle(article);
