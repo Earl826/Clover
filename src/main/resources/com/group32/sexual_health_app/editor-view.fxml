@@ -45,7 +45,8 @@
          </Label>
          <TextArea promptText="Insert text here..." style="-fx-pref-height: 300;"
                    fx:id="bodyField" VBox.vgrow="ALWAYS"/>
-         <HBox prefHeight="100.0" prefWidth="200.0">
+         <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
+            <Button mnemonicParsing="false" text="Delete" onAction="#onDeleteButtonClick"/>
             <Button mnemonicParsing="false" text="Save draft" onAction="#onSaveDraftButtonClick"/>
             <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick"/>
          </HBox>

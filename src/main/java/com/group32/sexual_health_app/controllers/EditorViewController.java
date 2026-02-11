@@ -110,6 +110,18 @@ public class EditorViewController {
     public void onFilterButtonClick(ActionEvent actionEvent) { filterContainer.setVisible(!filterContainer.isVisible()); }
 
     @FXML
+    public void onDeleteButtonClick(ActionEvent actionEvent) {
+        //Database function
+        try{
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            Stage stage = (Stage) titleField.getScene().getWindow();
+            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
     public void onSaveDraftButtonClick(ActionEvent actionEvent) {
         Article article;
         if (id != null) {
