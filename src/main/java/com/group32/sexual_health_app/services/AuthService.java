@@ -1,9 +1,6 @@
 package com.group32.sexual_health_app.services;
 
 import java.io.IOException;
-import java.io.InputStream;
-import java.net.URI;
-import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.UUID;
@@ -62,6 +59,8 @@ public class AuthService extends BaseService{
 
                 LOGGER.info("Logged in " + firstName + " " + lastName + ": " + token);
 
+                System.out.println(response.body());
+
                 return true;
             }
             else{
@@ -77,7 +76,7 @@ public class AuthService extends BaseService{
             return false;
         }
 
-        return true;
+        return false;
     }
 
     public boolean signUp(String email, String password, String username, String firstName, String lastName, String sexuality, String gender, String address, Boolean isGuest, Boolean isAdmin){

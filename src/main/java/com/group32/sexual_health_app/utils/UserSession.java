@@ -1,12 +1,6 @@
 package com.group32.sexual_health_app.utils;
-
 import com.group32.sexual_health_app.models.User;
-import com.group32.sexual_health_app.services.KnowledgeBaseService;
-
-import java.io.InputStream;
-import java.util.Properties;
 import java.util.UUID;
-import java.util.logging.Level;
 
 public class UserSession {
 
@@ -25,7 +19,7 @@ public class UserSession {
     // Guest
     private UserSession(){
         authToken = null;
-        user = new User(UUID.randomUUID(), "Guest", "", "", "", false, true);
+        user = new User(UUID.randomUUID(), "Guest", "Guest", "Guest", "Guest", false, true);
     }
 
     // gets singleton instance
@@ -38,9 +32,6 @@ public class UserSession {
 
     // initialize on login
     public static void initialize(String authToken, User user){
-        if (instance != null){
-            instance = null;
-        }
         instance = new UserSession(authToken, user);
     }
 
