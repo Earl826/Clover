@@ -29,7 +29,7 @@ public class EditorViewController {
     private StringProperty title;
     private StringProperty body;
     public KnowledgeBaseService kbService;
-    private Dictionary<Tag, Label> tagToLabel = new Hashtable<>();
+    private Dictionary<String, Label> tagToLabel = new Hashtable<>();
     private Dictionary<Label, Tag> labelToTag = new Hashtable<>();
     private Set<Tag> selectedTags = new HashSet<>();
     private Set<Label> selectedLabels = new HashSet<>();
@@ -74,7 +74,7 @@ public class EditorViewController {
     private void addTileNode(Tag tag) {
         String text = tag.getName();
         Label l = new Label(text);
-        tagToLabel.put(tag, l);
+        tagToLabel.put(text, l);
         labelToTag.put(l, tag);
         l.setPrefHeight(50);
         l.setMinWidth(75);
@@ -85,7 +85,6 @@ public class EditorViewController {
         l.setOnMouseClicked(e -> {
             if (!selectedLabels.contains(l)) {
                 selectLabel(l);
-                //doSomething();
             } else {
                 clearSelection(l);
             }
