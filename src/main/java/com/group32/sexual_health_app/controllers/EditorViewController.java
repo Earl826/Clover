@@ -23,12 +23,15 @@ import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
 
+import static java.util.Collections.list;
+
 public class EditorViewController {
     private Integer id;
     private String author;
     private StringProperty title;
     private StringProperty body;
     public KnowledgeBaseService kbService;
+    private List<Tag> allTags;
     private Dictionary<String, Label> tagLabels;
     private Set<Label> selectedTags = new HashSet<>();
 
@@ -42,7 +45,7 @@ public class EditorViewController {
         tagLabels = new Hashtable<>();
         kbService = KnowledgeBaseService.getInstance();
 
-        List<Tag> allTags = kbService.getAllTags().get();
+        allTags = kbService.getAllTags().get();
 
         for (Tag tag : allTags) {
             addTileNode(tag.getName());
@@ -113,6 +116,9 @@ public class EditorViewController {
         } else {
             article = new Article(title.getValue(), author, body.getValue(), "", true);
         }
+        for (Tag tag : allTags) {
+            article.addTag(tag);
+        }
         kbService.upsertArticle(article);
 
         try{
@@ -131,6 +137,9 @@ public class EditorViewController {
             article = new Article(id, title.getValue(), author, body.getValue(), "", false);
         } else {
             article = new Article(title.getValue(), author, body.getValue(), "", false);
+        }
+        for (Tag tag : allTags) {
+            article.addTag(tag);
         }
         kbService.upsertArticle(article);
 

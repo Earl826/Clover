@@ -44,7 +44,7 @@
             </font>
          </Label>
          <TextArea promptText="Insert text here..." style="-fx-pref-height: 300;"
-                   fx:id="bodyField"/>
+                   fx:id="bodyField" VBox.vgrow="ALWAYS"/>
          <HBox prefHeight="100.0" prefWidth="200.0">
             <Button mnemonicParsing="false" text="Save draft" onAction="#onSaveDraftButtonClick"/>
             <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick"/>
