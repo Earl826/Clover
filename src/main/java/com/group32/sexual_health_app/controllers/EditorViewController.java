@@ -6,6 +6,8 @@ import com.group32.sexual_health_app.models.Tag;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.KnowledgeBaseService;
 import com.group32.sexual_health_app.utils.UserSession;
+import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 import javafx.event.ActionEvent;
@@ -13,6 +15,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -26,8 +29,9 @@ import java.util.concurrent.ExecutionException;
 public class EditorViewController {
     private Integer id;
     private String author;
-    private StringProperty title;
-    private StringProperty body;
+    private StringProperty title = new SimpleStringProperty();
+    private StringProperty body = new SimpleStringProperty();
+    private BooleanProperty hasId = new SimpleBooleanProperty();;
     public KnowledgeBaseService kbService;
     private Dictionary<String, Label> tagToLabel = new Hashtable<>();
     private Dictionary<Label, Tag> labelToTag = new Hashtable<>();
@@ -38,6 +42,7 @@ public class EditorViewController {
     @FXML private javafx.scene.layout.VBox filterContainer;
     @FXML private TextField titleField;
     @FXML private TextArea bodyField;
+    @FXML private Button deleteButton;
 
     @FXML
     public void initialize() throws ExecutionException, InterruptedException {
@@ -52,10 +57,10 @@ public class EditorViewController {
 
         filterContainer.managedProperty().bind(filterContainer.visibleProperty());
 
-        title = new SimpleStringProperty();
         title.bind(titleField.textProperty());
-        body = new SimpleStringProperty();
         body.bind(bodyField.textProperty());
+        hasId.set(false);
+        deleteButton.disableProperty().bind(hasId.not());
 
         User currentUser = UserSession.getInstance().getUser();
         author = currentUser.getFullName();
@@ -69,6 +74,7 @@ public class EditorViewController {
         }
         author = a.getAuthor();
         id = a.getID();
+        hasId.set(true);
     }
 
     private void addTileNode(Tag tag) {
@@ -111,7 +117,7 @@ public class EditorViewController {
 
     @FXML
     public void onDeleteButtonClick(ActionEvent actionEvent) {
-        //Database function
+        kbService.deleteArticle(id);
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
             Stage stage = (Stage) titleField.getScene().getWindow();
