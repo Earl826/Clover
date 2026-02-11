@@ -31,6 +31,7 @@ public class KnowledgeBaseService extends BaseService{
 
     private KnowledgeBaseService(){
         LOGGER.info("Initializing KnowledgeBaseService");
+        deleteArticle(6);
     }
 
     Gson gson = new Gson();
@@ -90,5 +91,21 @@ public class KnowledgeBaseService extends BaseService{
             LOGGER.log(Level.SEVERE, e.getMessage(), e);
         }
 
+    }
+
+    public void deleteArticle(int article_id){
+        JsonObject data = new JsonObject();
+        data.addProperty("id", article_id);
+        try{
+            HttpRequest request = getBaseRequest("/rpc/delete_article")
+                    .POST(HttpRequest.BodyPublishers.ofString(data.toString()))
+                    .build();
+
+            HttpResponse<String> response = client.sendAsync(request, HttpResponse.BodyHandlers.ofString()).get();
+            LOGGER.info("Deleted article: " + response.body());
+        }
+        catch(Exception e){
+            LOGGER.log(Level.SEVERE, e.getMessage(), e);
+        }
     }
 }
