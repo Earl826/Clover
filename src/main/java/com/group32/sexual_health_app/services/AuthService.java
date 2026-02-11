@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.UUID;
+import java.util.logging.Level;
 
 import com.google.gson.JsonObject;
 import com.google.gson.Gson;
@@ -59,12 +60,10 @@ public class AuthService extends BaseService{
 
                 LOGGER.info("Logged in " + firstName + " " + lastName + ": " + token);
 
-                System.out.println(response.body());
-
                 return true;
             }
             else{
-                System.out.println(response.body());
+                LOGGER.log(Level.INFO, "Failed to log in: " + response.statusCode());
             }
 
 
@@ -72,7 +71,7 @@ public class AuthService extends BaseService{
 
 
         } catch (IOException | InterruptedException e) {
-            System.out.println(e);
+            LOGGER.log(Level.SEVERE, e.getMessage());
             return false;
         }
 
@@ -106,12 +105,16 @@ public class AuthService extends BaseService{
         // TODO : add proper error handling for different sign up errors
         try{
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            System.out.println(response);
-            System.out.println(response.body());
+            if (response.statusCode() == 200){
+                LOGGER.info("Signed up: " + firstName + " " + lastName);
+            }
+            else{
+                LOGGER.info("Failed to sign up: " + response.statusCode());
+            }
             return response.statusCode() == 200;
         }
         catch (Exception e){
-            System.out.println("signup failed");
+            LOGGER.log(Level.SEVERE, e.getMessage());
             return false;
         }
     }
