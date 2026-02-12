@@ -77,6 +77,24 @@
             <version>2.1</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>22.0.1</version>
+            <classifier>win</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>22.0.1</version>
+            <classifier>linux</classifier>
+        </dependency>
+        <dependency>
+            <groupId>org.openjfx</groupId>
+            <artifactId>javafx-graphics</artifactId>
+            <version>22.0.1</version>
+            <classifier>mac</classifier>
+        </dependency>
 
     </dependencies>
 
@@ -100,7 +118,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>com.group32.sexual_health_app/com.group32.sexual_health_app.SexualHealthApp
+                            <mainClass>com.group32.sexual_health_app/com.group32.sexual_health_app.Launcher
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
@@ -117,12 +135,32 @@
                 <artifactId>gluonfx-maven-plugin</artifactId>
                 <version>1.0.23</version> <configuration>
                 <target>android</target>
-                <mainClass>com.group32.sexual_health_app.SexualHealthApp</mainClass> <attachList>
+                <mainClass>com.group32.sexual_health_app.Launcher</mainClass> <attachList>
                 <list>display</list>
                 <list>storage</list>
                 <list>lifecycle</list>
             </attachList>
             </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>com.group32.sexual_health_app.Launcher</mainClass>
+                                </transformer>
+                            </transformers>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
