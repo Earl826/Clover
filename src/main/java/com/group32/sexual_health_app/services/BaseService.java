@@ -21,6 +21,8 @@ public abstract class BaseService {
     protected static String API_KEY;
     protected static String AUTH_URL;
 
+
+    // fetches the supabase keys from the configuration file
     static {
         Properties props = new Properties();
         try (InputStream input = BaseService.class.getResourceAsStream("/config.properties")) {
@@ -38,9 +40,8 @@ public abstract class BaseService {
         }
     }
 
+    // Creates standard Http request for accessing the supabase database
     protected HttpRequest.Builder getBaseRequest(String endPoint){
-
-
         String token = API_KEY;
         UserSession session = UserSession.getInstance();
 
@@ -57,6 +58,7 @@ public abstract class BaseService {
                 .header("Accept-Profile", "app");
     }
 
+    // creates standard Http request for accessing supabase authentication
     protected  HttpRequest.Builder getAuthRequest(String endPoint){
         String url = endPoint.startsWith("http") ? endPoint : AUTH_URL + endPoint;
 

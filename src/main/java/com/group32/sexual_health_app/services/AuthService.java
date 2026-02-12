@@ -28,6 +28,11 @@ public class AuthService extends BaseService{
     private AuthService() {}
 
 
+    /***
+     * Logs in a user using email and password.
+     * Initializes the UserSession with the logged-in user and their access token.
+     * @return Boolean indicating login success or failure.
+     */
     public boolean login(String email, String password){
 
         JsonObject body = new JsonObject();
@@ -78,6 +83,11 @@ public class AuthService extends BaseService{
         return false;
     }
 
+    /***
+     * Signs up a user with their details.
+     * Stores new user in the database
+     * @return Boolean indicating success of sign up.
+     */
     public boolean signUp(String email, String password, String username, String firstName, String lastName, String sexuality, String gender, String address, Boolean isGuest, Boolean isAdmin){
 
         JsonObject body = new JsonObject();

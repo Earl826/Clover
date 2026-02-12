@@ -31,11 +31,14 @@ public class KnowledgeBaseService extends BaseService{
 
     private KnowledgeBaseService(){
         LOGGER.info("Initializing KnowledgeBaseService");
-        deleteArticle(6);
     }
 
     Gson gson = new Gson();
 
+    /**
+     * Fetches all articles from the database
+     * @return CompletableFuture that when complete gives the list of articles.
+     */
     public CompletableFuture<List<Article>> getArticles() {
         HttpRequest request = getBaseRequest("/article_details?select=*").GET().build();
 
@@ -56,6 +59,10 @@ public class KnowledgeBaseService extends BaseService{
                 });
     }
 
+    /**
+     * Fetches all available tags from the database.
+     * @return CompletableFuture containing the list of tags.
+     */
     public CompletableFuture<List<Tag>> getAllTags() {
         HttpRequest request = getBaseRequest("/tag?select=*").GET().build();
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
@@ -74,6 +81,10 @@ public class KnowledgeBaseService extends BaseService{
     }
 
 
+    /**
+     * Inserts or Updates an article in the database.
+     * @param a Article to Upsert. If the article has an id it will update, else it will insert.
+     */
     public void upsertArticle(Article a) {
         String body = gson.toJson(a);
         JsonObject article_data = new JsonObject();
@@ -93,6 +104,10 @@ public class KnowledgeBaseService extends BaseService{
 
     }
 
+    /**
+     * Removes an article from the database
+     * @param article_id The id of the article to remove.
+     */
     public void deleteArticle(int article_id){
         JsonObject data = new JsonObject();
         data.addProperty("id", article_id);
