@@ -27,6 +27,7 @@ public class Article {
 
     private List<Tag> tags;
 
+    // constructor for existing articles. Has an id
     public Article(int id, String title, String author, String body, String imagePath, Boolean isDraft) {
         this.id = id;
         this.title = title;
@@ -36,6 +37,8 @@ public class Article {
         this.tags = new ArrayList<>();
         this.isDraft = isDraft;
     }
+
+    // constructor for new article with null id
     public Article(String title, String author, String body, String imagePath, Boolean isDraft) {
         this.title = title;
         this.author = author;

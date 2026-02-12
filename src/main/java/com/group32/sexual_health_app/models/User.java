@@ -50,13 +50,4 @@ public class User {
         return isAdmin != null && isAdmin;
     }
 
-    // could maybe make a factory for this / have separate class for guest/admin?
-
-
-    // TODO: implement toJSON
-    public String toJSON() {
-        return "";
-    }
-
-
 }
