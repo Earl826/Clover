@@ -85,7 +85,7 @@ public class EditorViewController {
         l.setPrefHeight(50);
         l.setMinWidth(75);
 
-        l.setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2;");
+        l.setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 5; -fx-background-insets: 2;");
         l.setAlignment(Pos.CENTER);
 
         l.setOnMouseClicked(e -> {
