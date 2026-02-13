@@ -90,7 +90,7 @@ public class SettingsController {
     @FXML
     private void openPrivacyPolicy() {
         try {
-            String url = "https://drive.google.com/file/d/1dF2P7a929vMWW_JTlr1_yAHtEAF5tIfi/view?usp=drive_link"; // <-- replace
+            String url = "https://drive.google.com/file/d/1dF2P7a929vMWW_JTlr1_yAHtEAF5tIfi/view?usp=drive_link";
 
             java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
 
