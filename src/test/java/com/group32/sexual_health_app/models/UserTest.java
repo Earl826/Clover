@@ -13,4 +13,24 @@ public class UserTest {
         User user = new User(UUID.randomUUID(), "Jdoe", "John", "Doe", "jdoe@email.com", false, false);
         assertEquals("John Doe", user.getFullName());
     }
+
+    @Test
+    void testDefaultConstructor() {
+        User user = new User(UUID.randomUUID(), "testuser", "test", "user", "test@email.com");
+
+        assertFalse(user.isAdmin());
+        assertFalse(user.isGuest());
+    }
+
+    @Test
+    void testFullNameNulls(){
+        User user = new User(UUID.randomUUID(), "Jdoe", "John", null, "jdoe@email.com", false, false);
+        assertEquals("John", user.getFullName());
+        User user2 = new User(UUID.randomUUID(), "Jdoe", null, "Doe", "jdoe@email.com", false, false);
+        assertEquals("Doe", user2.getFullName());
+        User user3 = new User(UUID.randomUUID(), "Jdoe", null, null, "jdoe@email.com", false, false);
+        assertEquals("Jdoe", user3.getFullName());
+    }
+
+
 }

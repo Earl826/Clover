@@ -36,7 +36,18 @@ public class User {
         return firstName;
     }
 
-    public String getFullName() { return (firstName + " " + lastName); }
+    public String getFullName() {
+        if ((firstName == null || firstName.isEmpty()) &&  (lastName == null || lastName.equals("")) ) {
+            return username;
+        }
+        else if (firstName == null || firstName.isEmpty()) {
+            return lastName;
+        }
+        else if(lastName == null || lastName.isEmpty()) {
+            return firstName;
+        }
+        return (firstName + " " + lastName);
+    }
 
     public boolean isGuest(){
         return isGuest != null && isGuest;
