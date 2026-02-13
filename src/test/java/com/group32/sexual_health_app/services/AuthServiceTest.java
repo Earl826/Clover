@@ -262,5 +262,23 @@ public class AuthServiceTest {
         assertFalse (AuthService.getInstance().signUp("e@e.com","1", "hello", "name", "surname", "sexuality", "gender", "address", false, false ));
     }
 
+    @Test
+    void testSignUpDuplicateAccount() throws IOException, InterruptedException {
+        String mockResponseJson = """
+                {
+                    "code": 422,
+                    "error_code": "user_already_exists",
+                    "msg": "User already registered"
+                }""";
+
+        mockResponse = mock(HttpResponse.class);
+
+        when(mockResponse.statusCode()).thenReturn(422);
+        when(mockResponse.body()).thenReturn(mockResponseJson);
+        when(mockClient.send(any(HttpRequest.class), ArgumentMatchers.<HttpResponse.BodyHandler<String>>any())).thenReturn(mockResponse);
+
+        assertFalse (AuthService.getInstance().signUp("1@2.3","password", "hello", "name", "surname", "sexuality", "gender", "address", false, false ));
+    }
+
 
 }
