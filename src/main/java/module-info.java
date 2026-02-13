@@ -4,6 +4,7 @@ module com.group32.sexual_health_app {
     requires java.net.http;
     requires com.google.gson;
     requires java.logging;
+    requires java.desktop;
 
 
     opens com.group32.sexual_health_app to javafx.fxml;

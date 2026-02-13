@@ -95,4 +95,5 @@ public class SettingsService {
         Files.writeString(SETTINGS_PATH, json, StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
     }
+
 }
