@@ -4,6 +4,9 @@ import com.group32.sexual_health_app.models.Settings;
 import com.group32.sexual_health_app.services.SettingsService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import java.awt.Desktop;
+import java.net.URI;
+
 
 import java.util.concurrent.ExecutionException;
 
@@ -84,4 +87,17 @@ public class SettingsController {
 
         statusLabel.setText("Reset");
     }
+    @FXML
+    private void openPrivacyPolicy() {
+        try {
+            String url = "https://drive.google.com/file/d/1dF2P7a929vMWW_JTlr1_yAHtEAF5tIfi/view?usp=drive_link";
+
+            java.awt.Desktop.getDesktop().browse(new java.net.URI(url));
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            statusLabel.setText("Could not open privacy policy");
+        }
+    }
 }
+

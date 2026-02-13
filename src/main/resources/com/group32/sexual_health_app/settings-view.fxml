@@ -92,6 +92,9 @@
             <Label fx:id="statusLabel"/>
 
         </HBox>
+            <Hyperlink text="View Privacy Policy"
+                       onAction="#openPrivacyPolicy"
+                       style="-fx-text-fill: #00897b;"/>
 
         </VBox>
 
