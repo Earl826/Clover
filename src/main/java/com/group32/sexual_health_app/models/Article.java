@@ -58,6 +58,9 @@ public class Article {
     public Integer getID() {return id;}
 
     public void addTag(Tag tag) {
+        if (tag == null){
+            return;
+        }
         if (!tags.contains(tag)) {
             tags.add(tag);
         }
