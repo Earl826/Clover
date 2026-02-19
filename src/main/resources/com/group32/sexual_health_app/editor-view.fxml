@@ -28,8 +28,7 @@
                <Font name="System Bold" size="12.0" />
             </font>
          </Label>
-         <TextField promptText="Enter article title..."
-                    fx:id="titleField"/>
+         <TextField promptText="Enter article title..." fx:id="titleField"/>
          <Button text="Tags ▼" onAction="#onFilterButtonClick"
                  style="-fx-background-color: #e0e0e0; -fx-background-radius: 15;"/>
 
