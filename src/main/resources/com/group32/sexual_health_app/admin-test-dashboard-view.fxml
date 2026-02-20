@@ -10,7 +10,7 @@
 <?import javafx.scene.control.TextField?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.group32.sexual_health_app.controllers.KnowledgeBaseController"
+            fx:controller="com.group32.sexual_health_app.controllers.AdminTestDashboardController"
             prefHeight="720.0" prefWidth="335.0">
 
     <center>

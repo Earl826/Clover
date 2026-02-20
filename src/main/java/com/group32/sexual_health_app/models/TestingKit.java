@@ -22,4 +22,5 @@ public class TestingKit {
 
     public void updateStatus(String newStatus) {status = newStatus;}
     public void setResult(String result) {this.result = result;}
+    public Integer getID() {return id;}
 }
