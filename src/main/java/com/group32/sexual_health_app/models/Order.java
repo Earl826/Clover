@@ -23,5 +23,7 @@ public class Order {
         this.status = "ordered";
     }
 
+    public Integer getID(){return id;}
+
 }
 

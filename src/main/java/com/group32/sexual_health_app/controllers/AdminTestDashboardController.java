@@ -1,16 +1,15 @@
 package com.group32.sexual_health_app.controllers;
 
-import com.group32.sexual_health_app.models.TestingKit;
+import com.group32.sexual_health_app.models.Order;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class AdminTestDashboardController {
-    private List<TestingKit> allKits = new ArrayList<>();
+    private List<Order> allOrders = new ArrayList<>();
 
     @FXML private ListView<String> testListView;
 
@@ -19,14 +18,14 @@ public class AdminTestDashboardController {
         testListView.setOnMouseClicked(event -> {
             String selectedTitle = testListView.getSelectionModel().getSelectedItem();
             if (selectedTitle != null) {
-                TestingKit selectedKit = allKits.stream()
+                Order selectedOrder = allOrders.stream()
                         .filter(k -> k.getID().toString().equals(selectedTitle))
                         .findFirst()
                         .orElse(null);
 
-                if (selectedKit != null) {
+                if (selectedOrder != null) {
                     try {
-                        openTestKitView(selectedKit);
+                        openTestKitView(selectedOrder);
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
@@ -35,7 +34,7 @@ public class AdminTestDashboardController {
         });
     }
 
-    public void openTestKitView(TestingKit kit) throws IOException {
+    public void openTestKitView(Order order) throws IOException {
 
     }
 }
