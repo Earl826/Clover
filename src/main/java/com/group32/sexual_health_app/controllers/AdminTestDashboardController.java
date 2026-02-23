@@ -1,8 +1,9 @@
 package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.models.Order;
-import com.group32.sexual_health_app.models.User;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 
 import java.io.IOException;
@@ -13,6 +14,7 @@ public class AdminTestDashboardController {
     private List<Order> allOrders = new ArrayList<>();
 
     @FXML private ListView<String> orderListView;
+    @FXML public Button createTestBtn;
 
     public void initialize() {
         //Get tests from database
@@ -37,5 +39,9 @@ public class AdminTestDashboardController {
 
     public void openOrderView(Order order) throws IOException {
 
+    }
+
+    @FXML
+    public void onCreateTestClicked(ActionEvent actionEvent) {
     }
 }
