@@ -1,6 +1,7 @@
 package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.models.Order;
+import com.group32.sexual_health_app.models.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 
@@ -11,12 +12,12 @@ import java.util.List;
 public class AdminTestDashboardController {
     private List<Order> allOrders = new ArrayList<>();
 
-    @FXML private ListView<String> testListView;
+    @FXML private ListView<String> orderListView;
 
     public void initialize() {
         //Get tests from database
-        testListView.setOnMouseClicked(event -> {
-            String selectedTitle = testListView.getSelectionModel().getSelectedItem();
+        orderListView.setOnMouseClicked(event -> {
+            String selectedTitle = orderListView.getSelectionModel().getSelectedItem();
             if (selectedTitle != null) {
                 Order selectedOrder = allOrders.stream()
                         .filter(k -> k.getID().toString().equals(selectedTitle))
@@ -25,7 +26,7 @@ public class AdminTestDashboardController {
 
                 if (selectedOrder != null) {
                     try {
-                        openTestKitView(selectedOrder);
+                        openOrderView(selectedOrder);
                     } catch (IOException e) {
                         e.printStackTrace();
                     }
@@ -34,7 +35,7 @@ public class AdminTestDashboardController {
         });
     }
 
-    public void openTestKitView(Order order) throws IOException {
+    public void openOrderView(Order order) throws IOException {
 
     }
 }
