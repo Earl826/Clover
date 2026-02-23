@@ -1,6 +1,7 @@
 package com.group32.sexual_health_app.models;
 
 import com.group32.sexual_health_app.SexualHealthApp;
+import com.group32.sexual_health_app.utils.UserSession;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -99,5 +100,21 @@ public class NavigationBar extends HBox {
         }
     }
 
-    private void goToTestHub() {}
+    private void goToTestHub() {
+        User currentUser = UserSession.getInstance().getUser();
+        boolean isAdmin = (currentUser != null && currentUser.isAdmin());
+        try {
+            FXMLLoader fxmlLoader;
+            if (isAdmin) {
+                fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-test-dashboard-view.fxml"));
+            } else {
+                //Change this
+                fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("settings-view.fxml"));
+            }
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ((Stage) notifs.getScene().getWindow()).setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

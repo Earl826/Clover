@@ -15,7 +15,7 @@ import java.util.concurrent.ExecutionException;
 public class SexualHealthApp extends Application {
     @Override
     public void start(Stage stage) throws IOException, ExecutionException, InterruptedException {
-        FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-test-dashboard-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("login-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 335, 720);
         stage.setScene(scene);
         stage.setResizable(false);
