@@ -1,5 +1,6 @@
 package com.group32.sexual_health_app.services;
 
+import com.google.gson.Gson;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.utils.UserSession;
 
@@ -21,6 +22,7 @@ public abstract class BaseService {
     protected static String API_KEY;
     protected static String AUTH_URL;
 
+    Gson gson = new Gson();
 
     // fetches the supabase keys from the configuration file
     static {
