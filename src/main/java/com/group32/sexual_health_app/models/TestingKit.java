@@ -4,23 +4,34 @@ public class TestingKit {
 
     private Integer id;
     private String testType;
-    private String status;
-    private String result;
+    private String description;
 
-    public TestingKit(Integer id, String testType, String status) {
+    public TestingKit(Integer id, String testType, String description) {
         this.id = id;
         this.testType = testType;
-        this.status = status;
+        this.description = description;
     }
 
-    public TestingKit(Integer id, String testType, String status, String result) {
-        this.id = id;
+    public TestingKit(String testType,  String description) {
         this.testType = testType;
-        this.status = status;
-        this.result = result;
+        this.description = description;
     }
 
-    public void updateStatus(String newStatus) {status = newStatus;}
-    public void setResult(String result) {this.result = result;}
     public Integer getID() {return id;}
+
+    public String getTestType() {
+        return testType;
+    }
+
+    public void setTestType(String testType) {
+        this.testType = testType;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
 }
