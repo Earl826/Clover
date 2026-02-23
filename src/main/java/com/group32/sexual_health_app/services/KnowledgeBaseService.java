@@ -33,7 +33,6 @@ public class KnowledgeBaseService extends BaseService{
         LOGGER.info("Initializing KnowledgeBaseService");
     }
 
-    Gson gson = new Gson();
 
     /**
      * Fetches all articles from the database
