@@ -1,6 +1,7 @@
 package com.group32.sexual_health_app;
 
-import com.group32.sexual_health_app.models.TestKit;
+import com.group32.sexual_health_app.models.TestingKit;
+import com.group32.sexual_health_app.models.TestingKit;
 import com.group32.sexual_health_app.services.TestKitService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -21,8 +22,8 @@ public class SexualHealthApp extends Application {
         stage.show();
 
         TestKitService testKitService = TestKitService.getInstance();
-        for (TestKit t : testKitService.getTestKits().get()){
-            System.out.println(t.getName());
+        for (TestingKit t : testKitService.getTestKits().get()){
+            System.out.println(t.getTestType());
         }
 
 

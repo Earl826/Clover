@@ -1,8 +1,13 @@
 package com.group32.sexual_health_app.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class TestingKit {
 
+    @SerializedName("kit_id")
     private Integer id;
+
+    @SerializedName("name")
     private String testType;
     private String description;
 
