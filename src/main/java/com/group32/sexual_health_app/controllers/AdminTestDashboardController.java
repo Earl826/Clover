@@ -12,7 +12,6 @@ import java.util.List;
 public class AdminTestDashboardController {
     private List<TestingKit> allKits = new ArrayList<>();
 
-    @FXML private TextField testSearch;
     @FXML private ListView<String> testListView;
 
     public void initialize() {
