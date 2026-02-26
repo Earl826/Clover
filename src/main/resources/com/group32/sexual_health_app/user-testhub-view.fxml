@@ -24,6 +24,8 @@
                 </Label>
             </HBox>
 
+            <Region VBox.vgrow="ALWAYS" />
+
             <HBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #00897b; -fx-background-radius: 10;">
                 <Button onAction="#handleOrderKit" alignment="CENTER" contentDisplay="RIGHT" text="Order new kit         " maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="60.0" style="-fx-background-color: #00897b; -fx-background-radius: 10; -fx-text-fill: #000000; -fx-font-size: 24px; -fx-font-weight: bold; -fx-cursor: hand;">
                     <graphic>
