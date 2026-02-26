@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 <?import javafx.scene.image.*?>
-<!-- <?import com.group32.sexual_health_app.models.NavigationBar?> -->
+<?import com.group32.sexual_health_app.models.NavigationBar?>
 
 <BorderPane prefHeight="720.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group32.sexual_health_app.controllers.UserTestHubController">
 
@@ -41,8 +41,8 @@
         </VBox>
     </center>
 
-    <!-- <bottom>
+    <bottom>
         <NavigationBar/>
-    </bottom> -->
+    </bottom>
 
 </BorderPane>
