@@ -99,5 +99,13 @@ public class NavigationBar extends HBox {
         }
     }
 
-    private void goToTestHub() {}
+    private void goToTestHub() {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ((Stage) testHub.getScene().getWindow()).setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
