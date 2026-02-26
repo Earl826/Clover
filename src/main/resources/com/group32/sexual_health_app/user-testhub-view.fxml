@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-
+<?import javafx.scene.image.*?>
 <!-- <?import com.group32.sexual_health_app.models.NavigationBar?> -->
 
 <BorderPane prefHeight="720.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group32.sexual_health_app.controllers.WelcomeController">
@@ -25,7 +25,15 @@
             </HBox>
 
             <HBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #00897b; -fx-background-radius: 10;">
-                <Button alignment= "CENTER" text="Order new kit" maxWidth = "Infinity" HBox.hgrow= "ALWAYS" prefHeight="60.0" style = "-fx-background-color: #00897b; -fx-background-radius: 10; -fx-text-fill: #000000; -fx-font-size: 24px; -fx-font-weight: semi_bold; -fx-cursor: hand;"/>
+                <Button alignment="CENTER" contentDisplay="RIGHT" text="Order new kit" maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="60.0" style="-fx-background-color: #00897b; -fx-background-radius: 10; -fx-text-fill: #000000; -fx-font-size: 24px; -fx-font-weight: bold; -fx-cursor: hand;">
+                    <graphic>
+                        <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@images/plus.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
             </HBox>
 
         </VBox>
