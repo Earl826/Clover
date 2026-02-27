@@ -2,7 +2,10 @@ package com.group32.sexual_health_app;
 
 import com.group32.sexual_health_app.models.TestingKit;
 import com.group32.sexual_health_app.models.TestingKit;
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.services.AuthService;
 import com.group32.sexual_health_app.services.TestKitService;
+import com.group32.sexual_health_app.services.UserService;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -21,10 +24,11 @@ public class SexualHealthApp extends Application {
         stage.setResizable(false);
         stage.show();
 
-        TestKitService testKitService = TestKitService.getInstance();
-        for (TestingKit t : testKitService.getTestKits().get()){
-            System.out.println(t.getTestType());
-        }
+        UserService service = UserService.getInstance();
+        AuthService authService = AuthService.getInstance();
+
+        //authService.login("1@2.3", "password");
+        //service.updateUserAddress("123 address lane");
 
 
     }

@@ -64,6 +64,10 @@ public class User {
         return isAdmin != null && isAdmin;
     }
 
+    public UUID getUserId(){
+        return userId;
+    }
+
     public boolean hasAddress() { return address != null; }
 
 }
