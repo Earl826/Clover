@@ -18,7 +18,6 @@ public class TestKitService extends BaseService {
     private static TestKitService instance;
 
     private TestKitService() {
-        upsertTestKit(new TestingKit(6,"larry", "doe"));
     }
 
     public static TestKitService getInstance() {
