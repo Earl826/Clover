@@ -9,6 +9,7 @@ public class TestingKit {
 
     @SerializedName("name")
     private String testType;
+
     private String description;
 
     public TestingKit(Integer id, String testType, String description) {
