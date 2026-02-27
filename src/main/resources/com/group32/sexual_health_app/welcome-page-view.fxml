@@ -6,10 +6,20 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import com.group32.sexual_health_app.models.NavigationBar?>
+<?import components.SearchBar?>
 
 <BorderPane prefHeight="720.0" prefWidth="335.0"
             xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.group32.sexual_health_app.controllers.WelcomeController">
+
+    <top>
+        <VBox>
+            <padding>
+                <Insets top="20.0" left="20.0" right="20.0"/>
+            </padding>
+            <SearchBar />
+        </VBox>
+    </top>
 
     <center>
         <VBox alignment="CENTER" spacing="10.0">
