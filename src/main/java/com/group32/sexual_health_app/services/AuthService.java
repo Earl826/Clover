@@ -58,8 +58,9 @@ public class AuthService extends BaseService{
                 Boolean isAdmin = metadata.get("is_ad").getAsBoolean();
                 Boolean isGuest = metadata.get("is_guest").getAsBoolean();
                 UUID id = UUID.fromString(userJson.get("id").getAsString());
+                String address = metadata.get("address").getAsString();
 
-                User user = new User(id, "", firstName, lastName, email, isAdmin, isGuest);
+                User user = new User(id, "", firstName, lastName, email, isAdmin, isGuest, address);
 
                 UserSession.initialize(token, user);
 

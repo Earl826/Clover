@@ -19,7 +19,7 @@ public class UserSession {
     // Guest
     private UserSession(){
         authToken = null;
-        user = new User(UUID.randomUUID(), "Guest", "Guest", "Guest", "Guest", false, true);
+        user = new User(UUID.randomUUID(), "Guest", "Guest", "Guest", "Guest", false, true, null);
     }
 
     // gets singleton instance
