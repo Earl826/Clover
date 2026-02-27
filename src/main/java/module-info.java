@@ -16,4 +16,6 @@ module com.group32.sexual_health_app {
     opens com.group32.sexual_health_app.services to javafx.fxml;
     exports com.group32.sexual_health_app.models;
     opens com.group32.sexual_health_app.models to com.google.gson;
+    exports components;
+    opens components to javafx.fxml;
 }
