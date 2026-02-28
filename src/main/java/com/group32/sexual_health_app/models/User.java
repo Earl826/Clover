@@ -11,18 +11,20 @@ public class User {
     String email;
     Boolean isGuest = false;
     Boolean isAdmin = false;
+    String address;
 
     // Creates a user. Defaults to not admin and not guest.
-    public User(UUID userId, String username, String firstName, String lastName, String email){
+    public User(UUID userId, String username, String firstName, String lastName, String email, String address){
         this.userId = userId;
         this.username = username;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
+        this.address = address;
     }
 
     // Creates a user specifying guest and admin status.
-    public User(UUID userId, String username, String firstName, String lastName, String email, Boolean isAdmin, Boolean isGuest){
+    public User(UUID userId, String username, String firstName, String lastName, String email, Boolean isAdmin, Boolean isGuest, String address){
         this.userId = userId;
         this.username = username;
         this.firstName = firstName;
@@ -30,6 +32,7 @@ public class User {
         this.email = email;
         this.isAdmin = isAdmin;
         this.isGuest = isGuest;
+        this.address = address;
     }
 
     public String getFirstName(){
@@ -37,7 +40,7 @@ public class User {
     }
 
     public String getFullName() {
-        if ((firstName == null || firstName.isEmpty()) &&  (lastName == null || lastName.equals("")) ) {
+        if ((firstName == null || firstName.isEmpty()) &&  (lastName == null || lastName.isEmpty()) ) {
             return username;
         }
         else if (firstName == null || firstName.isEmpty()) {
@@ -61,4 +64,13 @@ public class User {
         return isAdmin != null && isAdmin;
     }
 
+    public UUID getUserId(){
+        return userId;
+    }
+
+    public boolean hasAddress() { return address != null; }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
 }

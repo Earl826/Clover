@@ -1,17 +1,12 @@
 package com.group32.sexual_health_app.services;
 
-import com.google.gson.Gson;
-import javafx.scene.effect.GaussianBlur;
+import com.google.gson.JsonObject;
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.utils.UserSession;
 
-import java.io.InputStream;
-import java.net.URI;
-import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.Properties;
-import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class UserService extends BaseService{
 
@@ -28,12 +23,37 @@ public class UserService extends BaseService{
     private UserService() {}
 
 
-    public CompletableFuture<HttpResponse<String>> getUserByEmail(String email) {
-        String endPoint = "/user?email=eq." + email + "&select=*";
+    public boolean updateUserAddress(String address) {
+        User user = UserSession.getInstance().getUser();
 
-        HttpRequest request = getBaseRequest(endPoint).GET().build();
+        JsonObject body = new JsonObject();
+        body.addProperty("address", address);
 
-        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.add("data", body);
+
+        if (user == null || user.isGuest()) {
+            return false;
+        }
+
+        HttpRequest request = getAuthRequest("/user").PUT(HttpRequest.BodyPublishers.ofString(jsonObject.toString()))
+                .build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200 || response.statusCode() == 204) {
+                LOGGER.info("Address updated successfully.");
+                UserSession.getInstance().getUser().setAddress(address);
+                return true;
+            } else {
+                LOGGER.warning("Failed to update address: " + response.statusCode() + " - " + response.body());
+                return false;
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Network error updating address", e);
+            return false;
+        }
     }
 
 }

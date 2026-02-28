@@ -87,7 +87,7 @@ public class LoginController {
 
     @FXML
     protected void onGuestButtonClick() {
-        User guestUser = new User(UUID.randomUUID(), "Guest", "Guest", "", "", false, true);
+        User guestUser = new User(UUID.randomUUID(), "Guest", "Guest", "", "", false, true, null);
         UserSession.initialize(null, guestUser);
         navigateToMain();}
 
