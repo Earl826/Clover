@@ -40,7 +40,7 @@ public class User {
     }
 
     public String getFullName() {
-        if ((firstName == null || firstName.isEmpty()) &&  (lastName == null || lastName.equals("")) ) {
+        if ((firstName == null || firstName.isEmpty()) &&  (lastName == null || lastName.isEmpty()) ) {
             return username;
         }
         else if (firstName == null || firstName.isEmpty()) {
@@ -70,4 +70,7 @@ public class User {
 
     public boolean hasAddress() { return address != null; }
 
+    public void setAddress(String address) {
+        this.address = address;
+    }
 }

@@ -29,12 +29,14 @@ public class UserService extends BaseService{
         JsonObject body = new JsonObject();
         body.addProperty("address", address);
 
+        JsonObject jsonObject = new JsonObject();
+        jsonObject.add("data", body);
+
         if (user == null || user.isGuest()) {
             return false;
         }
 
-        HttpRequest request = getBaseRequest("/user?user_id=eq." + user.getUserId().toString())
-                .method("PATCH", HttpRequest.BodyPublishers.ofString(body.toString()))
+        HttpRequest request = getAuthRequest("/user").PUT(HttpRequest.BodyPublishers.ofString(jsonObject.toString()))
                 .build();
 
         try {
@@ -42,6 +44,7 @@ public class UserService extends BaseService{
 
             if (response.statusCode() == 200 || response.statusCode() == 204) {
                 LOGGER.info("Address updated successfully.");
+                UserSession.getInstance().getUser().setAddress(address);
                 return true;
             } else {
                 LOGGER.warning("Failed to update address: " + response.statusCode() + " - " + response.body());

@@ -1,7 +1,6 @@
 package com.group32.sexual_health_app.services;
 
 import com.google.gson.Gson;
-import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.utils.UserSession;
 
 import java.io.InputStream;
@@ -64,10 +63,17 @@ public abstract class BaseService {
     protected  HttpRequest.Builder getAuthRequest(String endPoint){
         String url = endPoint.startsWith("http") ? endPoint : AUTH_URL + endPoint;
 
+        String token = API_KEY;
+        UserSession session = UserSession.getInstance();
+
+        if (session != null && session.getAuthToken() != null){
+            token = session.getAuthToken();
+        }
+
         return HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .header("apikey", API_KEY)
-                .header("Authorization", "Bearer " + API_KEY)
+                .header("Authorization", "Bearer " + token)
                 .header("Accept-Profile", "app");
     }
 }
