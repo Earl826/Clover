@@ -20,15 +20,19 @@ public class NavigationBar extends HBox {
     private final double buttonSize = 30;
 
     public NavigationBar() {
+
         home = new Button();
         kBase = new Button();
         notifs = new Button();
+//        settings = new Button();
         testHub = new Button();
         getChildren().addAll(home, kBase, notifs, testHub);
+
 
         home.setOnAction(e -> goToHome());
         kBase.setOnAction(e -> goToKBase());
         notifs.setOnAction(e -> goToNotifs());
+//        settings.setOnAction(e -> goToSettings());
         testHub.setOnAction(e -> goToTestHub());
 
         //Image homeIcon = new Image(getClass().getResourceAsStream("/com/group32/sexual_health_app/images/home.png"),
@@ -92,13 +96,23 @@ public class NavigationBar extends HBox {
 //For now, I made the bell icon load the settings page.
     private void goToNotifs() {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("settings-view.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("notifications-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-            ((Stage) notifs.getScene().getWindow()).setScene(scene); // or testHub/home/kBase
+            ((Stage) notifs.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+//    private void goToSettings() {
+//        try {
+//            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("settings-view.fxml"));
+//            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+//            ((Stage) notifs.getScene().getWindow()).setScene(scene);
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//    }
 
     private void goToTestHub() {
         User currentUser = UserSession.getInstance().getUser();

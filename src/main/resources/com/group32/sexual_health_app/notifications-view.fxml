@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import com.group32.sexual_health_app.models.NavigationBar?>
+
+<BorderPane xmlns="http://javafx.com/javafx/20"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.group32.sexual_health_app.controllers.NotificationsController">
+
+    <center>
+        <VBox spacing="14.0" alignment="TOP_LEFT">
+            <padding>
+                <Insets top="20.0" left="15.0" right="15.0" bottom="10.0"/>
+            </padding>
+
+            <Label text="Notifications">
+                <font>
+                    <Font name="System Bold" size="24.0"/>
+                </font>
+            </Label>
+
+            <HBox spacing="10">
+                <Button text="Mark all as read" onAction="#onMarkAllRead"
+                        style="-fx-background-radius: 12; -fx-background-color: #e0e0e0;"/>
+                <Button text="Clear all" onAction="#onClearAll"
+                        style="-fx-background-radius: 12; -fx-background-color: #e0e0e0;"/>
+            </HBox>
+
+            <Label fx:id="emptyLabel" text=""
+                   wrapText="true"
+                   style="-fx-text-fill: #666666;"/>
+
+            <ListView fx:id="notificationsListView" prefHeight="520"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <NavigationBar/>
+    </bottom>
+
+</BorderPane>
