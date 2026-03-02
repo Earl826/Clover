@@ -57,7 +57,7 @@
             </HBox>
             <Separator />
             <Region VBox.vgrow="ALWAYS" />
-            <Button contentDisplay="RIGHT" text="Confirm Order    " maxWidth="Infinity" prefHeight="50.0" style="-fx-background-color: #00897b; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-cursor: hand;">
+            <Button onAction="#handleConfirmOrder" contentDisplay="RIGHT" text="Confirm Order    " maxWidth="Infinity" prefHeight="50.0" style="-fx-background-color: #00897b; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-cursor: hand;">
                 <graphic>
                     <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
                         <image>

@@ -1,5 +1,6 @@
 package com.group32.sexual_health_app.controllers;
 
+import com.group32.sexual_health_app.models.Order;
 import com.group32.sexual_health_app.models.TestingKit;
 import com.group32.sexual_health_app.services.TestKitService;
 import com.group32.sexual_health_app.models.User;
@@ -134,5 +135,34 @@ public class OrderKitController {
                 });
             }
         });
+    }
+
+    @FXML
+    public void handleConfirmOrder() {
+        User currentUser = UserSession.getInstance().getUser();
+
+        // Check if the user has an address
+        if (currentUser == null || !currentUser.hasAddress() || currentUser.getAddress().trim().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Missing Information");
+            alert.setHeaderText(null);
+            alert.setContentText("Please provide a delivery address before confirming your order.");
+            alert.showAndWait();
+            return;
+        }
+
+        TestingKit kitToOrder = (currentlySelectedKit != null) ? currentlySelectedKit : mainKit;
+
+        // Create the local Order object
+        Order pendingOrder = new Order(currentUser, kitToOrder);
+
+        // Mock order confirmation
+        System.out.println("Order created for " + currentUser.getFirstName() + " - Kit: " + kitToOrder.getTestType());
+
+        Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
+        successAlert.setTitle("Order Confirmed");
+        successAlert.setHeaderText("Order Placed Successfully!");
+        successAlert.setContentText("Your " + kitToOrder.getTestType() + " is being prepared.");
+        successAlert.showAndWait();
     }
 }
