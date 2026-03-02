@@ -2,22 +2,34 @@ package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.models.TestingKit;
 import com.group32.sexual_health_app.services.TestKitService;
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.utils.UserSession;
+import com.group32.sexual_health_app.services.UserService;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.Alert;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import java.util.concurrent.CompletableFuture;
 
 public class OrderKitController {
 
-    @FXML private Label mainKitNameLabel;
-    @FXML private Label mainKitDescLabel;
-    @FXML private Button mainSelectButton;
-    @FXML private Button otherKitsButton;
+    @FXML
+    private Label mainKitNameLabel;
+    @FXML
+    private Label mainKitDescLabel;
+    @FXML
+    private Button mainSelectButton;
+    @FXML
+    private Button otherKitsButton;
+    @FXML
+    private Label addressLabel;
 
     private TestingKit mainKit;
     private TestingKit currentlySelectedKit;
@@ -32,20 +44,17 @@ public class OrderKitController {
                 }
             });
         });
+
+        setupAddressDisplay();
     }
 
     private void setupKits(List<TestingKit> kits) {
-        mainKit = kits.stream()
-                .filter(k -> k.getTestType().equalsIgnoreCase("Full STI Screen"))
-                .findFirst()
-                .orElse(kits.get(0));
+        mainKit = kits.stream().filter(k -> k.getTestType().equalsIgnoreCase("Full STI Screen")).findFirst().orElse(kits.get(0));
         mainKitNameLabel.setText(mainKit.getTestType());
         mainKitDescLabel.setText(mainKit.getDescription());
 
         // Save the rest of the kits for the popup menu
-        remainingKits = kits.stream()
-                .filter(k -> !k.getID().equals(mainKit.getID()))
-                .collect(Collectors.toList());
+        remainingKits = kits.stream().filter(k -> !k.getID().equals(mainKit.getID())).collect(Collectors.toList());
     }
 
     @FXML
@@ -76,6 +85,54 @@ public class OrderKitController {
 
             // Update the flat button to show what they picked
             otherKitsButton.setText("Selected: " + selectedKit.getTestType());
+        });
+    }
+
+    private void setupAddressDisplay() {
+        User currentUser = UserSession.getInstance().getUser();
+
+        if (currentUser != null && currentUser.hasAddress() && !currentUser.getAddress().trim().isEmpty()) {
+            addressLabel.setText(currentUser.getAddress());
+            addressLabel.setStyle("-fx-text-fill: #666666;");
+        } else {
+            addressLabel.setText("Please enter an address for delivery");
+            addressLabel.setStyle("-fx-text-fill: #d32f2f; -fx-font-style: italic;"); // Red and italic to grab attention
+        }
+    }
+
+    @FXML
+    public void handleEditAddress() {
+        User currentUser = UserSession.getInstance().getUser();
+        String currentAddress = (currentUser != null && currentUser.hasAddress()) ? currentUser.getAddress() : "";
+
+        TextInputDialog dialog = new TextInputDialog(currentAddress);
+        dialog.setTitle("Delivery Address");
+        dialog.setHeaderText("Update your delivery address");
+        dialog.setContentText("Address:");
+
+        Optional<String> result = dialog.showAndWait();
+
+        result.ifPresent(newAddress -> {
+            if (!newAddress.trim().isEmpty()) {
+                // Show a loading state
+                addressLabel.setText("Updating...");
+                addressLabel.setStyle("-fx-text-fill: #00897b;");
+
+                // Send the new address to the DB
+                CompletableFuture.supplyAsync(() -> {
+                    return UserService.getInstance().updateUserAddress(newAddress);}).thenAccept(success -> {
+                    // Jump back to the main page
+                    Platform.runLater(() -> {
+                        if (success) {
+                            setupAddressDisplay(); // update the page with new address
+                        } else {
+                            Alert alert = new Alert(Alert.AlertType.ERROR, "Failed to save address. Please try again.");
+                            alert.showAndWait();
+                            setupAddressDisplay(); // Revert to default if it failed
+                        }
+                    });
+                });
+            }
         });
     }
 }
