@@ -4,48 +4,45 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
-<?import com.group32.sexual_health_app.models.NavigationBar?>
 
 <BorderPane prefHeight="720.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group32.sexual_health_app.controllers.OrderKitController">
+
     <top>
         <Label text="Select a Test Kit" textFill="#004D4F" BorderPane.alignment="CENTER">
             <font>
                 <Font name="System Bold" size="24.0"/>
             </font>
             <padding>
-                <Insets top="20.0"/>
+                <Insets top="20.0" bottom="10.0"/>
             </padding>
         </Label>
     </top>
+
     <center>
-        <VBox spacing="20.0" alignment="TOP_CENTER">
+        <VBox spacing="15.0" alignment="TOP_CENTER">
             <padding>
-                <Insets top="30.0" left="20.0" right="20.0" bottom="20.0"/>
+                <Insets top="10.0" left="20.0" right="20.0" bottom="20.0"/>
             </padding>
-            <VBox spacing="10.0" style="-fx-background-color: #f0f0f0; -fx-background-radius: 10; -fx-padding: 15;">
-                <HBox alignment="CENTER_LEFT" spacing="10.0">
-                    <VBox HBox.hgrow="ALWAYS">
-                        <Label fx:id="mainKitNameLabel" text="Loading..." textFill="BLACK">
-                            <font>
-                                <Font name="System Bold" size="18.0"/>
-                            </font>
-                        </Label>
-                        <Label fx:id="mainKitDescLabel" text="Fetching details..." textFill="#666666" wrapText="true"/>
-                    </VBox>
-                    <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" minWidth="90.0" prefWidth="90.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
-                </HBox>
-            </VBox>
-            <VBox spacing="5.0" alignment="CENTER_LEFT">
-                <Label text="Or choose another option:" textFill="#333333">
-                    <font>
-                        <Font name="System Bold" size="14.0"/>
-                    </font>
-                </Label>
-                <ComboBox fx:id="otherKits" promptText="Other..." maxWidth="Infinity" style="-fx-background-color: #ffffff; -fx-border-color: #cccccc; -fx-border-radius: 5;"/>
-            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label fx:id="mainKitNameLabel" text="Loading..." textFill="BLACK">
+                        <font>
+                            <Font name="System Bold" size="18.0"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="mainKitDescLabel" text="Fetching details..." textFill="#666666" wrapText="true"/>
+                </VBox>
+                <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" minWidth="85.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </HBox>
+            <Separator />
+            <Button fx:id="otherKitsButton" onAction="#handleOtherKitsSelect" text="Other testing kits &gt;" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-text-fill: #666666; -fx-padding: 5 0 5 0; -fx-cursor: hand;">
+                <font>
+                    <Font size="16.0"/>
+                </font>
+            </Button>
+
         </VBox>
     </center>
-    <bottom>
-        <NavigationBar/>
-    </bottom>
+
 </BorderPane>
