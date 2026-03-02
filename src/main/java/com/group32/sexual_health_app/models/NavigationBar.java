@@ -5,6 +5,7 @@ import com.group32.sexual_health_app.utils.UserSession;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
@@ -117,6 +118,17 @@ public class NavigationBar extends HBox {
     private void goToTestHub() {
         User currentUser = UserSession.getInstance().getUser();
         boolean isAdmin = (currentUser != null && currentUser.isAdmin());
+
+        if (currentUser == null || currentUser.isGuest()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Access Denied");
+            alert.setHeaderText(null);
+            alert.setContentText("Please login or register to access the Testing Hub.");
+            alert.showAndWait();
+
+            return;
+        }
+
         try {
             FXMLLoader fxmlLoader;
             if (isAdmin) {

@@ -1,0 +1,184 @@
+package com.group32.sexual_health_app.controllers;
+
+import com.group32.sexual_health_app.models.Order;
+import com.group32.sexual_health_app.models.TestingKit;
+import com.group32.sexual_health_app.services.TestKitService;
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.utils.UserSession;
+import com.group32.sexual_health_app.services.UserService;
+import com.group32.sexual_health_app.SexualHealthApp;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
+import javafx.scene.control.ChoiceDialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextInputDialog;
+import javafx.scene.control.Alert;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.concurrent.CompletableFuture;
+
+public class OrderKitController {
+
+    @FXML
+    private Label mainKitNameLabel;
+    @FXML
+    private Label mainKitDescLabel;
+    @FXML
+    private Button mainSelectButton;
+    @FXML
+    private Button otherKitsButton;
+    @FXML
+    private Label addressLabel;
+
+    private TestingKit mainKit;
+    private TestingKit currentlySelectedKit;
+    private List<TestingKit> remainingKits; // Stores the other kits for the popup
+
+    @FXML
+    public void initialize() {
+        TestKitService.getInstance().getTestKits().thenAccept(kits -> {
+            Platform.runLater(() -> {
+                if (kits != null && !kits.isEmpty()) {
+                    setupKits(kits);
+                }
+            });
+        });
+
+        setupAddressDisplay();
+    }
+
+    private void setupKits(List<TestingKit> kits) {
+        mainKit = kits.stream().filter(k -> k.getTestType().equalsIgnoreCase("Full STI Screen")).findFirst().orElse(kits.get(0));
+        mainKitNameLabel.setText(mainKit.getTestType());
+        mainKitDescLabel.setText(mainKit.getDescription());
+
+        // Save the rest of the kits for the popup menu
+        remainingKits = kits.stream().filter(k -> !k.getID().equals(mainKit.getID())).collect(Collectors.toList());
+    }
+
+    @FXML
+    public void handleMainKitSelect() {
+        currentlySelectedKit = mainKit;
+        otherKitsButton.setText("Other testing kits >"); // Reset the other kits button
+        mainSelectButton.setText("Selected");
+        mainSelectButton.setStyle("-fx-background-color: #004D4F; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;");
+    }
+
+    @FXML
+    public void handleOtherKitsSelect() {
+        if (remainingKits == null || remainingKits.isEmpty()) return;
+        // Pop open a dialog
+        ChoiceDialog<TestingKit> dialog = new ChoiceDialog<>(remainingKits.get(0), remainingKits);
+        dialog.setTitle("Other Testing Kits");
+        dialog.setHeaderText("Select an alternative testing kit");
+        dialog.setContentText("Available kits:");
+
+        Optional<TestingKit> result = dialog.showAndWait();
+
+        result.ifPresent(selectedKit -> {
+            currentlySelectedKit = selectedKit;
+
+            // Deselect the top kit
+            mainSelectButton.setText("Select");
+            mainSelectButton.setStyle("-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;");
+
+            // Update the flat button to show what they picked
+            otherKitsButton.setText("Selected: " + selectedKit.getTestType());
+        });
+    }
+
+    private void setupAddressDisplay() {
+        User currentUser = UserSession.getInstance().getUser();
+
+        if (currentUser != null && currentUser.hasAddress() && !currentUser.getAddress().trim().isEmpty()) {
+            addressLabel.setText(currentUser.getAddress());
+            addressLabel.setStyle("-fx-text-fill: #666666;");
+        } else {
+            addressLabel.setText("Please enter an address for delivery");
+            addressLabel.setStyle("-fx-text-fill: #d32f2f; -fx-font-style: italic;"); // Red and italic to grab attention
+        }
+    }
+
+    @FXML
+    public void handleEditAddress() {
+        User currentUser = UserSession.getInstance().getUser();
+        String currentAddress = (currentUser != null && currentUser.hasAddress()) ? currentUser.getAddress() : "";
+
+        TextInputDialog dialog = new TextInputDialog(currentAddress);
+        dialog.setTitle("Delivery Address");
+        dialog.setHeaderText("Update your delivery address");
+        dialog.setContentText("Address:");
+
+        Optional<String> result = dialog.showAndWait();
+
+        result.ifPresent(newAddress -> {
+            if (!newAddress.trim().isEmpty()) {
+                // Show a loading state
+                addressLabel.setText("Updating...");
+                addressLabel.setStyle("-fx-text-fill: #00897b;");
+
+                // Send the new address to the DB
+                CompletableFuture.supplyAsync(() -> {
+                    return UserService.getInstance().updateUserAddress(newAddress);}).thenAccept(success -> {
+                    // Jump back to the main page
+                    Platform.runLater(() -> {
+                        if (success) {
+                            setupAddressDisplay(); // update the page with new address
+                        } else {
+                            Alert alert = new Alert(Alert.AlertType.ERROR, "Failed to save address. Please try again.");
+                            alert.showAndWait();
+                            setupAddressDisplay(); // Revert to default if it failed
+                        }
+                    });
+                });
+            }
+        });
+    }
+
+    @FXML
+    public void handleConfirmOrder() {
+        User currentUser = UserSession.getInstance().getUser();
+
+        // Check if the user has an address
+        if (currentUser == null || !currentUser.hasAddress() || currentUser.getAddress().trim().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Missing Information");
+            alert.setHeaderText(null);
+            alert.setContentText("Please provide a delivery address before confirming your order.");
+            alert.showAndWait();
+            return;
+        }
+
+        TestingKit kitToOrder = (currentlySelectedKit != null) ? currentlySelectedKit : mainKit;
+
+        // Create the local Order object
+        Order pendingOrder = new Order(currentUser, kitToOrder);
+
+        // Mock order confirmation
+        System.out.println("Order created for " + currentUser.getFirstName() + " - Kit: " + kitToOrder.getTestType());
+
+        Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
+        successAlert.setTitle("Order Confirmed");
+        successAlert.setHeaderText("Order Placed Successfully!");
+        successAlert.setContentText("Your " + kitToOrder.getTestType() + " is being prepared.");
+        successAlert.showAndWait();
+
+        // Go back to Test Hub
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+
+            Stage stage = (Stage) mainSelectButton.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+}
