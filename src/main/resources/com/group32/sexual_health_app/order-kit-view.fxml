@@ -52,7 +52,7 @@
                     <Label text="Default:" textFill="#666666"/>
                     <Label fx:id="addressLabel" text="123 Brookgrove Road, Cooltown, England" textFill="#666666" wrapText="true"/>
                 </VBox>
-                <Button text="Edit" minWidth="60.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                <Button onAction="#handleEditAddress" text="Edit" minWidth="60.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
             </HBox>
         </VBox>
     </center>
