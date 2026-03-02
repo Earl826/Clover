@@ -41,7 +41,19 @@
                     <Font size="16.0"/>
                 </font>
             </Button>
-
+            <Separator />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <VBox HBox.hgrow="ALWAYS" spacing="5.0">
+                    <Label text="Delivery Address" textFill="#333333">
+                        <font>
+                            <Font name="System Bold" size="16.0"/>
+                        </font>
+                    </Label>
+                    <Label text="Default:" textFill="#666666"/>
+                    <Label fx:id="addressLabel" text="123 Brookgrove Road, Cooltown, England" textFill="#666666" wrapText="true"/>
+                </VBox>
+                <Button text="Edit" minWidth="60.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </HBox>
         </VBox>
     </center>
 
