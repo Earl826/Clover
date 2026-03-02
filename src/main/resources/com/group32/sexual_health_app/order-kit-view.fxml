@@ -32,7 +32,7 @@
                         </Label>
                         <Label fx:id="mainKitDescLabel" text="Fetching details..." textFill="#666666" wrapText="true"/>
                     </VBox>
-                    <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" prefWidth="85.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                    <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" minWidth="90.0" prefWidth="90.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
                 </HBox>
             </VBox>
             <VBox spacing="5.0" alignment="CENTER_LEFT">
