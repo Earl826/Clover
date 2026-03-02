@@ -9,6 +9,7 @@ public class Order {
     private String status;
 
 
+
     public Order(Integer id, User orderedBy, TestingKit kit, String result, String status) {
         this.id = id;
         this.orderedBy = orderedBy;
