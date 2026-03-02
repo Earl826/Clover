@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+<?import com.group32.sexual_health_app.models.NavigationBar?>
+
+<BorderPane prefHeight="720.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group32.sexual_health_app.controllers.UserTestHubController">
+
+    <center>
+        <VBox alignment="TOP_CENTER" spacing="10.0">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <TextField promptText="Search..." style="-fx-background-radius: 15; -fx-background-color: #f0f0f0;" HBox.hgrow="ALWAYS" />
+                <Label text="!" textFill="BLACK">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+            </HBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <HBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #00897b; -fx-background-radius: 10;">
+                <Button onAction="#handleOrderKit" alignment="CENTER" contentDisplay="RIGHT" text="Order new kit         " maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="60.0" style="-fx-background-color: #00897b; -fx-background-radius: 10; -fx-text-fill: #000000; -fx-font-size: 24px; -fx-font-weight: bold; -fx-cursor: hand;">
+                    <graphic>
+                        <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@images/add.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <bottom>
+        <NavigationBar/>
+    </bottom>
+
+</BorderPane>
