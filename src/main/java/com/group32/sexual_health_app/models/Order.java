@@ -29,6 +29,8 @@ public class Order {
 
     public Integer getID(){return id;}
     public User getOrderedBy(){return orderedBy;}
+    public TestingKit getKit() { return kit; }
+    public String getStatus() { return status; }
 
 }
 
