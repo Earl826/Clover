@@ -1,6 +1,5 @@
 package com.group32.sexual_health_app.controllers;
 
-import com.google.gson.Gson;
 import com.group32.sexual_health_app.models.Order;
 import com.group32.sexual_health_app.models.TestingKit;
 import com.group32.sexual_health_app.services.OrderService;
@@ -91,7 +90,7 @@ public class OrderKitController {
             mainSelectButton.setText("Select");
             mainSelectButton.setStyle("-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;");
 
-            // Update the flat button to show what they picked
+            // Update the button to show what they picked
             otherKitsButton.setText("Selected: " + selectedKit.getTestType());
         });
     }
@@ -160,18 +159,17 @@ public class OrderKitController {
 
         TestingKit kitToOrder = (currentlySelectedKit != null) ? currentlySelectedKit : mainKit;
 
-        // Create the local Order object
+        // Create the Order object
         Order pendingOrder = new Order(currentUser, kitToOrder);
 
-        OrderService orderService = OrderService.getInstance();
-        orderService.upsertOrder(pendingOrder);
-        System.out.println("Order created for " + currentUser.getFirstName() + " - Kit: " + kitToOrder.getTestType());
-        System.out.println(new Gson().toJson(pendingOrder));
+        // Send it to the DB
+        OrderService.getInstance().upsertOrder(pendingOrder);
 
+        // Show order confirmation
         Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
         successAlert.setTitle("Order Confirmed");
         successAlert.setHeaderText("Order Placed Successfully!");
-        successAlert.setContentText("Your " + kitToOrder.getTestType() + " is being prepared.");
+        successAlert.setContentText("Your " + kitToOrder.getTestType() + " is being prepared and will be shipped to: " + currentUser.getAddress());
         successAlert.showAndWait();
 
         // Go back to Test Hub
