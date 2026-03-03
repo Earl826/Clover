@@ -9,6 +9,7 @@ public class Order {
     private String status;
 
 
+
     public Order(Integer id, User orderedBy, TestingKit kit, String result, String status) {
         this.id = id;
         this.orderedBy = orderedBy;
@@ -20,7 +21,7 @@ public class Order {
     public Order(User orderedBy, TestingKit kit) {
         this.orderedBy = orderedBy;
         this.kit = kit;
-        this.status = "ordered";
+        this.status = "Ordered";
     }
 
     public Integer getID(){return id;}
