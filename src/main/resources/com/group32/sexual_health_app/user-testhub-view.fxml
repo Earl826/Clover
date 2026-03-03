@@ -40,8 +40,11 @@
 
                 <Separator />
 
-                <HBox alignment="CENTER_RIGHT" style="-fx-padding: 5 15 5 15;">
+                <HBox alignment="CENTER_LEFT" style="-fx-padding: 5 15 5 15;">
+                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                        <image> <Image url="@images/cargo-truck.png" /> </image> </ImageView>
                     <Region HBox.hgrow="ALWAYS" />
+
                     <Button onAction="#handleTapForDetails" text="Tap for more details &gt;" style="-fx-background-color: transparent; -fx-text-fill: black; -fx-font-size: 14px; -fx-cursor: hand;" />
                 </HBox>
             </VBox>
