@@ -159,7 +159,7 @@ public class OrderKitController {
         TestingKit kitToOrder = (currentlySelectedKit != null) ? currentlySelectedKit : mainKit;
 
         // Create the local Order object
-        Order pendingOrder = new Order(currentUser.getUserId(), kitToOrder);
+        Order pendingOrder = new Order(currentUser, kitToOrder);
 
         // Mock order confirmation
         System.out.println("Order created for " + currentUser.getFirstName() + " - Kit: " + kitToOrder.getTestType());
