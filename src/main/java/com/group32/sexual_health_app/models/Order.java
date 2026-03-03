@@ -1,16 +1,18 @@
 package com.group32.sexual_health_app.models;
 
+import java.util.UUID;
+
 public class Order {
 
     private Integer id;
-    private User orderedBy;
+    private UUID orderedBy;
     private TestingKit kit;
     private String result;
     private String status;
 
 
 
-    public Order(Integer id, User orderedBy, TestingKit kit, String result, String status) {
+    public Order(Integer id, UUID orderedBy, TestingKit kit, String result, String status) {
         this.id = id;
         this.orderedBy = orderedBy;
         this.kit = kit;
@@ -18,7 +20,7 @@ public class Order {
         this.status = status;
     }
 
-    public Order(User orderedBy, TestingKit kit) {
+    public Order(UUID orderedBy, TestingKit kit) {
         this.orderedBy = orderedBy;
         this.kit = kit;
         this.status = "ordered";
