@@ -6,6 +6,7 @@ public class Order {
 
     @SerializedName("order_id")
     private Integer id;
+    @SerializedName("ordered_by")
     private User orderedBy;
     private TestingKit kit;
     private String result;
