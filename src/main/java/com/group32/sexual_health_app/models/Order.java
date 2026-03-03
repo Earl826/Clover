@@ -1,12 +1,16 @@
 package com.group32.sexual_health_app.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Order {
 
+    @SerializedName("order_id")
     private Integer id;
     private User orderedBy;
     private TestingKit kit;
     private String result;
     private String status;
+
 
 
     public Order(Integer id, User orderedBy, TestingKit kit, String result, String status) {
@@ -20,10 +24,11 @@ public class Order {
     public Order(User orderedBy, TestingKit kit) {
         this.orderedBy = orderedBy;
         this.kit = kit;
-        this.status = "ordered";
+        this.status = "Ordered";
     }
 
     public Integer getID(){return id;}
+    public User getOrderedBy(){return orderedBy;}
 
 }
 
