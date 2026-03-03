@@ -1,8 +1,12 @@
 package com.group32.sexual_health_app.models;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Order {
 
+    @SerializedName("order_id")
     private Integer id;
+    @SerializedName("ordered_by")
     private User orderedBy;
     private TestingKit kit;
     private String result;
@@ -25,6 +29,7 @@ public class Order {
     }
 
     public Integer getID(){return id;}
+    public User getOrderedBy(){return orderedBy;}
 
 }
 
