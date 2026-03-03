@@ -21,7 +21,7 @@ public class Order {
     public Order(User orderedBy, TestingKit kit) {
         this.orderedBy = orderedBy;
         this.kit = kit;
-        this.status = "ordered";
+        this.status = "Ordered";
     }
 
     public Integer getID(){return id;}

@@ -1,7 +1,9 @@
 package com.group32.sexual_health_app.controllers;
 
+import com.google.gson.Gson;
 import com.group32.sexual_health_app.models.Order;
 import com.group32.sexual_health_app.models.TestingKit;
+import com.group32.sexual_health_app.services.OrderService;
 import com.group32.sexual_health_app.services.TestKitService;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.utils.UserSession;
@@ -161,8 +163,10 @@ public class OrderKitController {
         // Create the local Order object
         Order pendingOrder = new Order(currentUser, kitToOrder);
 
-        // Mock order confirmation
+        OrderService orderService = OrderService.getInstance();
+        orderService.upsertOrder(pendingOrder);
         System.out.println("Order created for " + currentUser.getFirstName() + " - Kit: " + kitToOrder.getTestType());
+        System.out.println(new Gson().toJson(pendingOrder));
 
         Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
         successAlert.setTitle("Order Confirmed");
