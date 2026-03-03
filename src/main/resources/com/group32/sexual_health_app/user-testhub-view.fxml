@@ -24,6 +24,30 @@
                 </Label>
             </HBox>
 
+            <VBox fx:id="orderStatus" visible="false" managed="false" spacing="8.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #cccccc; -fx-border-radius: 10; -fx-padding: 15;">
+                <Label text="Track your order" textFill="#004D4F">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Test Kit:" textFill="#666666" />
+                    <Label fx:id="kitNameLabel" wrapText="true">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Status:" textFill="#666666" />
+                    <Label fx:id="statusLabel">
+                        <font>
+                            <Font name="System Bold" size="14.0" />
+                        </font>
+                    </Label>
+                </HBox>
+            </VBox>
+
             <Region VBox.vgrow="ALWAYS" />
 
             <HBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #00897b; -fx-background-radius: 10;">
