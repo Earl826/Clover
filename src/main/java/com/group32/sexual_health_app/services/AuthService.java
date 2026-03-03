@@ -59,11 +59,11 @@ public class AuthService extends BaseService{
                 Boolean isGuest = metadata.get("is_guest").getAsBoolean();
                 UUID id = UUID.fromString(userJson.get("id").getAsString());
 
-                // TODO : FIX THIS ADDRESSES NOT IN METADATA
+                String address = metadata.get("address").getAsString();
 
-                //String address = metadata.get("address").getAsString();
 
-                User user = new User(id, "", firstName, lastName, email, isAdmin, isGuest, null);
+
+                User user = new User(id, "", firstName, lastName, email, isAdmin, isGuest, address);
 
                 UserSession.initialize(token, user);
 
