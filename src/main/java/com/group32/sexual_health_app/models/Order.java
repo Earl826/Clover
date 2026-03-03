@@ -28,7 +28,7 @@ public class Order {
     }
 
     public Integer getID(){return id;}
+    public String getStatus(){return status;}
     public User getOrderedBy(){return orderedBy;}
-
 }
 

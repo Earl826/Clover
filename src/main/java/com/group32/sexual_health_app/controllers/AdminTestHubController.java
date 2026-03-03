@@ -2,6 +2,9 @@ package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Order;
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.services.OrderService;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,15 +16,34 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
+
+import static javafx.collections.FXCollections.observableArrayList;
 
 public class AdminTestHubController {
     private List<Order> allOrders = new ArrayList<>();
+    public OrderService orderService;
+    private ObservableList<String> orderTitles = observableArrayList();
 
     @FXML private ListView<String> orderListView;
     @FXML public Button createTestBtn;
 
-    public void initialize() {
+    public void initialize() throws ExecutionException, InterruptedException {
         //Get tests from database
+        orderService = OrderService.getInstance();
+        allOrders = orderService.getAllOrders().get();
+
+        for (Order order : allOrders) {
+            User orderedBy = order.getOrderedBy();
+            if (orderedBy == null) {
+                orderTitles.add(order.getID().toString() + ": Anonymous - " + order.getStatus());
+            }
+            else {
+                orderTitles.add(order.getID().toString() + ": " + order.getOrderedBy().getFullName() + " - " + order.getStatus());
+            }
+        }
+        orderListView.setItems(orderTitles);
+
         orderListView.setOnMouseClicked(event -> {
             String selectedTitle = orderListView.getSelectionModel().getSelectedItem();
             if (selectedTitle != null) {
