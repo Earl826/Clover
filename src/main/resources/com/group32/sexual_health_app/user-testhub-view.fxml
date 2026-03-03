@@ -41,7 +41,7 @@
                 <Separator />
 
                 <HBox alignment="CENTER_LEFT" style="-fx-padding: 5 15 5 15;">
-                    <ImageView fitHeight="24.0" fitWidth="24.0" pickOnBounds="true" preserveRatio="true">
+                    <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
                         <image> <Image url="@images/cargo-truck.png" /> </image> </ImageView>
                     <Region HBox.hgrow="ALWAYS" />
 
