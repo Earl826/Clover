@@ -11,7 +11,7 @@
 
 <?import javafx.scene.control.Button?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.group32.sexual_health_app.controllers.AdminTestDashboardController"
+            fx:controller="com.group32.sexual_health_app.controllers.AdminTestHubController"
             prefHeight="720.0" prefWidth="335.0">
 
     <center>

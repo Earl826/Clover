@@ -132,7 +132,7 @@ public class NavigationBar extends HBox {
         try {
             FXMLLoader fxmlLoader;
             if (isAdmin) {
-                fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-test-dashboard-view.fxml"));
+                fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-testhub-view.fxml"));
             } else {
                 fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
             }
