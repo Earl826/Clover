@@ -24,6 +24,14 @@
                 </Label>
             </HBox>
 
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Testing Hub" textFill="BLACK">
+                    <font>
+                        <Font name="System Bold" size="26.0" />
+                    </font>
+                </Label>
+            </HBox>
+
             <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
                 <content>
                     <VBox fx:id="ordersContainer" spacing="15.0" />
