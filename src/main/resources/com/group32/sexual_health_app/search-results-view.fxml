@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import components.SearchBar?>
+<?import com.group32.sexual_health_app.models.NavigationBar?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="TOP_CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.group32.sexual_health_app.controllers.SearchResultsController"
+      style="-fx-background-color: white;">
+
+    <VBox spacing="15" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="20" right="20" bottom="15" left="20"/>
+        </padding>
+
+        <SearchBar />
+
+        <VBox spacing="5" VBox.vgrow="ALWAYS" prefHeight="200">
+            <Label text="Knowledge Base" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+            <ListView fx:id="articleListView" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10;"/>
+        </VBox>
+
+        <VBox spacing="5" VBox.vgrow="ALWAYS" prefHeight="200">
+            <Label text="Test Results" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+            <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: #f4f4f4; -fx-padding: 15; -fx-background-radius: 10; -fx-border-color: #cccccc; -fx-border-radius: 10;">
+                <Label fx:id="testResultsPlaceholder" text="Test results will appear here." wrapText="true" textFill="#555555"/>
+            </VBox>
+        </VBox>
+    </VBox>
+
+    <NavigationBar maxWidth="Infinity" />
+
+</VBox>
