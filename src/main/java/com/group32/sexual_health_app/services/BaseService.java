@@ -61,7 +61,8 @@ public abstract class BaseService {
                 .uri(URI.create(url))
                 .header("apikey", API_KEY)
                 .header("Authorization", "Bearer " + token)
-                .header("Accept-Profile", "app");
+                .header("Accept-Profile", "app")
+                .header("Content-Profile", "app");
     }
 
     // creates standard Http request for accessing supabase authentication

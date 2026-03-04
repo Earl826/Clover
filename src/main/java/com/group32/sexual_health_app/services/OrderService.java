@@ -6,6 +6,8 @@ import com.google.gson.JsonObject;
 import com.group32.sexual_health_app.models.Order;
 import com.group32.sexual_health_app.models.Tag;
 import com.group32.sexual_health_app.models.TestingKit;
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.utils.UserSession;
 
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -36,15 +38,14 @@ public class OrderService extends BaseService {
         JsonObject order_data = new JsonObject();
         order_data.add("order_data", gson.fromJson(body, JsonObject.class));
 
-        try{
+        try {
             HttpRequest request = getBaseRequest("/rpc/upsert_order")
                     .POST(HttpRequest.BodyPublishers.ofString(order_data.toString()))
                     .build();
 
             HttpResponse<String> response = client.sendAsync(request, HttpResponse.BodyHandlers.ofString()).get();
             LOGGER.info("Upserted order: " + response.body());
-        }
-        catch(Exception e){
+        } catch (Exception e) {
             LOGGER.log(Level.SEVERE, e.getMessage(), e);
         }
 
@@ -59,7 +60,7 @@ public class OrderService extends BaseService {
                         ArrayList<Order> orders = new ArrayList<>();
 
                         JsonArray jsonArray = gson.fromJson(response.body(), JsonArray.class);
-                        for  (JsonElement jsonElement : jsonArray) {
+                        for (JsonElement jsonElement : jsonArray) {
                             JsonObject data = jsonElement.getAsJsonObject();
                             JsonElement order_data = data.get("order_data");
                             orders.add(gson.fromJson(order_data, Order.class));
@@ -83,7 +84,7 @@ public class OrderService extends BaseService {
                         ArrayList<Order> orders = new ArrayList<>();
 
                         JsonArray jsonArray = gson.fromJson(response.body(), JsonArray.class);
-                        for  (JsonElement jsonElement : jsonArray) {
+                        for (JsonElement jsonElement : jsonArray) {
                             JsonObject data = jsonElement.getAsJsonObject();
                             JsonElement order_data = data.get("order_data");
                             orders.add(gson.fromJson(order_data, Order.class));
@@ -100,7 +101,30 @@ public class OrderService extends BaseService {
     }
 
 
+    public boolean updateStatus(Integer orderId, String status) {
 
+
+        JsonObject data = new JsonObject();
+        data.addProperty("status", status);
+
+        HttpRequest request = getBaseRequest("/order?order_id=eq." + orderId).method("PATCH", HttpRequest.BodyPublishers.ofString(data.toString()))
+                .build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200 || response.statusCode() == 204) {
+                LOGGER.info("Order status updated successfully.");
+                return true;
+            } else {
+                LOGGER.warning("Failed to update order status: " + response.statusCode() + " - " + response.body());
+                return false;
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Network error updating order status", e);
+            return false;
+        }
+    }
 
 
 }
