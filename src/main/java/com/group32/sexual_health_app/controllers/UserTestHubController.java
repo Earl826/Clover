@@ -9,60 +9,102 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Collections;
 
 public class UserTestHubController {
 
-    @FXML private VBox orderStatus;
-    @FXML private Label addressLabel;
-    @FXML private Label statusLabel;
-    private String kitName;
-    private String status;
+    @FXML private VBox ordersContainer;
 
     @FXML
     public void initialize() {
         User currentUser = UserSession.getInstance().getUser();
 
-        OrderService.getInstance().getOrderByUserId(currentUser.getUserId()).thenAccept(orders -> {
+        if (currentUser != null && !currentUser.isGuest()) {
+            OrderService.getInstance().getOrderByUserId(currentUser.getUserId()).thenAccept(orders -> {
+                Platform.runLater(() -> {
+                    ordersContainer.getChildren().clear();
+                    if (orders != null && !orders.isEmpty()) {
+                        // Reverse the list so the newest orders show up at the top
+                        Collections.reverse(orders);
 
-            Platform.runLater(() -> {
-                if (orders != null && !orders.isEmpty()) {
-
-                    // Grab the most recent order
-                    Order latestOrder = orders.get(orders.size() - 1);
-
-                    // Set the status
-                    status = latestOrder.getStatus();
-                    statusLabel.setText("Status: " + status);
-
-                    String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
-                    addressLabel.setText("Testing kit en route to:\n" + userAddress);
-
-                    if (latestOrder.getKit() != null) {
-                        kitName = latestOrder.getKit().getTestType();
+                        for (Order order : orders) {
+                            VBox orderCard = createOrderDisplay(order, currentUser);
+                            ordersContainer.getChildren().add(orderCard);
+                        }
                     }
-
-                    orderStatus.setVisible(true);
-                    orderStatus.setManaged(true);
-                }
+                });
             });
-        });
+        }
     }
 
-    @FXML
-    public void handleTapForDetails() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Order Details");
-        alert.setHeaderText(null);
-        alert.setContentText("Kit Type: " + kitName + "\nCurrent Status: " + status);
-        alert.showAndWait();
+    private VBox createOrderDisplay(Order order, User currentUser) {
+        VBox card = new VBox();
+        card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #cccccc; -fx-border-radius: 10;");
+
+        VBox topSection = new VBox(10.0);
+        topSection.setStyle("-fx-padding: 15;");
+
+        String status = (order.getStatus() != null) ? order.getStatus() : "Ordered";
+        Label statusLabel = new Label("Status: " + status);
+        statusLabel.setStyle("-fx-text-fill: #00897b; -fx-font-weight: bold; -fx-font-size: 18px;");
+
+        String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
+        Label addressLabel = new Label("Testing kit en route to:\n" + userAddress);
+        addressLabel.setStyle("-fx-text-fill: #333333; -fx-font-size: 15px;");
+        addressLabel.setWrapText(true);
+        topSection.getChildren().addAll(statusLabel, addressLabel);
+
+        Separator separator = new Separator();
+
+        HBox bottomSection = new HBox();
+        bottomSection.setAlignment(Pos.CENTER_LEFT);
+        bottomSection.setStyle("-fx-padding: 5 15 5 15;");
+
+        ImageView truckIcon = new ImageView();
+        try {
+            String imagePath = getClass().getResource("com/group32/sexual_health_app/images/cargo-truck.png").toExternalForm();
+            truckIcon.setImage(new Image(imagePath));
+            truckIcon.setFitHeight(30.0);
+            truckIcon.setFitWidth(30.0);
+            truckIcon.setPreserveRatio(true);
+        } catch (Exception e) {
+            System.out.println("Could not load truck icon.");
+        }
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        Button detailsBtn = new Button("Tap for more details >");
+        detailsBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: black; -fx-font-size: 14px; -fx-cursor: hand;");
+        String kitName = (order.getKit() != null) ? order.getKit().getTestType() : "Custom Kit";
+
+        // Click for the specific order
+        detailsBtn.setOnAction(e -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Order Details");
+            alert.setHeaderText(null);
+            alert.setContentText("Kit Type: " + kitName + "\nCurrent Status: " + status);
+            alert.showAndWait();
+        });
+        bottomSection.getChildren().addAll(truckIcon, spacer, detailsBtn);
+        card.getChildren().addAll(topSection, separator, bottomSection);
+        return card;
     }
 
     @FXML
@@ -70,12 +112,9 @@ public class UserTestHubController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("order-kit-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
             stage.setScene(scene);
             stage.show();
-
         } catch (IOException e) {
             e.printStackTrace();
         }
