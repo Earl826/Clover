@@ -142,4 +142,39 @@ public class ArticleTest {
         assertFalse(a.isDraft());
         assertEquals(2, a.getTags().size());
     }
+
+    @Test
+    void testAddNullTag() {
+        Article a = new Article("title", "author", "body", "img", true);
+        a.addTag(null);
+         assertTrue(a.getTags().isEmpty());
+    }
+
+    @Test
+    void testConstructorWithNulls() {
+        Article a = new Article(null, null, null, null, false);
+        assertNull(a.getTitle());
+        assertNotNull(a.getTags());
+    }
+
+    @Test
+    void testDeserializationMissingIsDraft() {
+        String json = """
+                {
+                    "title": "no draft field"
+                }""";
+        Article a = new Gson().fromJson(json, Article.class);
+        assertFalse(a.isDraft());
+    }
+
+    @Test
+    void testDeserializationEmptyJson(){
+        String json = "{}";
+        Article a = new Gson().fromJson(json, Article.class);
+        assertNull(a.getTitle());
+        assertFalse(a.isDraft());
+
+    }
+
+
 }
