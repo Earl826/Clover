@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class OrderService extends BaseService {
 
@@ -87,6 +88,7 @@ public class OrderService extends BaseService {
                             JsonElement order_data = data.get("order_data");
                             orders.add(gson.fromJson(order_data, Order.class));
                         }
+                        LOGGER.info("Retrieved orders from DB: " + orders.size());
                         return orders;
                     }
                     LOGGER.warning("Failed to retrieve orders from DB: " + response.statusCode());

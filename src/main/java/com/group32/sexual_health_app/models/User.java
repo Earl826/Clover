@@ -1,15 +1,22 @@
 package com.group32.sexual_health_app.models;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.UUID;
 
 public class User {
 
+    @SerializedName("user_id")
     UUID userId;
     String username;
+    @SerializedName("first_name")
     String firstName;
+    @SerializedName("last_name")
     String lastName;
     String email;
+    @SerializedName("is_guest")
     Boolean isGuest = false;
+    @SerializedName("is_admin")
     Boolean isAdmin = false;
     String address;
 

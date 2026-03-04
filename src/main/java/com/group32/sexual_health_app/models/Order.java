@@ -6,6 +6,7 @@ public class Order {
 
     @SerializedName("order_id")
     private Integer id;
+    @SerializedName("ordered_by")
     private User orderedBy;
     private TestingKit kit;
     private String result;
@@ -28,7 +29,9 @@ public class Order {
     }
 
     public Integer getID(){return id;}
-    public String getStatus(){return status;}
     public User getOrderedBy(){return orderedBy;}
+    public TestingKit getKit() { return kit; }
+    public String getStatus() { return status; }
+
 }
 
