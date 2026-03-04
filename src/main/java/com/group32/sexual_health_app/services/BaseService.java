@@ -1,12 +1,15 @@
 package com.group32.sexual_health_app.services;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.group32.sexual_health_app.utils.LocalDateTimeAdapter;
 import com.group32.sexual_health_app.utils.UserSession;
 
 import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
+import java.time.LocalDateTime;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -21,7 +24,9 @@ public abstract class BaseService {
     protected static String API_KEY;
     protected static String AUTH_URL;
 
-    Gson gson = new Gson();
+    Gson gson = new GsonBuilder()
+            .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
+            .create();
 
     // fetches the supabase keys from the configuration file
     static {

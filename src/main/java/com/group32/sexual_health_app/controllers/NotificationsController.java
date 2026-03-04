@@ -1,6 +1,8 @@
 package com.group32.sexual_health_app.controllers;
 
+import com.group32.sexual_health_app.models.Notification;
 import com.group32.sexual_health_app.models.Settings;
+import com.group32.sexual_health_app.services.NotificationService;
 import com.group32.sexual_health_app.services.SettingsService;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -8,8 +10,11 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
+import java.lang.reflect.Array;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
 
 public class NotificationsController {
 
@@ -18,10 +23,12 @@ public class NotificationsController {
 
     private final ObservableList<String> items = FXCollections.observableArrayList();
     private SettingsService settingsService;
+    private NotificationService notificationService;
 
     @FXML
     public void initialize() {
         settingsService = SettingsService.getInstance();
+        notificationService = NotificationService.getInstance();
         notificationsListView.setItems(items);
 
         loadNotifications();
@@ -40,9 +47,19 @@ public class NotificationsController {
 
             emptyLabel.setText("");
 
+//            items.add(formatNotif("Reminder", "Hello!!!!", LocalDateTime.now()));
+//            items.add(formatNotif("Testing", "Consider booking a routine test this month.", LocalDateTime.now().minusDays(1)));
 
-            items.add(formatNotif("Reminder", "Hello!!!!", LocalDateTime.now()));
-            items.add(formatNotif("Testing", "Consider booking a routine test this month.", LocalDateTime.now().minusDays(1)));
+            List<Notification> notifications = notificationService.getAllNotifications().get();
+
+            for  (Notification notification : notifications) {
+                String newTitle = notification.getTitle();
+                if (notification.isRead())
+                {
+                    newTitle = "[Read] " + newTitle;
+                }
+                items.add(formatNotif(newTitle, notification.getBody(), notification.getDate()));
+            }
 
 
         } catch (Exception e) {
