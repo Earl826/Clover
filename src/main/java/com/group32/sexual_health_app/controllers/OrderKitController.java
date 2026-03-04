@@ -9,8 +9,10 @@ import com.group32.sexual_health_app.utils.UserSession;
 import com.group32.sexual_health_app.services.UserService;
 import com.group32.sexual_health_app.SexualHealthApp;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
@@ -178,6 +180,18 @@ public class OrderKitController {
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
 
             Stage stage = (Stage) mainSelectButton.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void onBackClicked(ActionEvent event){
+        try{
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
             stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
