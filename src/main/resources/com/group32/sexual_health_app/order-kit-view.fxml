@@ -9,14 +9,14 @@
 <BorderPane prefHeight="720.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group32.sexual_health_app.controllers.OrderKitController">
 
     <top>
-        <Label text="Select a Test Kit" textFill="#004D4F" BorderPane.alignment="CENTER">
-            <font>
-                <Font name="System Bold" size="24.0"/>
-            </font>
-            <padding>
-                <Insets top="20.0" bottom="10.0"/>
-            </padding>
-        </Label>
+        <HBox alignment="CENTER_LEFT" spacing="30.0" style="-fx-padding: 20 20 10 20;">
+            <Button text="← Back" onAction="#onBackClicked" style="-fx-background-color: transparent; -fx-text-fill: #00897b; -fx-font-size: 15px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0;"/>
+            <Label text="Select a Test Kit" textFill="#004D4F">
+                <font>
+                    <Font name="System Bold" size="24.0"/>
+                </font>
+            </Label>
+        </HBox>
     </top>
 
     <center>
@@ -24,8 +24,6 @@
             <padding>
                 <Insets top="10.0" left="20.0" right="20.0" bottom="20.0"/>
             </padding>
-
-            <Button text="← Back" onAction="#onBackClicked" style="-fx-background-color: transparent; -fx-text-fill: #00897b; -fx-font-weight: bold; -fx-cursor: hand;"/>
 
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <VBox HBox.hgrow="ALWAYS">
