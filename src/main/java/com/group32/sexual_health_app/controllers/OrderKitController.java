@@ -9,8 +9,10 @@ import com.group32.sexual_health_app.utils.UserSession;
 import com.group32.sexual_health_app.services.UserService;
 import com.group32.sexual_health_app.SexualHealthApp;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
@@ -120,26 +122,35 @@ public class OrderKitController {
         Optional<String> result = dialog.showAndWait();
 
         result.ifPresent(newAddress -> {
-            if (!newAddress.trim().isEmpty()) {
-                // Show a loading state
-                addressLabel.setText("Updating...");
-                addressLabel.setStyle("-fx-text-fill: #00897b;");
-
-                // Send the new address to the DB
-                CompletableFuture.supplyAsync(() -> {
-                    return UserService.getInstance().updateUserAddress(newAddress);}).thenAccept(success -> {
-                    // Jump back to the main page
-                    Platform.runLater(() -> {
-                        if (success) {
-                            setupAddressDisplay(); // update the page with new address
-                        } else {
-                            Alert alert = new Alert(Alert.AlertType.ERROR, "Failed to save address. Please try again.");
-                            alert.showAndWait();
-                            setupAddressDisplay(); // Revert to default if it failed
-                        }
-                    });
-                });
+            String trimmedAddress = newAddress.trim();
+            // Requires > 10 characters, at least one comma, and a UK-style postcode anywhere inside it
+            String postcodeRegex = ".*[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\\s?[0-9][A-Za-z]{2}\\s*";
+            if (trimmedAddress.length() < 10 || !trimmedAddress.contains(",") || !trimmedAddress.matches(postcodeRegex)) {
+                Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+                errorAlert.setTitle("Invalid Address");
+                errorAlert.setHeaderText("That address doesn't look quite right.");
+                errorAlert.setContentText("Please enter a full address including a comma and a valid postcode.\n\nExample: 52 Portswood Road, Southampton, SO14 4GH");
+                errorAlert.showAndWait();
+                return;
             }
+
+            addressLabel.setText("Updating...");
+            addressLabel.setStyle("-fx-text-fill: #00897b;");
+
+            // Send the address to the DB
+            CompletableFuture.supplyAsync(() -> {
+                return UserService.getInstance().updateUserAddress(trimmedAddress);
+            }).thenAccept(success -> {
+                Platform.runLater(() -> {
+                    if (success) {
+                        setupAddressDisplay();
+                    } else {
+                        Alert alert = new Alert(Alert.AlertType.ERROR, "Failed to save address. Please try again.");
+                        alert.showAndWait();
+                        setupAddressDisplay();
+                    }
+                });
+            });
         });
     }
 
@@ -169,7 +180,7 @@ public class OrderKitController {
         Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
         successAlert.setTitle("Order Confirmed");
         successAlert.setHeaderText("Order Placed Successfully!");
-        successAlert.setContentText("Your " + kitToOrder.getTestType() + " is being prepared and will be shipped to: " + currentUser.getAddress());
+        successAlert.setContentText("Your " + kitToOrder.getTestType() + " testing kit is being prepared and will be shipped to: " + currentUser.getAddress());
         successAlert.showAndWait();
 
         // Go back to Test Hub
@@ -178,6 +189,18 @@ public class OrderKitController {
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
 
             Stage stage = (Stage) mainSelectButton.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void onBackClicked(ActionEvent event){
+        try{
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
             stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();

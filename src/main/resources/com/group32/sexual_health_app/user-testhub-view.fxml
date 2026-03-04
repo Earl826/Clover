@@ -24,32 +24,11 @@
                 </Label>
             </HBox>
 
-            <VBox fx:id="orderStatus" visible="false" managed="false" style="-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #cccccc; -fx-border-radius: 10;">
-                <VBox spacing="10.0" style="-fx-padding: 15;">
-                    <Label fx:id="statusLabel" text="Status: Loading..." textFill="#00897b">
-                        <font>
-                            <Font name="System Bold" size="18.0" />
-                        </font>
-                    </Label>
-                    <Label fx:id="addressLabel" text="En route to..." textFill="#333333" wrapText="true">
-                        <font>
-                            <Font size="15.0" />
-                        </font>
-                    </Label>
-                </VBox>
-
-                <Separator />
-
-                <HBox alignment="CENTER_LEFT" style="-fx-padding: 5 15 5 15;">
-                    <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
-                        <image> <Image url="@images/cargo-truck.png" /> </image> </ImageView>
-                    <Region HBox.hgrow="ALWAYS" />
-
-                    <Button onAction="#handleTapForDetails" text="Tap for more details &gt;" style="-fx-background-color: transparent; -fx-text-fill: black; -fx-font-size: 14px; -fx-cursor: hand;" />
-                </HBox>
-            </VBox>
-
-            <Region VBox.vgrow="ALWAYS" />
+            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox fx:id="ordersContainer" spacing="15.0" />
+                </content>
+            </ScrollPane>
 
             <HBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #00897b; -fx-background-radius: 10;">
                 <Button onAction="#openOrderKitPage" alignment="CENTER" contentDisplay="RIGHT" text="Order new kit         " maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="60.0" style="-fx-background-color: #00897b; -fx-background-radius: 10; -fx-text-fill: #000000; -fx-font-size: 24px; -fx-font-weight: bold; -fx-cursor: hand;">
