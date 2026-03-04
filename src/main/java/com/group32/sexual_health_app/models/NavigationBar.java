@@ -1,11 +1,9 @@
 package com.group32.sexual_health_app.models;
 
 import com.group32.sexual_health_app.SexualHealthApp;
-import com.group32.sexual_health_app.utils.UserSession;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
@@ -21,19 +19,15 @@ public class NavigationBar extends HBox {
     private final double buttonSize = 30;
 
     public NavigationBar() {
-
         home = new Button();
         kBase = new Button();
         notifs = new Button();
-//        settings = new Button();
         testHub = new Button();
         getChildren().addAll(home, kBase, notifs, testHub);
-
 
         home.setOnAction(e -> goToHome());
         kBase.setOnAction(e -> goToKBase());
         notifs.setOnAction(e -> goToNotifs());
-//        settings.setOnAction(e -> goToSettings());
         testHub.setOnAction(e -> goToTestHub());
 
         //Image homeIcon = new Image(getClass().getResourceAsStream("/com/group32/sexual_health_app/images/home.png"),
@@ -94,52 +88,10 @@ public class NavigationBar extends HBox {
             e.printStackTrace();
         }
     }
-//For now, I made the bell icon load the settings page.
+
     private void goToNotifs() {
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("notifications-view.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-            ((Stage) notifs.getScene().getWindow()).setScene(scene);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+
     }
 
-//    private void goToSettings() {
-//        try {
-//            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("settings-view.fxml"));
-//            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-//            ((Stage) notifs.getScene().getWindow()).setScene(scene);
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//    }
-
-    private void goToTestHub() {
-        User currentUser = UserSession.getInstance().getUser();
-        boolean isAdmin = (currentUser != null && currentUser.isAdmin());
-
-        if (currentUser == null || currentUser.isGuest()) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Access Denied");
-            alert.setHeaderText(null);
-            alert.setContentText("Please login or register to access the Testing Hub.");
-            alert.showAndWait();
-
-            return;
-        }
-
-        try {
-            FXMLLoader fxmlLoader;
-            if (isAdmin) {
-                fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-testhub-view.fxml"));
-            } else {
-                fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
-            }
-            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-            ((Stage) notifs.getScene().getWindow()).setScene(scene);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
+    private void goToTestHub() {}
 }
