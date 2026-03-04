@@ -78,10 +78,10 @@ public class UserTestHubController {
 
         ImageView truckIcon = new ImageView();
         try {
-            String imagePath = getClass().getResource("com/group32/sexual_health_app/images/cargo-truck.png").toExternalForm();
+            String imagePath = getClass().getResource("/com/group32/sexual_health_app/images/cargo-truck.png").toExternalForm();
             truckIcon.setImage(new Image(imagePath));
-            truckIcon.setFitHeight(30.0);
-            truckIcon.setFitWidth(30.0);
+            truckIcon.setFitHeight(40.0);
+            truckIcon.setFitWidth(40.0);
             truckIcon.setPreserveRatio(true);
         } catch (Exception e) {
             System.out.println("Could not load truck icon.");
