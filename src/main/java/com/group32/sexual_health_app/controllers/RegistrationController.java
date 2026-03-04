@@ -44,7 +44,19 @@ public class RegistrationController {
 
         String sexuality = sexualityCombo.getValue() != null ? sexualityCombo.getValue() : "";
         String gender = genderCombo.getValue() != null ? genderCombo.getValue() : "";
-        String address = addressField.getText() != null ? addressField.getText() : "";
+        String address = addressField.getText() != null ? addressField.getText().trim() : "";
+
+        if (!address.isEmpty()) {
+            String ukPostcodeRegex = ".*[A-Za-z]{1,2}[0-9][A-Za-z0-9]?\\s?[0-9][A-Za-z]{2}\\s*";
+            if (address.length() < 10 || !address.contains(",") || !address.matches(ukPostcodeRegex)) {
+                Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+                errorAlert.setTitle("Invalid Address");
+                errorAlert.setHeaderText("That address doesn't look quite right.");
+                errorAlert.setContentText("Please enter a full address including a comma and a valid postcode.\n\nExample: 52 Portswood Road, Southampton, SO14 4GH");
+                errorAlert.showAndWait();
+                return;
+            }
+        }
 
         boolean success = AuthService.getInstance().signUp(
                 emailField.getText(),
