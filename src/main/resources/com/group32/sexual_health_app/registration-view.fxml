@@ -11,25 +11,20 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import com.group32.sexual_health_app.models.NavigationBar?>
+<?import components.SearchBar?>
 
 <VBox alignment="TOP_CENTER" prefHeight="720.0" prefWidth="335.0" spacing="10.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group32.sexual_health_app.controllers.RegistrationController">
     <padding>
-        <Insets bottom="10.0" left="0.0" right="0.0" top="15.0" />
+        <Insets top="15.0" />
     </padding>
 
-    <HBox alignment="CENTER_LEFT" spacing="10.0">
-        <padding>
+    <SearchBar>
+        <VBox.margin>
             <Insets left="20.0" right="20.0" />
-        </padding>
-        <TextField promptText="Search..." style="-fx-background-radius: 15; -fx-background-color: #f0f0f0;" HBox.hgrow="ALWAYS" />
-        <Label text="!" textFill="BLACK">
-            <font>
-                <Font name="System Bold" size="24.0" />
-            </font>
-        </Label>
-    </HBox>
+        </VBox.margin>
+    </SearchBar>
 
-    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: white;" VBox.vgrow="ALWAYS">
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: #F4F4F4;" VBox.vgrow="ALWAYS">
         <content>
             <VBox spacing="10.0">
                 <padding>
@@ -41,7 +36,7 @@
                         <Font name="System Bold" size="30.0" />
                     </font>
                     <padding>
-                        <Insets top="0" right="10" bottom="5" left="5"/>
+                        <Insets right="10" bottom="5" left="5"/>
                     </padding>
                 </Label>
 

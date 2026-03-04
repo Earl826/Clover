@@ -11,6 +11,7 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
+
 import java.io.IOException;
 
 public class NavigationBar extends HBox {
@@ -21,19 +22,15 @@ public class NavigationBar extends HBox {
     private final double buttonSize = 30;
 
     public NavigationBar() {
-
         home = new Button();
         kBase = new Button();
         notifs = new Button();
-//        settings = new Button();
         testHub = new Button();
         getChildren().addAll(home, kBase, notifs, testHub);
-
 
         home.setOnAction(e -> goToHome());
         kBase.setOnAction(e -> goToKBase());
         notifs.setOnAction(e -> goToNotifs());
-//        settings.setOnAction(e -> goToSettings());
         testHub.setOnAction(e -> goToTestHub());
 
         //Image homeIcon = new Image(getClass().getResourceAsStream("/com/group32/sexual_health_app/images/home.png"),
@@ -94,7 +91,7 @@ public class NavigationBar extends HBox {
             e.printStackTrace();
         }
     }
-//For now, I made the bell icon load the settings page.
+
     private void goToNotifs() {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("notifications-view.fxml"));

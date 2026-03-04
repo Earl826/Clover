@@ -6,6 +6,8 @@ import com.group32.sexual_health_app.models.Tag;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.KnowledgeBaseService;
 import com.group32.sexual_health_app.utils.UserSession;
+import com.group32.sexual_health_app.utils.SearchState;
+import com.group32.sexual_health_app.utils.FuzzySearch;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -130,6 +132,11 @@ public class KnowledgeBaseController {
         boolean isAdmin = (currentUser != null && currentUser.isAdmin());
         createArticleBtn.setVisible(isAdmin);
         createArticleBtn.setManaged(isAdmin);
+
+        SearchState.getInstance().searchQueryProperty().addListener((obs, oldVal, newVal) -> {
+            updateArticleList();
+        });
+
     }
 
     /**
@@ -143,7 +150,9 @@ public class KnowledgeBaseController {
         com.group32.sexual_health_app.models.User currentUser = com.group32.sexual_health_app.utils.UserSession.getInstance().getUser();
         boolean isAdmin = (currentUser != null && currentUser.isAdmin());
 
-        if (selectedTags.isEmpty()) {
+        String currentQuery = SearchState.getInstance().getSearchQuery();
+
+        if (selectedTags.isEmpty() && (currentQuery == null || currentQuery.isEmpty())) {
             headerText.setText("All Articles");
         } else {
             headerText.setText("Filtered Results");
@@ -153,20 +162,24 @@ public class KnowledgeBaseController {
             if (article.isDraft() && !isAdmin) {
                 continue;
             }
-            boolean matchFound = false;
-            if (selectedTags.isEmpty()) {
-                matchFound = true;
-            }
-            else {
+
+            // 1. Check Fuzzy Search
+            boolean matchesSearch = FuzzySearch.isMatch(currentQuery, article.getTitle());
+
+            // 2. Check Tags
+            boolean matchesTags = true;
+            if (!selectedTags.isEmpty()) {
+                matchesTags = false;
                 for (Tag tag : article.getTags()) {
                     if (selectedTags.contains(tag.getName())) {
-                        matchFound = true;
+                        matchesTags = true;
                         break;
                     }
                 }
             }
 
-            if (matchFound) {
+            // Add if both conditions are met
+            if (matchesSearch && matchesTags) {
                 String displayTitle = article.getTitle();
                 if (article.isDraft()) {
                     displayTitle += " (DRAFT)";
