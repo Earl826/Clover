@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import com.group32.sexual_health_app.models.NavigationBar?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.group32.sexual_health_app.controllers.UpdateOrderController"
+            prefWidth="335.0" prefHeight="720.0">
+
+    <VBox alignment="TOP_LEFT" spacing="10.0">
+        <padding>
+            <Insets top="20" left="15" right="15" bottom="20"/>
+        </padding>
+
+        <Label fx:id="IDLabel" wrapText="true">
+            <font>
+                <Font name="System Bold" size="22.0"/>
+            </font>
+        </Label>
+
+        <Label fx:id="infoLabel" textFill="#666666">
+            <font>
+                <Font name="System Italic" size="14.0"/>
+            </font>
+        </Label>
+    </VBox>
+
+    <bottom>
+        <NavigationBar/>
+    </bottom>
+
+</BorderPane>

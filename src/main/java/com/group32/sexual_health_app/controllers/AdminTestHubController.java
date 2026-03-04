@@ -34,12 +34,14 @@ public class AdminTestHubController {
         allOrders = orderService.getAllOrders().get();
 
         for (Order order : allOrders) {
-            User orderedBy = order.getOrderedBy();
-            if (orderedBy == null) {
-                orderTitles.add(order.getID().toString() + ": Anonymous - " + order.getStatus());
-            }
-            else {
-                orderTitles.add(order.getID().toString() + ": " + order.getOrderedBy().getFullName() + " - " + order.getStatus());
+            if (order.getStatus() != "Complete") { //Maybe we need enum?
+                User orderedBy = order.getOrderedBy();
+                if (orderedBy == null) {
+                    orderTitles.add(order.getID().toString() + ": Anonymous - " + order.getStatus());
+                }
+                else {
+                    orderTitles.add(order.getID().toString() + ": " + order.getOrderedBy().getFullName() + " - " + order.getStatus());
+                }
             }
         }
         orderListView.setItems(orderTitles);
