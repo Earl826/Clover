@@ -25,6 +25,8 @@
                 <Insets top="10.0" left="20.0" right="20.0" bottom="20.0"/>
             </padding>
 
+            <Button text="← Back" onAction="#onBackClicked" style="-fx-background-color: transparent; -fx-text-fill: #00897b; -fx-font-weight: bold;"/>
+
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <VBox HBox.hgrow="ALWAYS">
                     <Label fx:id="mainKitNameLabel" text="Loading..." textFill="BLACK">
