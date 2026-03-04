@@ -171,7 +171,7 @@ public class OrderKitController {
         Alert successAlert = new Alert(Alert.AlertType.INFORMATION);
         successAlert.setTitle("Order Confirmed");
         successAlert.setHeaderText("Order Placed Successfully!");
-        successAlert.setContentText("Your " + kitToOrder.getTestType() + " is being prepared and will be shipped to: " + currentUser.getAddress());
+        successAlert.setContentText("Your " + kitToOrder.getTestType() + " testing kit is being prepared and will be shipped to: " + currentUser.getAddress());
         successAlert.showAndWait();
 
         // Go back to Test Hub
