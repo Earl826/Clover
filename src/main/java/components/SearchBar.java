@@ -47,7 +47,7 @@ public class SearchBar extends HBox {
 
         searchField.setOnAction(event -> {
             if (!isKnowledgeBaseActive()) {
-                redirectToKnowledgeBase();
+                redirectToSearchResults();
             }
         });
 
@@ -63,12 +63,12 @@ public class SearchBar extends HBox {
         return stage != null && "Knowledge Base".equals(stage.getTitle());
     }
 
-    private void redirectToKnowledgeBase() {
+    private void redirectToSearchResults() {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("search-results-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
             Stage stage = (Stage) this.getScene().getWindow();
-            stage.setTitle("Knowledge Base");
+            stage.setTitle("Search Results");
             stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
