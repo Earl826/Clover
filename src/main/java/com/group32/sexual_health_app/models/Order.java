@@ -27,8 +27,7 @@ public class Order {
             this.status = OrderStatus.valueOf(status);
         }
         catch(IllegalArgumentException e){
-            this.status = null;
-            Logger.getLogger(Order.class.getName()).log(Level.WARNING, "Invalid order status: " + status);
+            throw new IllegalArgumentException("Invalid order status");
         }
     }
 
@@ -42,6 +41,7 @@ public class Order {
     public User getOrderedBy(){return orderedBy;}
     public TestingKit getKit() { return kit; }
     public OrderStatus getStatus() { return status; }
+    public String getResult() { return result; }
 
 }
 
