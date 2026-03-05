@@ -90,7 +90,7 @@ public class KnowledgeBaseService extends BaseService{
         article_data.add("article_data", gson.fromJson(body, JsonObject.class));
 
         try{
-            HttpRequest request = getBaseRequest("/rpc/upsert_article")
+            HttpRequest request = getBaseRequest("/rpc/upsert_article", "public")
                     .POST(HttpRequest.BodyPublishers.ofString(article_data.toString()))
                     .build();
 
@@ -111,7 +111,7 @@ public class KnowledgeBaseService extends BaseService{
         JsonObject data = new JsonObject();
         data.addProperty("id", article_id);
         try{
-            HttpRequest request = getBaseRequest("/rpc/delete_article")
+            HttpRequest request = getBaseRequest("/rpc/delete_article", "public")
                     .POST(HttpRequest.BodyPublishers.ofString(data.toString()))
                     .build();
 

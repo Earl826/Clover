@@ -53,7 +53,7 @@ public class TestKitService extends BaseService {
         kit_data.add("kit_data", gson.fromJson(body, JsonObject.class));
 
         try{
-            HttpRequest request = getBaseRequest("/rpc/upsert_kit")
+            HttpRequest request = getBaseRequest("/rpc/upsert_kit", "public")
                     .POST(HttpRequest.BodyPublishers.ofString(kit_data.toString()))
                     .build();
 

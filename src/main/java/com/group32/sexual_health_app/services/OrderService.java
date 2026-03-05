@@ -39,7 +39,7 @@ public class OrderService extends BaseService {
         order_data.add("order_data", gson.fromJson(body, JsonObject.class));
 
         try {
-            HttpRequest request = getBaseRequest("/rpc/upsert_order")
+            HttpRequest request = getBaseRequest("/rpc/upsert_order", "public")
                     .POST(HttpRequest.BodyPublishers.ofString(order_data.toString()))
                     .build();
 

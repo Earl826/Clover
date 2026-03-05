@@ -46,8 +46,12 @@ public abstract class BaseService {
         }
     }
 
-    // Creates standard Http request for accessing the supabase database
     protected HttpRequest.Builder getBaseRequest(String endPoint){
+        return getBaseRequest(endPoint, "app");
+    }
+
+    // Creates standard Http request for accessing the supabase database
+    protected HttpRequest.Builder getBaseRequest(String endPoint, String schema){
         String token = API_KEY;
         UserSession session = UserSession.getInstance();
 
@@ -61,8 +65,8 @@ public abstract class BaseService {
                 .uri(URI.create(url))
                 .header("apikey", API_KEY)
                 .header("Authorization", "Bearer " + token)
-                .header("Accept-Profile", "app")
-                .header("Content-Profile", "app");
+                .header("Accept-Profile", schema)
+                .header("Content-Profile", schema);
     }
 
     // creates standard Http request for accessing supabase authentication
