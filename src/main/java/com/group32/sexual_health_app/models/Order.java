@@ -1,6 +1,10 @@
 package com.group32.sexual_health_app.models;
 
 import com.google.gson.annotations.SerializedName;
+import com.group32.sexual_health_app.utils.OrderStatus;
+
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class Order {
 
@@ -10,7 +14,7 @@ public class Order {
     private User orderedBy;
     private TestingKit kit;
     private String result;
-    private String status;
+    private OrderStatus status;
 
 
 
@@ -19,19 +23,25 @@ public class Order {
         this.orderedBy = orderedBy;
         this.kit = kit;
         this.result = result;
-        this.status = status;
+        try{
+            this.status = OrderStatus.valueOf(status);
+        }
+        catch(IllegalArgumentException e){
+            this.status = null;
+            Logger.getLogger(Order.class.getName()).log(Level.WARNING, "Invalid order status: " + status);
+        }
     }
 
     public Order(User orderedBy, TestingKit kit) {
         this.orderedBy = orderedBy;
         this.kit = kit;
-        this.status = "Ordered";
+        this.status = OrderStatus.Ordered;
     }
 
     public Integer getID(){return id;}
     public User getOrderedBy(){return orderedBy;}
     public TestingKit getKit() { return kit; }
-    public String getStatus() { return status; }
+    public OrderStatus getStatus() { return status; }
 
 }
 

@@ -4,6 +4,7 @@ import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Order;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.OrderService;
+import com.group32.sexual_health_app.utils.OrderStatus;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -34,13 +35,13 @@ public class AdminTestHubController {
         allOrders = orderService.getAllOrders().get();
 
         for (Order order : allOrders) {
-            if (order.getStatus() != "Complete") { //Maybe we need enum?
+            if (order.getStatus() != OrderStatus.Processed) { //Maybe we need enum?
                 User orderedBy = order.getOrderedBy();
                 if (orderedBy == null) {
-                    orderTitles.add(order.getID().toString() + ": Anonymous - " + order.getStatus());
+                    orderTitles.add(order.getID().toString() + ": Anonymous - " + order.getStatus().toString());
                 }
                 else {
-                    orderTitles.add(order.getID().toString() + ": " + order.getOrderedBy().getFullName() + " - " + order.getStatus());
+                    orderTitles.add(order.getID().toString() + ": " + order.getOrderedBy().getFullName() + " - " + order.getStatus().toString());
                 }
             }
         }

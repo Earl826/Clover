@@ -60,7 +60,7 @@ public class UserTestHubController {
         VBox topSection = new VBox(10.0);
         topSection.setStyle("-fx-padding: 15;");
 
-        String status = (order.getStatus() != null) ? order.getStatus() : "Ordered";
+        String status = (order.getStatus() != null) ? order.getStatus().toString() : "Ordered";
         Label statusLabel = new Label("Status: " + status);
         statusLabel.setStyle("-fx-text-fill: #00897b; -fx-font-weight: bold; -fx-font-size: 18px;");
 
