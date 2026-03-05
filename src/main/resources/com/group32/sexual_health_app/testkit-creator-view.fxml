@@ -9,8 +9,8 @@
 <?import javafx.scene.text.Font?>
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import javafx.scene.layout.BorderPane?>
-
 <?import javafx.scene.control.TextArea?>
+
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.group32.sexual_health_app.controllers.TestkitCreatorController"
             prefWidth="335.0" prefHeight="720.0">

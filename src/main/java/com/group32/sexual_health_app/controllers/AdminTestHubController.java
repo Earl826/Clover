@@ -35,13 +35,13 @@ public class AdminTestHubController {
         allOrders = orderService.getAllOrders().get();
 
         for (Order order : allOrders) {
-            if (order.getStatus() != OrderStatus.Processed) { //Maybe we need enum?
+            if (order.getStatus() != OrderStatus.Processed) {
                 User orderedBy = order.getOrderedBy();
                 if (orderedBy == null) {
-                    orderTitles.add(order.getID().toString() + ": Anonymous - " + order.getStatus().toString());
+                    orderTitles.add(order.getID().toString() + ":  Anonymous  -  " + order.getStatus().toString());
                 }
                 else {
-                    orderTitles.add(order.getID().toString() + ": " + order.getOrderedBy().getFullName() + " - " + order.getStatus().toString());
+                    orderTitles.add(order.getID().toString() + ":  " + order.getOrderedBy().getFullName() + "  -  " + order.getStatus().toString());
                 }
             }
         }
@@ -50,8 +50,9 @@ public class AdminTestHubController {
         orderListView.setOnMouseClicked(event -> {
             String selectedTitle = orderListView.getSelectionModel().getSelectedItem();
             if (selectedTitle != null) {
+                String realTitle = selectedTitle.split(":")[0];
                 Order selectedOrder = allOrders.stream()
-                        .filter(k -> k.getID().toString().equals(selectedTitle))
+                        .filter(k -> k.getID().toString().equals(realTitle))
                         .findFirst()
                         .orElse(null);
 
@@ -67,7 +68,14 @@ public class AdminTestHubController {
     }
 
     public void openOrderView(Order order) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/update-order-view.fxml"));
+        javafx.scene.Parent root = loader.load();
 
+        UpdateOrderController controller = loader.getController();
+        controller.setOrderData(order);
+
+        Stage stage = (Stage) createTestBtn.getScene().getWindow();
+        stage.setScene(new Scene(root, 335, 720));
     }
 
     @FXML
