@@ -8,6 +8,7 @@
 <?import javafx.scene.text.Font?>
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import javafx.scene.control.TextField?>
+<?import components.SearchBar?>
 
 <?import javafx.scene.control.Button?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
@@ -19,6 +20,8 @@
             <padding>
                 <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
             </padding>
+
+            <SearchBar/>
 
             <Label text="Test Kit Orders">
                 <font>
