@@ -4,6 +4,8 @@ import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Order;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.OrderService;
+import com.group32.sexual_health_app.utils.FuzzySearch;
+import com.group32.sexual_health_app.utils.SearchState;
 import com.group32.sexual_health_app.utils.UserSession;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -25,11 +27,14 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 public class UserTestHubController {
 
     @FXML private VBox ordersContainer;
+    private List<Order> allOrders = new ArrayList<>();
 
     @FXML
     public void initialize() {
@@ -37,20 +42,36 @@ public class UserTestHubController {
 
         if (currentUser != null && !currentUser.isGuest()) {
             OrderService.getInstance().getOrderByUserId(currentUser.getUserId()).thenAccept(orders -> {
-                Platform.runLater(() -> {
-                    ordersContainer.getChildren().clear();
-                    if (orders != null && !orders.isEmpty()) {
-                        // Reverse the list so the newest orders show up at the top
-                        Collections.reverse(orders);
-
-                        for (Order order : orders) {
-                            VBox orderCard = createOrderDisplay(order, currentUser);
-                            ordersContainer.getChildren().add(orderCard);
-                        }
-                    }
-                });
+                if (orders != null && !orders.isEmpty()) {
+                    allOrders = orders;
+                    // Reverse the list so the newest orders show up at the top
+                    Collections.reverse(allOrders);
+                    Platform.runLater(this::updateOrderList);
+                }
             });
         }
+
+        SearchState.getInstance().searchQueryProperty().addListener((obs, oldVal, newVal) -> updateOrderList());
+
+    }
+
+    private void updateOrderList() {
+        Platform.runLater(() -> {
+            ordersContainer.getChildren().clear();
+            String currentQuery = SearchState.getInstance().getSearchQuery();
+            User currentUser = UserSession.getInstance().getUser();
+
+            for (Order order : allOrders) {
+                String kitName = (order.getKit() != null) ? order.getKit().getTestType() : "Custom Kit";
+                String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
+                String searchString = kitName + " - Delivered to: " + userAddress;
+
+                if (currentQuery == null || currentQuery.trim().isEmpty() || FuzzySearch.isMatch(currentQuery, searchString)) {
+                    VBox orderCard = createOrderDisplay(order, currentUser);
+                    ordersContainer.getChildren().add(orderCard);
+                }
+            }
+        });
     }
 
     private VBox createOrderDisplay(Order order, User currentUser) {
