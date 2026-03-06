@@ -24,7 +24,7 @@
         </VBox>
 
         <VBox spacing="5" VBox.vgrow="ALWAYS" prefHeight="200">
-            <Label text="Test Results" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
+            <Label text="Testing" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
             <ListView fx:id="orderListView" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10;"/>
         </VBox>
     </VBox>
