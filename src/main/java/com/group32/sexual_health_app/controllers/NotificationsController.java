@@ -2,19 +2,20 @@ package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.models.Notification;
 import com.group32.sexual_health_app.models.Settings;
+import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.NotificationService;
 import com.group32.sexual_health_app.services.SettingsService;
+import com.group32.sexual_health_app.utils.UserSession;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 
-import java.lang.reflect.Array;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class NotificationsController {
 
@@ -37,7 +38,6 @@ public class NotificationsController {
     private void loadNotifications() {
         try {
             Settings s = settingsService.getSettings().get();
-
             items.clear();
 
             if (!s.isNotificationsEnabled()) {
@@ -45,22 +45,56 @@ public class NotificationsController {
                 return;
             }
 
-            emptyLabel.setText("");
+            User currentUser = UserSession.getInstance().getUser();
+            NotificationService notificationService = NotificationService.getInstance();
 
-//            items.add(formatNotif("Reminder", "Hello!!!!", LocalDateTime.now()));
-//            items.add(formatNotif("Testing", "Consider booking a routine test this month.", LocalDateTime.now().minusDays(1)));
-
-            List<Notification> notifications = notificationService.getAllNotifications().get();
-
-            for  (Notification notification : notifications) {
-                String newTitle = notification.getTitle();
-                if (notification.isRead())
-                {
-                    newTitle = "[Read] " + newTitle;
-                }
-                items.add(formatNotif(newTitle, notification.getBody(), notification.getDate()));
+            if (currentUser == null) {
+                emptyLabel.setText("No user logged in.");
+                return;
             }
 
+            emptyLabel.setText("");
+
+            // Demo Notifs
+
+            if (currentUser.isGuest()) {
+
+                items.add(formatNotif(
+                        "Guest Mode",
+                        "You are using the app as a guest. Some features may be limited.",
+                        LocalDateTime.now().minusMinutes(10)
+                ));
+
+            } else {
+
+                items.add(formatNotif(
+                        "Welcome " + currentUser.getFullName(),
+                        "Thanks for logging in to the Sexual Health App.",
+                        LocalDateTime.now().minusMinutes(5)
+                ));
+
+                items.add(formatNotif(
+                        "Reminder",
+                        "Don't forget to check the Knowledge Base for health information.",
+                        LocalDateTime.now().minusHours(2)
+                ));
+
+                items.add(formatNotif(
+                        "Privacy",
+                        "You can review your privacy settings in the Settings page.",
+                        LocalDateTime.now().minusDays(1)
+                ));
+
+                List<Notification> notifications = notificationService.getAllNotifications().get();
+
+                for (Notification notification : notifications) {
+                    items.add(formatNotif(
+                            notification.getTitle(),
+                            notification.getBody(),
+                            notification.getDate()
+                    ));
+                }
+            }
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -73,19 +107,39 @@ public class NotificationsController {
         return title + " • " + t + "\n" + message;
     }
 
+
     @FXML
     private void onMarkAllRead() {
-        for (int i = 0; i < items.size(); i++) {
-            String s = items.get(i);
-            if (!s.startsWith("[Read] ")) {
-                items.set(i, "[Read] " + s);
+        try {
+            User currentUser = UserSession.getInstance().getUser();
+
+            if (currentUser != null) {
+                notificationService.markAllAsRead(currentUser.getUserId()).get();
             }
+
+            loadNotifications();
+        } catch (Exception e) {
+            e.printStackTrace();
+            emptyLabel.setText("Could not mark notifications as read.");
         }
     }
 
     @FXML
     private void onClearAll() {
-        items.clear();
-        emptyLabel.setText("No notifications.");
+        try {
+            User currentUser = UserSession.getInstance().getUser();
+
+            if (currentUser != null) {
+                notificationService.clearAllForUser(currentUser.getUserId()).get();
+            }
+
+            items.clear();
+            emptyLabel.setText("No notifications.");
+        } catch (Exception e) {
+            e.printStackTrace();
+            emptyLabel.setText("Could not clear notifications.");
+        }
+
     }
+
 }

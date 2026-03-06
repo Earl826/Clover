@@ -1,7 +1,7 @@
 package com.group32.sexual_health_app.services;
 
+import com.google.gson.JsonObject;
 import com.group32.sexual_health_app.models.Notification;
-import com.group32.sexual_health_app.models.Tag;
 import com.group32.sexual_health_app.utils.UserSession;
 
 import java.net.http.HttpRequest;
@@ -17,9 +17,6 @@ public class NotificationService extends BaseService {
 
     private static NotificationService instance;
 
-    private NotificationService() {
-    }
-
     public static NotificationService getInstance() {
         if (instance == null) {
             instance = new NotificationService();
@@ -27,9 +24,26 @@ public class NotificationService extends BaseService {
         return instance;
     }
 
+    private NotificationService() {}
+
+    public CompletableFuture<List<Notification>> getNotificationsForUser(UUID userId) {
+        HttpRequest request = getBaseRequest("/notification?user_id=eq." + userId + "&order=date.desc")
+                .GET()
+                .build();
+
+        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                .thenApply(response -> {
+                    if (response.statusCode() == 200) {
+                        Notification[] notificationsArray = gson.fromJson(response.body(), Notification[].class);
+                        return Arrays.asList(notificationsArray);
+                    }
+                    return new ArrayList<>();
+                });
+    }
+
     public CompletableFuture<List<Notification>> getAllNotifications() {
 
-        UserSession  session = UserSession.getInstance();
+        UserSession session = UserSession.getInstance();
         if (session == null || session.getUser() == null || session.getUser().isGuest()) {
             LOGGER.info("User is not logged in");
             return CompletableFuture.completedFuture(new ArrayList<>());
@@ -37,7 +51,7 @@ public class NotificationService extends BaseService {
 
         UUID user_id = session.getUser().getUserId();
 
-        HttpRequest request = getBaseRequest("/notification?select=*&user_id=eq." + user_id).GET().build();
+        HttpRequest request = getBaseRequest("/notification?select=*&user_id=eq." + user_id + "&order=date.desc").GET().build();
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(response -> {
                     if (response.statusCode() == 200) {
@@ -54,5 +68,33 @@ public class NotificationService extends BaseService {
     }
 
 
+    public CompletableFuture<Void> markAllAsRead(UUID userId) {
+        JsonObject body = new JsonObject();
+        body.addProperty("is_read", true);
 
+        HttpRequest request = getBaseRequest("/notification?user_id=eq." + userId)
+                .method("PATCH", HttpRequest.BodyPublishers.ofString(body.toString()))
+                .header("Content-Type", "application/json")
+                .build();
+
+        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                .thenAccept(response -> {
+                    if (response.statusCode() != 200 && response.statusCode() != 204) {
+                        LOGGER.warning("Failed to mark notifications as read: " + response.body());
+                    }
+                });
+    }
+
+    public CompletableFuture<Void> clearAllForUser(UUID userId) {
+        HttpRequest request = getBaseRequest("/notification?user_id=eq." + userId)
+                .DELETE()
+                .build();
+
+        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                .thenAccept(response -> {
+                    if (response.statusCode() != 200 && response.statusCode() != 204) {
+                        LOGGER.warning("Failed to clear notifications: " + response.body());
+                    }
+                });
+    }
 }
