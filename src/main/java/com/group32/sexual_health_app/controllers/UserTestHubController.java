@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -115,14 +116,25 @@ public class UserTestHubController {
         detailsBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: black; -fx-font-size: 14px; -fx-cursor: hand;");
         String kitName = (order.getKit() != null) ? order.getKit().getTestType() : "Custom Kit";
 
-        // Click for the specific order
         detailsBtn.setOnAction(e -> {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Order Details");
-            alert.setHeaderText(null);
-            alert.setContentText("Kit Type: " + kitName + "\nCurrent Status: " + status);
-            alert.showAndWait();
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("private-result-viewer.fxml"));
+                Parent root = fxmlLoader.load();
+
+                PrivateResultViewerController controller = fxmlLoader.getController();
+                controller.setOrder(order);
+
+                Stage stage = new Stage();
+                stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+                stage.setScene(new Scene(root));
+                stage.setResizable(false);
+                stage.showAndWait();
+
+            } catch (IOException ex) {
+                ex.printStackTrace();
+            }
         });
+
         bottomSection.getChildren().addAll(truckIcon, spacer, detailsBtn);
         card.getChildren().addAll(topSection, separator, bottomSection);
         return card;
