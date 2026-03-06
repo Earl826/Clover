@@ -4,7 +4,9 @@ import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Order;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.OrderService;
+import com.group32.sexual_health_app.utils.FuzzySearch;
 import com.group32.sexual_health_app.utils.OrderStatus;
+import com.group32.sexual_health_app.utils.SearchState;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -30,22 +32,12 @@ public class AdminTestHubController {
     @FXML public Button createTestBtn;
 
     public void initialize() throws ExecutionException, InterruptedException {
-        //Get tests from database
         orderService = OrderService.getInstance();
         allOrders = orderService.getAllOrders().get();
 
-        for (Order order : allOrders) {
-            if (order.getStatus() != OrderStatus.Processed) {
-                User orderedBy = order.getOrderedBy();
-                if (orderedBy == null) {
-                    orderTitles.add(order.getID().toString() + ":  Anonymous  -  " + order.getStatus().toString());
-                }
-                else {
-                    orderTitles.add(order.getID().toString() + ":  " + order.getOrderedBy().getFullName() + "  -  " + order.getStatus().toString());
-                }
-            }
-        }
-        orderListView.setItems(orderTitles);
+        updateOrderList();
+
+        SearchState.getInstance().searchQueryProperty().addListener((obs, oldVal, newVal) -> updateOrderList());
 
         orderListView.setOnMouseClicked(event -> {
             String selectedTitle = orderListView.getSelectionModel().getSelectedItem();
@@ -65,6 +57,28 @@ public class AdminTestHubController {
                 }
             }
         });
+    }
+
+    private void updateOrderList() {
+        orderTitles.clear();
+        String currentQuery = SearchState.getInstance().getSearchQuery();
+
+        for (Order order : allOrders) {
+            if (order.getStatus() != OrderStatus.Processed) {
+                User orderedBy = order.getOrderedBy();
+                String title;
+                if (orderedBy == null) {
+                    title = order.getID().toString() + ":  Anonymous  -  " + order.getStatus().toString();
+                } else {
+                    title = order.getID().toString() + ":  " + order.getOrderedBy().getFullName() + "  -  " + order.getStatus().toString();
+                }
+
+                if (currentQuery == null || currentQuery.trim().isEmpty() || FuzzySearch.isMatch(currentQuery, title)) {
+                    orderTitles.add(title);
+                }
+            }
+        }
+        orderListView.setItems(orderTitles);
     }
 
     public void openOrderView(Order order) throws IOException {
