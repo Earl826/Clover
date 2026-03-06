@@ -8,7 +8,7 @@ import java.util.UUID;
 public class Notification {
 
     @SerializedName("notification_id")
-    private UUID notificationId;
+    private int notificationId;
 
     @SerializedName("user_id")
     private UUID userId;
@@ -17,7 +17,7 @@ public class Notification {
     private String body;
     private LocalDateTime date;
 
-    @SerializedName("is_read")
+    @SerializedName("read")
     private Boolean isRead;
 
     public Notification() {
@@ -30,7 +30,7 @@ public class Notification {
         this.isRead = isRead;
     }
 
-    public UUID getNotificationId() {
+    public int getNotificationId() {
         return notificationId;
     }
 

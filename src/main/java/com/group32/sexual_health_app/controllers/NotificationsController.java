@@ -46,6 +46,7 @@ public class NotificationsController {
             }
 
             User currentUser = UserSession.getInstance().getUser();
+            NotificationService notificationService = NotificationService.getInstance();
 
             if (currentUser == null) {
                 emptyLabel.setText("No user logged in.");
@@ -83,6 +84,16 @@ public class NotificationsController {
                         "You can review your privacy settings in the Settings page.",
                         LocalDateTime.now().minusDays(1)
                 ));
+
+                List<Notification> notifications = notificationService.getAllNotifications().get();
+
+                for (Notification notification : notifications) {
+                    items.add(formatNotif(
+                            notification.getTitle(),
+                            notification.getBody(),
+                            notification.getDate()
+                    ));
+                }
             }
 
         } catch (Exception e) {
