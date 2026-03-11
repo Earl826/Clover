@@ -39,6 +39,8 @@
                 <ComboBox fx:id="statusChoices"/>
             </HBox>
 
+            <TextField promptText="Enter result..." fx:id="resultField"/>
+
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
                 <Button mnemonicParsing="false" text="Save" onAction="#onSaveButtonClick"/>
             </HBox>

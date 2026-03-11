@@ -126,5 +126,30 @@ public class OrderService extends BaseService {
         }
     }
 
+    public boolean updateResult(Integer orderId, String result) {
+
+
+        JsonObject data = new JsonObject();
+        data.addProperty("result", result);
+
+        HttpRequest request = getBaseRequest("/order?order_id=eq." + orderId).method("PATCH", HttpRequest.BodyPublishers.ofString(data.toString()))
+                .build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200 || response.statusCode() == 204) {
+                LOGGER.info("Order result updated successfully.");
+                return true;
+            } else {
+                LOGGER.warning("Failed to update order result: " + response.statusCode() + " - " + response.body());
+                return false;
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Network error updating order result", e);
+            return false;
+        }
+    }
+
 
 }
