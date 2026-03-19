@@ -107,7 +107,7 @@ public class SettingsController {
     }
     @FXML
     private void onDeleteAccountClick() {
-        Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert confirmAlert = new Alert(Alert.AlertType.WARNING);
         confirmAlert.setTitle("Delete Account");
         confirmAlert.setHeaderText("WARNING: This action is permanent.");
         confirmAlert.setContentText("Are you absolutely sure you want to delete your account? All your orders, articles, and data will be permanently erased.");
