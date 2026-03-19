@@ -96,6 +96,16 @@
                        onAction="#openPrivacyPolicy"
                        style="-fx-text-fill: #00897b;"/>
 
+            <Region VBox.vgrow="ALWAYS" /> <Separator />
+
+            <Button text="Delete Account"
+                    maxWidth="Infinity"
+                    onAction="#onDeleteAccountClick"
+                    style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;">
+                <VBox.margin>
+                    <Insets top="10.0" />
+                </VBox.margin>
+            </Button>
         </VBox>
 
     </center>
