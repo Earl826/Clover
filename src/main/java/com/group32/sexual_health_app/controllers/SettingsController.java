@@ -110,7 +110,7 @@ public class SettingsController {
         Alert confirmAlert = new Alert(Alert.AlertType.WARNING);
         confirmAlert.setTitle("Delete Account");
         confirmAlert.setHeaderText("WARNING: This action is permanent.");
-        confirmAlert.setContentText("Are you absolutely sure you want to delete your account? All your orders, articles, and data will be permanently erased.");
+        confirmAlert.setContentText("Are you absolutely sure you want to delete your account? All your orders and other data will be permanently erased.");
         Optional<ButtonType> result = confirmAlert.showAndWait();
 
         if (result.isPresent() && result.get() == ButtonType.OK) {
