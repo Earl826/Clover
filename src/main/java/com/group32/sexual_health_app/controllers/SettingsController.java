@@ -1,9 +1,15 @@
 package com.group32.sexual_health_app.controllers;
 
+import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Settings;
 import com.group32.sexual_health_app.services.SettingsService;
+import com.group32.sexual_health_app.services.UserService;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.fxml.FXMLLoader;
+import java.util.Optional;
 import java.awt.Desktop;
 import java.net.URI;
 
@@ -97,6 +103,33 @@ public class SettingsController {
         } catch (Exception e) {
             e.printStackTrace();
             statusLabel.setText("Could not open privacy policy");
+        }
+    }
+    @FXML
+    private void onDeleteAccountClick() {
+        Alert confirmAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmAlert.setTitle("Delete Account");
+        confirmAlert.setHeaderText("WARNING: This action is permanent.");
+        confirmAlert.setContentText("Are you absolutely sure you want to delete your account? All your orders, articles, and data will be permanently erased.");
+        Optional<ButtonType> result = confirmAlert.showAndWait();
+
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            statusLabel.setText("Deleting...");
+            boolean success = UserService.getInstance().deleteAccount();
+            if (success) {
+                try {
+                    FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("login-view.fxml"));
+                    Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+                    Stage stage = (Stage) statusLabel.getScene().getWindow();
+                    stage.setScene(scene);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+            } else {
+                Alert errorAlert = new Alert(Alert.AlertType.ERROR, "Failed to delete account. Please try again later.");
+                errorAlert.showAndWait();
+                statusLabel.setText("");
+            }
         }
     }
 }
