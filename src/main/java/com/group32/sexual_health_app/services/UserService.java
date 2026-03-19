@@ -56,4 +56,22 @@ public class UserService extends BaseService{
         }
     }
 
+    public boolean deleteAccount() {
+        User user = UserSession.getInstance().getUser();
+        if (user == null || user.isGuest()) return false;
+        HttpRequest request = getBaseRequest("/rpc/delete_user_account").POST(HttpRequest.BodyPublishers.noBody()).build();
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() >= 200 && response.statusCode() < 300) {
+                LOGGER.info("Account successfully deleted.");
+                return true;
+            } else {
+                LOGGER.warning("Failed to delete account: " + response.statusCode());
+                return false;
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error deleting account", e);
+            return false;
+        }
+    }
 }
