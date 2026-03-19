@@ -59,7 +59,7 @@ public class UserService extends BaseService{
     public boolean deleteAccount() {
         User user = UserSession.getInstance().getUser();
         if (user == null || user.isGuest()) return false;
-        HttpRequest request = getBaseRequest("/rpc/delete_user_account").POST(HttpRequest.BodyPublishers.noBody()).build();
+        HttpRequest request = getBaseRequest("/rpc/delete_user_account", "public").POST(HttpRequest.BodyPublishers.noBody()).build();
         try {
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             if (response.statusCode() >= 200 && response.statusCode() < 300) {
