@@ -29,8 +29,15 @@ public class ArticleViewController {
         bodyLabel.setText(article.getBody());
 
         if (article.getImagePath() != null && !article.getImagePath().isEmpty()) {
-            try{
-                articleImage.setImage(new Image(getClass().getResourceAsStream(article.getImagePath())));
+            try {
+                String path = article.getImagePath();
+                if (path.startsWith("http")) {
+                    articleImage.setImage(new Image(path, true));
+                } else {
+                    articleImage.setImage(new Image(getClass().getResourceAsStream(path)));
+                }
+                articleImage.setVisible(true);
+                articleImage.setManaged(true);
             } catch(Exception e) {
                 System.out.println("Could not load image: " + article.getImagePath());
             }

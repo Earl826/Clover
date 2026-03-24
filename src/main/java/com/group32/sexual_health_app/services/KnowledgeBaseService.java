@@ -13,6 +13,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.UUID;
+
+import java.io.File;
+
+import java.nio.file.Files;
 
 import com.group32.sexual_health_app.models.Tag;
 
@@ -120,6 +125,45 @@ public class KnowledgeBaseService extends BaseService{
         }
         catch(Exception e){
             LOGGER.log(Level.SEVERE, e.getMessage(), e);
+        }
+    }
+
+    // Uploads an image to the Supabase storage bucket and returns the public URL.
+    public String uploadImage(File file) {
+        if (file == null) return "";
+
+        try {
+            String extension = "";
+            int i = file.getName().lastIndexOf('.');
+            if (i > 0) extension = file.getName().substring(i);
+            String uniqueFileName = UUID.randomUUID().toString() + extension;
+
+            byte[] fileBytes = Files.readAllBytes(file.toPath());
+            String mimeType = Files.probeContentType(file.toPath());
+            if (mimeType == null) mimeType = "application/octet-stream";
+
+            String baseUrl = PROJECT_URL.replace("/rest/v1", "");
+            String uploadUrl = baseUrl + "/storage/v1/object/article-images/" + uniqueFileName;
+
+            String token = API_KEY;
+            com.group32.sexual_health_app.utils.UserSession session = com.group32.sexual_health_app.utils.UserSession.getInstance();
+            if (session != null && session.getAuthToken() != null) {
+                token = session.getAuthToken();
+            }
+
+            HttpRequest request = HttpRequest.newBuilder().uri(java.net.URI.create(uploadUrl)).header("apikey", API_KEY).header("Authorization", "Bearer " + token).header("Content-Type", mimeType).POST(HttpRequest.BodyPublishers.ofByteArray(fileBytes)).build();
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200) {
+                LOGGER.info("Successfully uploaded image.");
+                return baseUrl + "/storage/v1/object/public/article-images/" + uniqueFileName;
+            } else {
+                LOGGER.warning("Failed to upload image: " + response.statusCode() + " - " + response.body());
+                return "";
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Error uploading image", e);
+            return "";
         }
     }
 }

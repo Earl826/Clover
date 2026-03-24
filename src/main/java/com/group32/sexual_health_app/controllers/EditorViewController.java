@@ -20,8 +20,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.TilePane;
+import javafx.scene.control.Alert;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
@@ -37,12 +40,15 @@ public class EditorViewController {
     private Dictionary<Label, Tag> labelToTag = new Hashtable<>();
     private Set<Tag> selectedTags = new HashSet<>();
     private Set<Label> selectedLabels = new HashSet<>();
+    private File selectedImageFile = null;
+    private String currentImagePath = "";
 
     @FXML private TilePane tagListView;
     @FXML private javafx.scene.layout.VBox filterContainer;
     @FXML private TextField titleField;
     @FXML private TextArea bodyField;
     @FXML private Button deleteButton;
+    @FXML private Label imageNameLabel;
 
     @FXML
     public void initialize() throws ExecutionException, InterruptedException {
@@ -75,6 +81,7 @@ public class EditorViewController {
         author = a.getAuthor();
         id = a.getID();
         hasId.set(true);
+        currentImagePath = a.getImagePath() != null ? a.getImagePath() : "";
     }
 
     private void addTileNode(Tag tag) {
@@ -129,11 +136,17 @@ public class EditorViewController {
 
     @FXML
     public void onSaveDraftButtonClick(ActionEvent actionEvent) {
+        // Check if the user has uploaded a new image to use, if not then use the old one
+        String finalImagePath = currentImagePath;
+        if (selectedImageFile != null) {
+            finalImagePath = kbService.uploadImage(selectedImageFile);
+        }
+
         Article article;
         if (id != null) {
-            article = new Article(id, title.getValue(), author, body.getValue(), "", true);
+            article = new Article(id, title.getValue(), author, body.getValue(), finalImagePath, true);
         } else {
-            article = new Article(title.getValue(), author, body.getValue(), "", true);
+            article = new Article(title.getValue(), author, body.getValue(), finalImagePath, true);
         }
         for (Tag tag : selectedTags) {
             article.addTag(tag);
@@ -151,11 +164,17 @@ public class EditorViewController {
 
     @FXML
     public void onPublishButtonClick(ActionEvent actionEvent) {
+        // Check if the user has uploaded a new image to use, if not then use the old one
+        String finalImagePath = currentImagePath;
+        if (selectedImageFile != null) {
+            finalImagePath = kbService.uploadImage(selectedImageFile);
+        }
+
         Article article;
         if (id != null) {
-            article = new Article(id, title.getValue(), author, body.getValue(), "", false);
+            article = new Article(id, title.getValue(), author, body.getValue(), finalImagePath, false);
         } else {
-            article = new Article(title.getValue(), author, body.getValue(), "", false);
+            article = new Article(title.getValue(), author, body.getValue(), finalImagePath, false);
         }
         for (Tag tag : selectedTags) {
             article.addTag(tag);
@@ -179,6 +198,26 @@ public class EditorViewController {
             stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void onUploadImageClick(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select Article Cover Image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.webp")
+        );
+        Stage stage = (Stage) titleField.getScene().getWindow();
+        File file = fileChooser.showOpenDialog(stage);
+        if (file != null) {
+            if (file.length() > 5242880) {
+                Alert alert = new Alert(Alert.AlertType.ERROR, "File size is too large! Please select an image under 5MB.");
+                alert.showAndWait();
+                return;
+            }
+            selectedImageFile = file;
+            imageNameLabel.setText(file.getName());
         }
     }
 }
