@@ -142,7 +142,8 @@ public class KnowledgeBaseService extends BaseService{
             String mimeType = Files.probeContentType(file.toPath());
             if (mimeType == null) mimeType = "application/octet-stream";
 
-            String uploadUrl = PROJECT_URL + "/storage/v1/object/article-images/" + uniqueFileName;
+            String baseUrl = PROJECT_URL.replace("/rest/v1", "");
+            String uploadUrl = baseUrl + "/storage/v1/object/article-images/" + uniqueFileName;
 
             String token = API_KEY;
             com.group32.sexual_health_app.utils.UserSession session = com.group32.sexual_health_app.utils.UserSession.getInstance();
@@ -155,7 +156,7 @@ public class KnowledgeBaseService extends BaseService{
 
             if (response.statusCode() == 200) {
                 LOGGER.info("Successfully uploaded image.");
-                return PROJECT_URL + "/storage/v1/object/public/article-images/" + uniqueFileName;
+                return baseUrl + "/storage/v1/object/public/article-images/" + uniqueFileName;
             } else {
                 LOGGER.warning("Failed to upload image: " + response.statusCode() + " - " + response.body());
                 return "";
