@@ -4,6 +4,8 @@ import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Settings;
 import com.group32.sexual_health_app.services.SettingsService;
 import com.group32.sexual_health_app.services.UserService;
+import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.utils.UserSession;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.Scene;
@@ -28,10 +30,20 @@ public class SettingsController {
     @FXML private CheckBox appLockCheckBox;
     @FXML private PasswordField pinField;
 
+    @FXML private Button deleteButton;
+    @FXML private Separator deleteSeparator;
     @FXML private Label statusLabel;
 
     @FXML
     public void initialize() throws ExecutionException, InterruptedException {
+        User currentUser = UserSession.getInstance().getUser();
+        if (currentUser != null && currentUser.isGuest()) {
+            deleteButton.setVisible(false);
+            deleteButton.setManaged(false);
+            deleteSeparator.setVisible(false);
+            deleteSeparator.setManaged(false);
+        }
+
         settingsService = SettingsService.getInstance();
 
         hourSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(0, 23, 9));
@@ -110,7 +122,8 @@ public class SettingsController {
         Alert confirmAlert = new Alert(Alert.AlertType.WARNING);
         confirmAlert.setTitle("Delete Account");
         confirmAlert.setHeaderText("WARNING: This action is permanent.");
-        confirmAlert.setContentText("Are you absolutely sure you want to delete your account? All your orders and other data will be permanently erased.");
+        confirmAlert.setContentText("Are you absolutely sure you want to delete your account?\nAll your orders and other data will be permanently erased.");
+        confirmAlert.getDialogPane().setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
         Optional<ButtonType> result = confirmAlert.showAndWait();
 
         if (result.isPresent() && result.get() == ButtonType.OK) {
