@@ -38,7 +38,7 @@
                       style="-fx-background-color: #e0e0e0;"/>
          </VBox>
          <HBox spacing="10.0" alignment="CENTER_LEFT">
-            <Button text="Upload Cover Image" onAction="#onUploadImageClick" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;"/>
+            <Button text="Upload Image" onAction="#onUploadImageClick" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;"/>
             <Label fx:id="imageNameLabel" text="No image selected" style="-fx-text-fill: #666666;"/>
          </HBox>
          <Label text="Body">

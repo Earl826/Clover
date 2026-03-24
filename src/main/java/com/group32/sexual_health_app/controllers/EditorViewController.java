@@ -41,6 +41,7 @@ public class EditorViewController {
     private Set<Tag> selectedTags = new HashSet<>();
     private Set<Label> selectedLabels = new HashSet<>();
     private File selectedImageFile = null;
+    private String currentImagePath = "";
 
     @FXML private TilePane tagListView;
     @FXML private javafx.scene.layout.VBox filterContainer;
@@ -80,6 +81,7 @@ public class EditorViewController {
         author = a.getAuthor();
         id = a.getID();
         hasId.set(true);
+        currentImagePath = a.getImagePath() != null ? a.getImagePath() : "";
     }
 
     private void addTileNode(Tag tag) {
@@ -134,11 +136,17 @@ public class EditorViewController {
 
     @FXML
     public void onSaveDraftButtonClick(ActionEvent actionEvent) {
+        // Check if the user has uploaded a new image to use, if not then use the old one
+        String finalImagePath = currentImagePath;
+        if (selectedImageFile != null) {
+            finalImagePath = kbService.uploadImage(selectedImageFile);
+        }
+
         Article article;
         if (id != null) {
-            article = new Article(id, title.getValue(), author, body.getValue(), "", true);
+            article = new Article(id, title.getValue(), author, body.getValue(), finalImagePath, true);
         } else {
-            article = new Article(title.getValue(), author, body.getValue(), "", true);
+            article = new Article(title.getValue(), author, body.getValue(), finalImagePath, true);
         }
         for (Tag tag : selectedTags) {
             article.addTag(tag);
@@ -156,11 +164,17 @@ public class EditorViewController {
 
     @FXML
     public void onPublishButtonClick(ActionEvent actionEvent) {
+        // Check if the user has uploaded a new image to use, if not then use the old one
+        String finalImagePath = currentImagePath;
+        if (selectedImageFile != null) {
+            finalImagePath = kbService.uploadImage(selectedImageFile);
+        }
+
         Article article;
         if (id != null) {
-            article = new Article(id, title.getValue(), author, body.getValue(), "", false);
+            article = new Article(id, title.getValue(), author, body.getValue(), finalImagePath, false);
         } else {
-            article = new Article(title.getValue(), author, body.getValue(), "", false);
+            article = new Article(title.getValue(), author, body.getValue(), finalImagePath, false);
         }
         for (Tag tag : selectedTags) {
             article.addTag(tag);
