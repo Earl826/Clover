@@ -20,8 +20,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.TilePane;
+import javafx.scene.control.Alert;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+import java.io.File;
 import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
@@ -37,12 +40,14 @@ public class EditorViewController {
     private Dictionary<Label, Tag> labelToTag = new Hashtable<>();
     private Set<Tag> selectedTags = new HashSet<>();
     private Set<Label> selectedLabels = new HashSet<>();
+    private File selectedImageFile = null;
 
     @FXML private TilePane tagListView;
     @FXML private javafx.scene.layout.VBox filterContainer;
     @FXML private TextField titleField;
     @FXML private TextArea bodyField;
     @FXML private Button deleteButton;
+    @FXML private Label imageNameLabel;
 
     @FXML
     public void initialize() throws ExecutionException, InterruptedException {
@@ -179,6 +184,26 @@ public class EditorViewController {
             stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void onUploadImageClick(ActionEvent event) {
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Select Article Cover Image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg", "*.webp")
+        );
+        Stage stage = (Stage) titleField.getScene().getWindow();
+        File file = fileChooser.showOpenDialog(stage);
+        if (file != null) {
+            if (file.length() > 5242880) {
+                Alert alert = new Alert(Alert.AlertType.ERROR, "File size is too large! Please select an image under 5MB.");
+                alert.showAndWait();
+                return;
+            }
+            selectedImageFile = file;
+            imageNameLabel.setText(file.getName());
         }
     }
 }
