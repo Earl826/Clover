@@ -60,6 +60,9 @@ public class ResetPasswordController {
 
     @FXML
     protected void onBackToLoginClick() {
+
+        UserSession.clear();
+
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("login-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
@@ -81,17 +84,26 @@ public class ResetPasswordController {
     public void onCodeSendButtonClick(ActionEvent actionEvent) {
 
         if (!emailField.getText().isEmpty() ) {
-            AuthService.getInstance().sendPasswordResetEmail(emailField.getText());
-            email = emailField.getText();
 
-            try {
-                FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("reset-password-code-view.fxml"));
-                Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-                Stage stage = (Stage) loginButton.getScene().getWindow();
-                stage.setScene(scene);
-            } catch (IOException e) {
-                e.printStackTrace();
+            boolean result = AuthService.getInstance().sendPasswordResetEmail(emailField.getText());
+            if (result) {
+                email = emailField.getText();
+
+                try {
+                    FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("reset-password-code-view.fxml"));
+                    Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+                    Stage stage = (Stage) loginButton.getScene().getWindow();
+                    stage.setScene(scene);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
             }
+            else{
+                showAlert("Error", "Please enter a valid email address.");
+            }
+
+
+
         }
 
 
@@ -109,6 +121,9 @@ public class ResetPasswordController {
             } catch (IOException e) {
                 e.printStackTrace();
             }
+        }
+        else {
+            showAlert("Error", "Invalid OPT code.");
         }
 
     }
