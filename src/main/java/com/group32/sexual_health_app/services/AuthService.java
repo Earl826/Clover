@@ -35,6 +35,14 @@ public class AuthService extends BaseService{
      */
     public boolean login(String email, String password){
 
+        if (!email.contains("@")){
+            email = getEmailFromUsername(email);
+            if (email == null){
+                LOGGER.log(Level.WARNING, "Username not found");
+                return false;
+            }
+        }
+
         JsonObject body = new JsonObject();
         body.addProperty("email", email);
         body.addProperty("password", password);
@@ -134,4 +142,23 @@ public class AuthService extends BaseService{
     }
 
 
+    private String getEmailFromUsername(String username) {
+        JsonObject body = new JsonObject();
+        body.addProperty("p_username", username);
+
+        HttpRequest request = getBaseRequest("/rpc/get_email_by_username", "public")
+                .POST(HttpRequest.BodyPublishers.ofString(body.toString()))
+                .build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            if (response.statusCode() == 200 && response.body() != null && !response.body().isEmpty()) {
+                return response.body().replaceAll("^\"|\"$", "");
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Network error fetching email for username: " + username, e);
+        }
+        return null;
+    }
 }
