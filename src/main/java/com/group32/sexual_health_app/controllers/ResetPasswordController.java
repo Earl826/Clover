@@ -1,6 +1,9 @@
 package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.SexualHealthApp;
+import com.group32.sexual_health_app.services.AuthService;
+import com.group32.sexual_health_app.services.UserService;
+import com.group32.sexual_health_app.utils.UserSession;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,16 +19,18 @@ import java.io.IOException;
 public class ResetPasswordController {
 
     public Button loginButton;
+    public TextField passwordField;
+    public TextField passwordConfirmField;
     @FXML private TextField codeField;
     @FXML private TextField emailField;
-    //@FXML private PasswordField newPasswordField;
-    //@FXML private PasswordField confirmPasswordField;
+
+    private static String email;
 
     @FXML
     protected void onResetButtonClick() {
-        /*String email = emailField.getText();
-        String password = newPasswordField.getText();
-        String confirmPassword = confirmPasswordField.getText();
+
+        String password = passwordField.getText();
+        String confirmPassword = passwordConfirmField.getText();
 
         if (email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
             showAlert("Validation Error", "Please fill in all fields.");
@@ -37,10 +42,19 @@ public class ResetPasswordController {
             return;
         }
 
-        showAlert("Success", "Password reset successfully (not really). Please login.");
-        onBackToLoginClick();*/
+        boolean result = AuthService.getInstance().updatePassword(password);
+
+        if (!result){
+            showAlert("Error", "Failed to update password.");
+            return;
+        }
+
+        showAlert("Success", "Password reset successfully. Please login.");
+
+        UserSession.clear();
 
         onBackToLoginClick();
+
 
     }
 
@@ -65,24 +79,37 @@ public class ResetPasswordController {
     }
 
     public void onCodeSendButtonClick(ActionEvent actionEvent) {
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("reset-password-code-view.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-            Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.setScene(scene);
-        } catch (IOException e) {
-            e.printStackTrace();
+
+        if (!emailField.getText().isEmpty() ) {
+            AuthService.getInstance().sendPasswordResetEmail(emailField.getText());
+            email = emailField.getText();
+
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("reset-password-code-view.fxml"));
+                Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+                Stage stage = (Stage) loginButton.getScene().getWindow();
+                stage.setScene(scene);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
+
+
     }
 
     public void onSubmitButtonClick(ActionEvent actionEvent) {
-        try {
-            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("reset-password-password-view.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-            Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.setScene(scene);
-        } catch (IOException e) {
-            e.printStackTrace();
+
+        boolean result = AuthService.getInstance().verifyRecoveryCode(email, codeField.getText());
+        if (result) {
+            try {
+                FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("reset-password-password-view.fxml"));
+                Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+                Stage stage = (Stage) loginButton.getScene().getWindow();
+                stage.setScene(scene);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
+
     }
 }

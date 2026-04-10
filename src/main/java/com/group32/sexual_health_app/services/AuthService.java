@@ -161,4 +161,90 @@ public class AuthService extends BaseService{
         }
         return null;
     }
+
+    public boolean sendPasswordResetEmail(String email) {
+        JsonObject body = new JsonObject();
+        body.addProperty("email", email);
+
+        HttpRequest request = getAuthRequest("/recover")
+                .POST(HttpRequest.BodyPublishers.ofString(body.toString()))
+                .build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() == 200) {
+                LOGGER.info("Recovery email sent to: " + email);
+                return true;
+            } else {
+                LOGGER.warning("Failed to send recovery email: " + response.body());
+                return false;
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Network error sending recovery email", e);
+            return false;
+        }
+    }
+
+    public boolean verifyRecoveryCode(String email, String code) {
+        JsonObject body = new JsonObject();
+        body.addProperty("type", "recovery");
+        body.addProperty("email", email);
+        body.addProperty("token", code);
+
+        HttpRequest request = getAuthRequest("/verify")
+                .POST(HttpRequest.BodyPublishers.ofString(body.toString()))
+                .build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() == 200) {
+                JsonObject jsonResponse = gson.fromJson(response.body(), JsonObject.class);
+                String token = jsonResponse.get("access_token").getAsString();
+
+                JsonObject userJson = jsonResponse.getAsJsonObject("user");
+                UUID id = UUID.fromString(userJson.get("id").getAsString());
+
+                User temporaryUser = new User(id, "", "", "", email, false, false, "");
+                UserSession.initialize(token, temporaryUser);
+
+                LOGGER.info("Recovery code verified successfully.");
+                return true;
+            } else {
+                LOGGER.warning("Invalid recovery code: " + response.body());
+                return false;
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Network error verifying code", e);
+            return false;
+        }
+    }
+
+    public boolean updatePassword(String newPassword) {
+
+        if (UserSession.getInstance() == null || UserSession.getInstance().getAuthToken() == null) {
+            return false;
+        }
+
+        JsonObject body = new JsonObject();
+        body.addProperty("password", newPassword);
+
+        HttpRequest request = getAuthRequest("/user")
+                .PUT(HttpRequest.BodyPublishers.ofString(body.toString()))
+                .build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() == 200) {
+                LOGGER.info("Password updated successfully.");
+                return true;
+            } else {
+                LOGGER.warning("Failed to update password: " + response.body());
+                return false;
+            }
+        } catch (Exception e) {
+            LOGGER.log(Level.SEVERE, "Network error updating password", e);
+            return false;
+        }
+    }
+
 }
