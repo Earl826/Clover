@@ -51,7 +51,7 @@ public class NotificationService extends BaseService {
 
         UUID user_id = session.getUser().getUserId();
 
-        HttpRequest request = getBaseRequest("/notification?select=*&user_id=eq." + user_id + "&order=date.desc").GET().build();
+        HttpRequest request = getBaseRequest("/notification?select=*&user_id=eq." + user_id + "&order=date.asc").GET().build();
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(response -> {
                     if (response.statusCode() == 200) {
