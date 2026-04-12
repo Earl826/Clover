@@ -53,10 +53,6 @@ public class NotificationsController {
                 return;
             }
 
-            emptyLabel.setText("");
-
-            // Demo Notifs
-
             if (currentUser.isGuest()) {
 
                 items.add(formatNotif(
@@ -67,25 +63,8 @@ public class NotificationsController {
 
             } else {
 
-                items.add(formatNotif(
-                        "Welcome " + currentUser.getFullName(),
-                        "Thanks for logging in to the Sexual Health App.",
-                        LocalDateTime.now().minusMinutes(5)
-                ));
-
-                items.add(formatNotif(
-                        "Reminder",
-                        "Don't forget to check the Knowledge Base for health information.",
-                        LocalDateTime.now().minusHours(2)
-                ));
-
-                items.add(formatNotif(
-                        "Privacy",
-                        "You can review your privacy settings in the Settings page.",
-                        LocalDateTime.now().minusDays(1)
-                ));
-
                 List<Notification> notifications = notificationService.getAllNotifications().get();
+
 
                 for (Notification notification : notifications) {
                     items.add(formatNotif(
@@ -94,6 +73,13 @@ public class NotificationsController {
                             notification.getDate()
                     ));
                 }
+
+                if (items.isEmpty()) {
+                    emptyLabel.setText("No notifications.");
+                } else {
+                    emptyLabel.setText("");
+                }
+
             }
 
         } catch (Exception e) {
