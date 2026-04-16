@@ -74,7 +74,7 @@
                             prefWidth="140"
                              promptText="4 digits"/>
             </HBox>
-
+        </VBox>
             <VBox spacing="8"
                   style="-fx-background-color: #f6f6f6; -fx-background-radius: 16;">
 
@@ -127,9 +127,8 @@
                     <Insets top="10.0" />
                 </VBox.margin>
             </Button>
-        </VBox>
 
-    </center>
+        </VBox> </center>
 
     <bottom>
         <NavigationBar/>
