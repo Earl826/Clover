@@ -75,6 +75,28 @@
                              promptText="4 digits"/>
             </HBox>
 
+            <VBox spacing="8"
+                  style="-fx-background-color: #f6f6f6; -fx-background-radius: 16;">
+
+                <padding>
+                    <Insets top="14" right="14" bottom="14" left="14"/>
+                </padding>
+
+                <Label text="Accessibility">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+
+                <CheckBox fx:id="highContrastCheckBox"
+                          text="Enable high contrast mode"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Font size:"/>
+                    <ComboBox fx:id="fontSizeCombo"
+                              prefWidth="140"/>
+                </HBox>
+
         </VBox>
 
         <HBox spacing="12" alignment="CENTER_LEFT">
