@@ -8,6 +8,8 @@ public class Settings {
 
     private boolean appLockEnabled;
     private String pin;
+    private boolean highContrastEnabled;
+    private String fontSize;
 
     public Settings() {
         this.notificationsEnabled = true;
@@ -22,5 +24,11 @@ public class Settings {
 
     public boolean isNotificationsEnabled() { return notificationsEnabled; }
     public void setNotificationsEnabled(boolean notificationsEnabled) { this.notificationsEnabled = notificationsEnabled; }
+
+    public boolean isHighContrastEnabled() { return highContrastEnabled; }
+    public void setHighContrastEnabled(boolean highContrastEnabled) { this.highContrastEnabled = highContrastEnabled; }
+
+    public String getFontSize() { return fontSize; }
+    public void setFontSize(String fontSize) { this.fontSize = fontSize; }
 
 }
