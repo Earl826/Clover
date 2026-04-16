@@ -1,0 +1,32 @@
+.root {
+    /* Override default colour palettes to high contrast */
+    -fx-base: #000000;
+    -fx-background: #000000;
+    -fx-control-inner-background: #1a1a1a;
+    -fx-control-inner-background-alt: #1a1a1a;
+    -fx-text-background-color: #ffff00; /* Yellow text for contrast */
+    -fx-text-fill: #ffff00;
+    -fx-mark-color: #ffff00;
+    -fx-focus-color: #ffff00;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Force overrides on common elements */
+.label, .button, .check-box, .hyperlink, .list-cell {
+    -fx-text-fill: #ffff00;
+}
+
+.button {
+    -fx-background-color: #ffff00;
+    -fx-text-fill: #000000;
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px;
+}
+
+.list-view, .list-cell {
+    -fx-background-color: #000000;
+}
+
+.vbox, .hbox, .border-pane {
+    -fx-background-color: #000000;
+}
