@@ -4,6 +4,7 @@ import com.group32.sexual_health_app.services.AuthService;
 import com.group32.sexual_health_app.services.OrderService;
 import com.group32.sexual_health_app.services.UserService;
 import com.group32.sexual_health_app.utils.UserSession;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;

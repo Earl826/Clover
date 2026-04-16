@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
+import com.group32.sexual_health_app.utils.ThemeManager;
 
 
 import java.io.IOException;
@@ -76,6 +77,7 @@ public class NavigationBar extends HBox {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("welcome-page-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             ((Stage) kBase.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
@@ -86,6 +88,7 @@ public class NavigationBar extends HBox {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             ((Stage) kBase.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
@@ -96,6 +99,7 @@ public class NavigationBar extends HBox {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("notifications-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             ((Stage) notifs.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
@@ -134,6 +138,7 @@ public class NavigationBar extends HBox {
                 fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
             }
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             ((Stage) notifs.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();

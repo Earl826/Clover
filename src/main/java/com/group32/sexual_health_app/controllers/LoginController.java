@@ -3,6 +3,7 @@ package com.group32.sexual_health_app.controllers;
 import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.AuthService;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import com.group32.sexual_health_app.utils.UserSession;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -66,6 +67,7 @@ public class LoginController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("registration-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) usernameField.getScene().getWindow();
             stage.setScene(scene);
         } catch (IOException e) {
@@ -95,6 +97,7 @@ public class LoginController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("welcome-page-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) usernameField.getScene().getWindow();
             stage.setScene(scene);
         } catch (IOException e) {
