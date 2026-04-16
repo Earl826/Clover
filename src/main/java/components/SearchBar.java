@@ -2,6 +2,7 @@ package components;
 
 import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.utils.SearchState;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -74,6 +75,7 @@ public class SearchBar extends HBox {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("settings-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) this.getScene().getWindow();
             stage.setTitle("Settings");
             stage.setScene(scene);
@@ -91,6 +93,7 @@ public class SearchBar extends HBox {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("search-results-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) this.getScene().getWindow();
             stage.setTitle("Search Results");
             stage.setScene(scene);

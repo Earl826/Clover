@@ -3,6 +3,7 @@ package com.group32.sexual_health_app.controllers;
 import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.TestingKit;
 import com.group32.sexual_health_app.services.TestKitService;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -23,8 +24,10 @@ public class TestkitCreatorController {
     public void onBackClicked(ActionEvent actionEvent) {
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-testhub-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) nameField.getScene().getWindow();
-            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -38,8 +41,10 @@ public class TestkitCreatorController {
 
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-testhub-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) nameField.getScene().getWindow();
-            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }

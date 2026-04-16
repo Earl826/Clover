@@ -3,6 +3,7 @@ import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Order;
 import com.group32.sexual_health_app.services.OrderService;
 import com.group32.sexual_health_app.utils.OrderStatus;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -46,7 +47,9 @@ public class UpdateOrderController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-testhub-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-            ((Stage) infoLabel.getScene().getWindow()).setScene(scene);
+            ThemeManager.applyTheme(scene);
+            Stage stage = (Stage) infoLabel.getScene().getWindow();
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -65,7 +68,9 @@ public class UpdateOrderController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("admin-testhub-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-            ((Stage) infoLabel.getScene().getWindow()).setScene(scene);
+            ThemeManager.applyTheme(scene);
+            Stage stage = (Stage) infoLabel.getScene().getWindow();
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }

@@ -5,6 +5,7 @@ import com.group32.sexual_health_app.models.Article;
 import com.group32.sexual_health_app.models.Tag;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.KnowledgeBaseService;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import com.group32.sexual_health_app.utils.UserSession;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -127,8 +128,10 @@ public class EditorViewController {
         kbService.deleteArticle(id);
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) titleField.getScene().getWindow();
-            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -155,8 +158,10 @@ public class EditorViewController {
 
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) titleField.getScene().getWindow();
-            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -183,8 +188,10 @@ public class EditorViewController {
 
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) titleField.getScene().getWindow();
-            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -194,8 +201,10 @@ public class EditorViewController {
     public void onBackClicked(){
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) titleField.getScene().getWindow();
-            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }

@@ -3,6 +3,7 @@ package com.group32.sexual_health_app.controllers;
 import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.services.AuthService;
 import com.group32.sexual_health_app.services.UserService;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import com.group32.sexual_health_app.utils.UserSession;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -66,6 +67,7 @@ public class ResetPasswordController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("login-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) loginButton.getScene().getWindow();
             stage.setScene(scene);
         } catch (IOException e) {
@@ -92,6 +94,7 @@ public class ResetPasswordController {
                 try {
                     FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("reset-password-code-view.fxml"));
                     Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+                    ThemeManager.applyTheme(scene);
                     Stage stage = (Stage) loginButton.getScene().getWindow();
                     stage.setScene(scene);
                 } catch (IOException e) {
@@ -116,6 +119,7 @@ public class ResetPasswordController {
             try {
                 FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("reset-password-password-view.fxml"));
                 Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+                ThemeManager.applyTheme(scene);
                 Stage stage = (Stage) loginButton.getScene().getWindow();
                 stage.setScene(scene);
             } catch (IOException e) {
