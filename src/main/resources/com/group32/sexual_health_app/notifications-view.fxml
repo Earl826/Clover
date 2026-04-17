@@ -25,9 +25,9 @@
 
             <HBox spacing="10">
                 <Button text="Mark all as read" onAction="#onMarkAllRead"
-                        styleClass="secondary-button"/>
+                        styleClass="secondary-button" wrapText="true"/>
                 <Button text="Clear all" onAction="#onClearAll"
-                        styleClass="secondary-button"/>
+                        styleClass="secondary-button" wrapText="true"/>
             </HBox>
 
             <Label fx:id="emptyLabel" text=""

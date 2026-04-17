@@ -101,7 +101,8 @@
 
 .page-scroll, .page-scroll .viewport {
     -fx-background-color: transparent;
-    -fx-background: transparent;
-    -fx-border-color: transparent;
-    -fx-padding: 0;
+}
+
+.label, .check-box, .radio-button {
+    -fx-text-fill: #000000;
 }
