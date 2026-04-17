@@ -21,7 +21,7 @@
          <padding>
             <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
          </padding>
-         <Button text="← Back" onAction="#onBackClicked"/>
+         <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
 
          <Label text="Title">
             <font>
@@ -49,9 +49,9 @@
          <TextArea promptText="Insert text here..." style="-fx-pref-height: 300;"
                    fx:id="bodyField" VBox.vgrow="ALWAYS"/>
          <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
-            <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" onAction="#onDeleteButtonClick"/>
-            <Button mnemonicParsing="false" text="Save draft" onAction="#onSaveDraftButtonClick"/>
-            <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick"/>
+            <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" onAction="#onDeleteButtonClick" styleClass="danger-button"/>
+            <Button mnemonicParsing="false" text="Save draft" onAction="#onSaveDraftButtonClick" styleClass="action-button"/>
+            <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick" styleClass="action-button"/>
          </HBox>
       </VBox>
    </center>

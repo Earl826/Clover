@@ -20,7 +20,7 @@
             <padding>
                 <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
             </padding>
-            <Button text="← Back" onAction="#onBackClicked" />
+            <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
 
             <Label text="Name">
                 <font>
@@ -37,7 +37,7 @@
             <TextArea promptText="Insert description here..." style="-fx-pref-height: 300;"
                       fx:id="descField" VBox.vgrow="ALWAYS"/>
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
-                <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick"/>
+                <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick" styleClass="action-button"/>
             </HBox>
         </VBox>
     </center>
