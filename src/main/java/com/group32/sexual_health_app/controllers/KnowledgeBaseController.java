@@ -75,6 +75,8 @@ public class KnowledgeBaseController {
             protected void updateItem(String tagName, boolean empty) {
                 super.updateItem(tagName, empty);
 
+                getStyleClass().removeAll("tag-active", "tag-inactive");
+
                 if (empty || tagName == null) {
                     setText(null);
                     setStyle(null);
@@ -84,9 +86,9 @@ public class KnowledgeBaseController {
                     boolean isActive = selectedTags.contains(tagName);
 
                     if (isActive) {
-                        setStyle("-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2; -fx-font-weight: bold;");
+                        getStyleClass().add("tag-active");
                     } else {
-                        setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2;");
+                        getStyleClass().add("tag-inactive");
                     }
                 }
             }
