@@ -98,3 +98,10 @@
 .label-standard-text {
     -fx-font-size: 14px;
 }
+
+.page-scroll, .page-scroll .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
