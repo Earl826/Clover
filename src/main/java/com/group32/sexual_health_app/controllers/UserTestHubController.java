@@ -66,7 +66,7 @@ public class UserTestHubController {
             for (Order order : allOrders) {
                 String kitName = (order.getKit() != null) ? order.getKit().getTestType() : "Custom Kit";
                 String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
-                String searchString = kitName + " - Delivered to: " + userAddress;
+                String searchString = kitName + " - Delivered to: " + order.getAddress();
 
                 if (currentQuery == null || currentQuery.trim().isEmpty() || FuzzySearch.isMatch(currentQuery, searchString)) {
                     VBox orderCard = createOrderDisplay(order, currentUser);
@@ -88,7 +88,7 @@ public class UserTestHubController {
         statusLabel.setStyle("-fx-text-fill: #00897b; -fx-font-weight: bold; -fx-font-size: 18px;");
 
         String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
-        Label addressLabel = new Label("Testing kit en route to:\n" + userAddress);
+        Label addressLabel = new Label("Testing kit en route to:\n" + order.getAddress());
         addressLabel.setStyle("-fx-text-fill: #333333; -fx-font-size: 15px;");
         addressLabel.setWrapText(true);
         topSection.getChildren().addAll(statusLabel, addressLabel);

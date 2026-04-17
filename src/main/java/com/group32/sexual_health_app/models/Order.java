@@ -15,10 +15,11 @@ public class Order {
     private TestingKit kit;
     private String result;
     private OrderStatus status;
+    private String address;
 
 
 
-    public Order(Integer id, User orderedBy, TestingKit kit, String result, String status) {
+    public Order(Integer id, User orderedBy, TestingKit kit, String result, String status, String address) {
         this.id = id;
         this.orderedBy = orderedBy;
         this.kit = kit;
@@ -29,12 +30,14 @@ public class Order {
         catch(IllegalArgumentException e){
             throw new IllegalArgumentException("Invalid order status");
         }
+        this.address = address;
     }
 
     public Order(User orderedBy, TestingKit kit) {
         this.orderedBy = orderedBy;
         this.kit = kit;
         this.status = OrderStatus.Ordered;
+        this.address = orderedBy.getAddress();
     }
 
     public Integer getID(){return id;}
@@ -43,5 +46,6 @@ public class Order {
     public OrderStatus getStatus() { return status; }
     public String getResult() { return result; }
 
+    public String getAddress() { return address; }
 }
 

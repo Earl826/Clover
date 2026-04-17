@@ -42,8 +42,7 @@ public class OrderLabelController {
         if (isReturnLabel) {
             addressLabel.setText(companyAddress);
         } else {
-            String userAddress = order.getOrderedBy().getAddress();
-            addressLabel.setText(userAddress != null ? userAddress : "No address provided.");
+            addressLabel.setText(order.getAddress());
         }
 
         String orderIdStr = String.valueOf(order.getID());
