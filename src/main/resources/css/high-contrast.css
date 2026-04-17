@@ -20,6 +20,8 @@
     -fx-text-fill: #000000;
     -fx-border-color: #ffff00;
     -fx-border-width: 2px;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
 }
 
 /* override for navigation bar icons */
@@ -72,4 +74,22 @@
 
 .vbox, .hbox, .border-pane {
     -fx-background-color: #000000;
+}
+
+.tag-active {
+    -fx-background-color: #ffff00;
+    -fx-text-fill: #000000;
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+}
+
+.tag-inactive {
+    -fx-background-color: #000000;
+    -fx-text-fill: #ffff00;
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
 }

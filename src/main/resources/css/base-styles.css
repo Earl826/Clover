@@ -50,3 +50,22 @@
     -fx-background-radius: 10;
     -fx-cursor: hand;
 }
+
+.tag-active {
+    -fx-background-color: #f0f0f0;
+    -fx-text-fill: black;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10;
+    -fx-background-insets: 2;
+    -fx-cursor: hand;
+}
+
+.tag-inactive {
+    -fx-background-color: #00897b;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10;
+    -fx-background-insets: 2;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
