@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import com.group32.sexual_health_app.utils.ThemeManager;
@@ -38,43 +39,28 @@ public class NavigationBar extends HBox {
         //        30, 30, false, false);
         //home.setGraphic(new ImageView(homeIcon));
 
-        BackgroundImage homeIcon = bgIcon("/com/group32/sexual_health_app/images/home.png");
-        home.setBackground(new Background(homeIcon));
-        home.setPrefSize(buttonSize, buttonSize);
+        home.setGraphic(createIcon("/com/group32/sexual_health_app/images/home.png"));
+        kBase.setGraphic(createIcon("/com/group32/sexual_health_app/images/book.png"));
+        notifs.setGraphic(createIcon("/com/group32/sexual_health_app/images/bell.png"));
+        testHub.setGraphic(createIcon("/com/group32/sexual_health_app/images/flask.png"));
+
         home.getStyleClass().add("nav-button");
-        BackgroundImage bookIcon = bgIcon("/com/group32/sexual_health_app/images/book.png");
-        kBase.setBackground(new Background(bookIcon));
-        kBase.setPrefSize(buttonSize, buttonSize);
         kBase.getStyleClass().add("nav-button");
-        BackgroundImage bellIcon = bgIcon("/com/group32/sexual_health_app/images/bell.png");
-        notifs.setBackground(new Background(bellIcon));
-        notifs.setPrefSize(buttonSize, buttonSize);
         notifs.getStyleClass().add("nav-button");
-        BackgroundImage flaskIcon = bgIcon("/com/group32/sexual_health_app/images/flask.png");
-        testHub.setBackground(new Background(flaskIcon));
-        testHub.setPrefSize(buttonSize, buttonSize);
         testHub.getStyleClass().add("nav-button");
+        this.getStyleClass().add("nav-bar");
 
         setAlignment(Pos.BOTTOM_CENTER);
         setSpacing(50);
-        this.getStyleClass().add("nav-bar");
     }
 
-    private BackgroundImage bgIcon(String resource)
-    {
-        BackgroundSize size = new BackgroundSize(
-                50,
-                50,
-                true,
-                true,
-                true,
-                false);
-        BackgroundImage icon = new BackgroundImage(new Image(getClass().getResourceAsStream(resource)),
-                BackgroundRepeat.NO_REPEAT,
-                BackgroundRepeat.NO_REPEAT,
-                BackgroundPosition.CENTER,
-                size);
-        return icon;
+    private ImageView createIcon(String resource) {
+        Image img = new Image(getClass().getResourceAsStream(resource));
+        ImageView view = new ImageView(img);
+        view.setFitWidth(30);
+        view.setFitHeight(30);
+        view.setPreserveRatio(true);
+        return view;
     }
 
     private void goToHome() {

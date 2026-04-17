@@ -8,12 +8,13 @@ public class ThemeManager {
 
     public static void applyTheme(Scene scene) {
         if (scene == null) return;
-        // Load default styles first
-        scene.getStylesheets().add(ThemeManager.class.getResource("/css/base-styles.css").toExternalForm());
 
         SettingsService.getInstance().getSettings().thenAccept(settings -> {
             Platform.runLater(() -> {
                 scene.getStylesheets().clear();
+
+                String baseCss = ThemeManager.class.getResource("/css/base-styles.css").toExternalForm();
+                if (baseCss != null) scene.getStylesheets().add(baseCss);
 
                 if (settings.isHighContrastEnabled()) {
                     String hcCss = ThemeManager.class.getResource("/css/high-contrast.css").toExternalForm();
