@@ -69,3 +69,32 @@
     -fx-font-weight: bold;
     -fx-cursor: hand;
 }
+
+.label-page-bg {
+    -fx-background-color: #f4f4f4;
+}
+
+.printable-label-card {
+    -fx-background-color: white;
+    -fx-border-color: black;
+    -fx-border-width: 2px;
+}
+
+.label-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+.label-mono-text {
+    -fx-font-family: monospace;
+    -fx-font-size: 14px;
+}
+
+.label-bold-text {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.label-standard-text {
+    -fx-font-size: 14px;
+}

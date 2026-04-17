@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefWidth="400.0" spacing="20.0" style="-fx-background-color: #f4f4f4;"
+<VBox alignment="CENTER" prefWidth="400.0" spacing="20.0" styleClass="label-page-bg"
       xmlns="http://javafx.com/javafx/20" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.group32.sexual_health_app.controllers.OrderLabelController">
 
@@ -15,20 +15,20 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
-    <VBox fx:id="printableLabel" alignment="CENTER" prefWidth="350.0" style="-fx-background-color: white; -fx-border-color: black; -fx-border-width: 2;" spacing="15.0">
+    <VBox fx:id="printableLabel" alignment="CENTER" prefWidth="350.0" styleClass="printable-label-card">
         <padding>
             <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
         </padding>
 
-        <Label text="SHIPPING LABEL" style="-fx-font-weight: bold; -fx-font-size: 18px;" />
+        <Label text="SHIPPING LABEL" styleClass="label-title"/>
 
         <ImageView fx:id="qrCodeImage" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
 
-        <Label fx:id="orderIdLabel" text="Order ID: " style="-fx-font-family: monospace; -fx-font-size: 14px;" />
+        <Label fx:id="orderIdLabel" text="Order ID: " styleClass="label-mono-text" />
 
         <VBox alignment="CENTER_LEFT" spacing="5.0">
-            <Label text="Deliver To:" style="-fx-font-weight: bold; -fx-font-size: 14px;" />
-            <Label fx:id="addressLabel" wrapText="true" style="-fx-font-size: 14px;" />
+            <Label text="Deliver To:" styleClass="label-bold-text" />
+            <Label fx:id="addressLabel" wrapText="true" styleClass="label-standard-text" />
         </VBox>
     </VBox>
 

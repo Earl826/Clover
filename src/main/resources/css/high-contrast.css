@@ -93,3 +93,49 @@
     -fx-background-radius: 20;
     -fx-border-radius: 20;
 }
+
+.text-field, .text-area {
+    -fx-background-color: #1a1a1a;
+    -fx-text-fill: #ffff00;
+    -fx-prompt-text-fill: #cccc00; /* Slightly darker yellow for prompt text */
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px;
+}
+
+.text-area .content {
+    -fx-background-color: #1a1a1a;
+}
+
+.combo-box {
+    -fx-background-color: #000000;
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-effect: none;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #ffff00;
+    -fx-background-color: #000000;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #ffff00;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: #000000;
+    -fx-border-color: transparent transparent transparent #ffff00;
+    -fx-border-width: 2px;
+}
+
+.printable-label-card {
+    -fx-background-color: #000000;
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px;
+}
+
+.label-page-bg {
+    -fx-background-color: #000000;
+}
