@@ -15,6 +15,7 @@
             prefWidth="335.0" prefHeight="720.0">
 
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox alignment="TOP_LEFT" spacing="10.0">
             <padding>
                 <Insets top="20" left="15" right="15" bottom="20"/>
@@ -35,7 +36,7 @@
                             </font>
                         </Label>
 
-                        <Label fx:id="authorLabel" textFill="#666666">
+                        <Label fx:id="authorLabel" textFill="#666666" wrapText="true">
                             <font>
                                 <Font name="System Italic" size="14.0"/>
                             </font>
@@ -52,6 +53,7 @@
                 </content>
             </ScrollPane>
         </VBox>
+        </content></ScrollPane>
     </center>
 
     <bottom>
