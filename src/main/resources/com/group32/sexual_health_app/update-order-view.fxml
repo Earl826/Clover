@@ -15,7 +15,7 @@
                 <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
             </padding>
 
-            <Button text="← Back" onAction="#onBackClicked" style="-fx-background-color: transparent; -fx-text-fill: #00897b; -fx-font-weight: bold;"/>
+            <Button text="← Back" onAction="#onBackClicked" />
 
             <Label wrapText="true" text="Update Order">
                 <font>

@@ -20,8 +20,7 @@
                 <Insets top="20" left="15" right="15" bottom="20"/>
             </padding>
 
-            <Button text="← Back" onAction="#onBackClicked"
-                    style="-fx-background-color: transparent; -fx-text-fill: #00897b; -fx-font-weight: bold;"/>
+            <Button text="← Back" onAction="#onBackClicked"/>
 
             <ScrollPane fitToWidth="true" VBox.vgrow="always" styleClass="article-scroll" vbarPolicy="AS_NEEDED">
                 <content>
