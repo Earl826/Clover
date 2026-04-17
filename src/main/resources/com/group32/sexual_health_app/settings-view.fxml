@@ -104,25 +104,24 @@
             <Button text="Save"
                     prefWidth="90"
                     onAction="#onSaveClick"
-                    style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 12;"/>
+                    styleClass="action-button"/>
 
             <Button text="Reset"
                     prefWidth="90"
                     onAction="#onResetClick"
-                    style="-fx-background-color: #e0e0e0; -fx-background-radius: 12;"/>
+                    styleClass="secondary-button"/>
 
             <Label fx:id="statusLabel"/>
 
         </HBox>
             <Hyperlink text="View Privacy Policy"
-                       onAction="#openPrivacyPolicy"
-                       style="-fx-text-fill: #00897b;"/>
+                       onAction="#openPrivacyPolicy"/>
 
             <Region VBox.vgrow="ALWAYS" />
 
             <Separator fx:id="deleteSeparator" />
 
-            <Button fx:id="deleteButton" text="Delete Account" maxWidth="Infinity" onAction="#onDeleteAccountClick" style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;">
+            <Button fx:id="deleteButton" text="Delete Account" maxWidth="Infinity" onAction="#onDeleteAccountClick" styleClass="danger-button">
                 <VBox.margin>
                     <Insets top="10.0" />
                 </VBox.margin>

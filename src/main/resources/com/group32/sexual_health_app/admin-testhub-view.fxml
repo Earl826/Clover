@@ -30,7 +30,7 @@
             </Label>
 
             <Button fx:id="createTestBtn" text="+ Create Test Kit" onAction="#onCreateTestClicked"
-                    style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 15; -fx-font-weight: bold;"/>
+                    styleClass="action-button"/>
 
             <Label fx:id="headerText" text="Incomplete tests" textFill="#666666">
                 <font>

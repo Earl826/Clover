@@ -24,9 +24,9 @@
 
             <HBox spacing="10">
                 <Button text="Mark all as read" onAction="#onMarkAllRead"
-                        style="-fx-background-radius: 12; -fx-background-color: #e0e0e0;"/>
+                        styleClass="secondary-button"/>
                 <Button text="Clear all" onAction="#onClearAll"
-                        style="-fx-background-radius: 12; -fx-background-color: #e0e0e0;"/>
+                        styleClass="secondary-button"/>
             </HBox>
 
             <Label fx:id="emptyLabel" text=""

@@ -15,7 +15,7 @@
 }
 
 /* make standard buttons yellow */
-.button {
+.button, .action-button, .secondary-button, .danger-button {
     -fx-background-color: #ffff00;
     -fx-text-fill: #000000;
     -fx-border-color: #ffff00;
@@ -24,8 +24,6 @@
 
 /* override for navigation bar icons */
 .nav-button {
-    -fx-background-color: transparent;
-    -fx-border-width: 0;
     -fx-effect: dropshadow(three-pass-box, #ffff00, 2, 1.0, 0, 0); /* yellow glow for dark icons */
 }
 

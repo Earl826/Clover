@@ -21,7 +21,7 @@
          <padding>
             <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
          </padding>
-         <Button text="← Back" onAction="#onBackClicked" style="-fx-background-color: transparent; -fx-text-fill: #00897b; -fx-font-weight: bold;"/>
+         <Button text="← Back" onAction="#onBackClicked"/>
 
          <Label text="Title">
             <font>
@@ -30,7 +30,7 @@
          </Label>
          <TextField promptText="Enter article title..." fx:id="titleField"/>
          <Button text="Tags ▼" onAction="#onFilterButtonClick"
-                 style="-fx-background-color: #e0e0e0; -fx-background-radius: 15;"/>
+                 styleClass="secondary-button"/>
 
          <VBox fx:id="filterContainer" visible="false" spacing="5.0">
 
@@ -38,8 +38,8 @@
                       style="-fx-background-color: #e0e0e0;"/>
          </VBox>
          <HBox spacing="10.0" alignment="CENTER_LEFT">
-            <Button text="Upload Image" onAction="#onUploadImageClick" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-cursor: hand;"/>
-            <Label fx:id="imageNameLabel" text="No image selected" style="-fx-text-fill: #666666;"/>
+            <Button text="Upload Image" onAction="#onUploadImageClick" styleClass="action-button"/>
+            <Label fx:id="imageNameLabel" text="No image selected"/>
          </HBox>
          <Label text="Body">
             <font>
