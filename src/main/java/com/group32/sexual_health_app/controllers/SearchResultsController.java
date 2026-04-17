@@ -76,7 +76,7 @@ public class SearchResultsController {
                             } else {
                                 String kitName = (o.getKit() != null) ? o.getKit().getTestType() : "Custom Kit";
                                 String userAddress = clickUser.hasAddress() ? clickUser.getAddress() : "your saved address";
-                                matchString = kitName + " - Delivered to: " + userAddress;
+                                matchString = kitName + " - Delivered to: " + o.getAddress();
                             }
                             return matchString.equals(selectedOrderString);
                         })
@@ -113,7 +113,7 @@ public class SearchResultsController {
                         } else {
                             String kitName = (o.getKit() != null) ? o.getKit().getTestType() : "Custom Kit";
                             String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
-                            orderString = kitName + " - Delivered to: " + userAddress;
+                            orderString = kitName + " - Delivered to: " + o.getAddress();
                         }
                         return currentQuery == null || currentQuery.trim().isEmpty() || FuzzySearch.isMatch(currentQuery, orderString);
                     })
@@ -123,7 +123,7 @@ public class SearchResultsController {
                         } else {
                             String kitName = (o.getKit() != null) ? o.getKit().getTestType() : "Custom Kit";
                             String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
-                            return kitName + " - Delivered to: " + userAddress;
+                            return kitName + " - Delivered to: " + o.getAddress();
                         }
                     })
                     .forEach(filteredOrderStrings::add);
