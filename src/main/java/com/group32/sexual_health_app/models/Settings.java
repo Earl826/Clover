@@ -19,6 +19,9 @@ public class Settings {
 
         this.appLockEnabled = false;
         this.pin = "";
+
+        this.highContrastEnabled = false;
+        this.fontSize = "Default";
     }
 
 

@@ -21,7 +21,12 @@ public class ThemeManager {
                     if (hcCss != null) scene.getStylesheets().add(hcCss);
                 }
 
-                String fontCss = switch (settings.getFontSize()) {
+                String currentFontSize = settings.getFontSize();
+                if (currentFontSize == null) {
+                    currentFontSize = "Default";
+                }
+
+                String fontCss = switch (currentFontSize) {
                     case "Large" -> "/css/font-large.css";
                     case "Extra Large" -> "/css/font-xlarge.css";
                     default -> null;
