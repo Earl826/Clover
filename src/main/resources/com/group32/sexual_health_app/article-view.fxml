@@ -23,9 +23,7 @@
 
             <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
 
-            <ScrollPane fitToWidth="true" VBox.vgrow="always" styleClass="article-scroll" vbarPolicy="AS_NEEDED">
-                <content>
-                    <VBox spacing="15.0">
+            <VBox spacing="15.0">
                         <padding>
                             <Insets top="10" left="10" right="10" bottom="20"/>
                         </padding>
@@ -50,8 +48,6 @@
                             </font>
                         </Label>
                     </VBox>
-                </content>
-            </ScrollPane>
         </VBox>
         </content></ScrollPane>
     </center>
