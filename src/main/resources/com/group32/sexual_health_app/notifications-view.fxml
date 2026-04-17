@@ -11,6 +11,7 @@
             fx:controller="com.group32.sexual_health_app.controllers.NotificationsController">
 
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox spacing="14.0" alignment="TOP_LEFT">
             <padding>
                 <Insets top="20.0" left="15.0" right="15.0" bottom="10.0"/>
@@ -35,6 +36,7 @@
 
             <ListView fx:id="notificationsListView" prefHeight="520"/>
         </VBox>
+        </content></ScrollPane>
     </center>
 
     <bottom>
