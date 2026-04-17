@@ -17,7 +17,7 @@ public class Notification {
     private String body;
     private LocalDateTime date;
 
-    @SerializedName("read")
+    @SerializedName("is_read")
     private Boolean isRead;
 
     public Notification() {
