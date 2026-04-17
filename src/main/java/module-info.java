@@ -6,6 +6,7 @@ module com.group32.sexual_health_app {
     requires java.logging;
     requires java.desktop;
     requires jdk.incubator.vector;
+    requires com.google.zxing;
 
 
     opens com.group32.sexual_health_app to javafx.fxml;

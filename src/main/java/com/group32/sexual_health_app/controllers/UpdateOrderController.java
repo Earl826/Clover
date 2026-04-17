@@ -75,4 +75,21 @@ public class UpdateOrderController {
             e.printStackTrace();
         }
     }
+
+    public void onLabelClick(ActionEvent actionEvent) {
+
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("order-label-view.fxml"));
+            javafx.scene.Parent root = fxmlLoader.load();
+            OrderLabelController labelController = fxmlLoader.getController();
+            labelController.setOrderData(this.order, false);
+            Scene scene = new Scene(root, 335, 720);
+            ThemeManager.applyTheme(scene);
+            Stage stage = (Stage) infoLabel.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+    }
 }

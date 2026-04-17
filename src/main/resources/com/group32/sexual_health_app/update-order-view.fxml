@@ -45,6 +45,8 @@
                 <Button mnemonicParsing="false" text="Save" onAction="#onSaveButtonClick"/>
             </HBox>
 
+            <Button mnemonicParsing="false" text="View Order Label" onAction="#onLabelClick"/>
+
         </VBox>
     </center>
 

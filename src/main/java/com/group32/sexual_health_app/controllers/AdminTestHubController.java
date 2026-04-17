@@ -84,7 +84,11 @@ public class AdminTestHubController {
 
     public void openOrderView(Order order) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/update-order-view.fxml"));
-        Scene scene = new Scene(loader.load(), 335, 720);
+        javafx.scene.Parent root = loader.load();
+        UpdateOrderController controller = loader.getController();
+        controller.setOrderData(order);
+
+        Scene scene = new Scene(root, 335, 720);
         ThemeManager.applyTheme(scene);
         Stage stage = (Stage) createTestBtn.getScene().getWindow();
         stage.setScene(scene);
