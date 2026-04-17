@@ -8,6 +8,8 @@ import com.group32.sexual_health_app.services.OrderService;
 import com.group32.sexual_health_app.utils.FuzzySearch;
 import com.group32.sexual_health_app.utils.SearchState;
 import com.group32.sexual_health_app.utils.UserSession;
+import com.group32.sexual_health_app.utils.ThemeManager;
+
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -136,6 +138,7 @@ public class SearchResultsController {
             String fxmlFile = article.isDraft() ? "editor-view.fxml" : "article-view.fxml";
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/" + fxmlFile));
             Scene scene = new Scene(loader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
 
             if (article.isDraft()) {
                 ((EditorViewController) loader.getController()).setDraft(article);
@@ -157,6 +160,7 @@ public class SearchResultsController {
             if (isAdmin) {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/update-order-view.fxml"));
                 Scene scene = new Scene(loader.load(), 335, 720);
+                ThemeManager.applyTheme(scene);
 
                 ((UpdateOrderController) loader.getController()).setOrderData(order);
 
@@ -164,6 +168,7 @@ public class SearchResultsController {
             } else {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/user-testhub-view.fxml"));
                 Scene scene = new Scene(loader.load(), 335, 720);
+                ThemeManager.applyTheme(scene);
                 ((Stage) orderListView.getScene().getWindow()).setScene(scene);
 
                 String kitName = (order.getKit() != null) ? order.getKit().getTestType() : "Custom Kit";
