@@ -8,6 +8,8 @@ public class ThemeManager {
 
     public static void applyTheme(Scene scene) {
         if (scene == null) return;
+        // Load default styles first
+        scene.getStylesheets().add(ThemeManager.class.getResource("/css/base-styles.css").toExternalForm());
 
         SettingsService.getInstance().getSettings().thenAccept(settings -> {
             Platform.runLater(() -> {

@@ -1,21 +1,20 @@
 .root {
-    /* Override default colour palettes to high contrast */
     -fx-base: #000000;
     -fx-background: #000000;
     -fx-control-inner-background: #1a1a1a;
     -fx-control-inner-background-alt: #1a1a1a;
-    -fx-text-background-color: #ffff00; /* Yellow text for contrast */
-    -fx-text-fill: #ffff00;
+    -fx-text-background-color: #ffff00;
+    -fx-text-fill: #ffff00; /* yellow text for contrast*/
     -fx-mark-color: #ffff00;
     -fx-focus-color: #ffff00;
     -fx-faint-focus-color: transparent;
 }
 
-/* Force overrides on common elements */
 .label, .button, .check-box, .hyperlink, .list-cell {
     -fx-text-fill: #ffff00;
 }
 
+/* make standard buttons yellow */
 .button {
     -fx-background-color: #ffff00;
     -fx-text-fill: #000000;
@@ -23,7 +22,53 @@
     -fx-border-width: 2px;
 }
 
+/* override for navigation bar icons */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-effect: dropshadow(three-pass-box, #ffff00, 10, 0.8, 0, 0); /* yellow glow for dark icons */
+}
+
+/* override for settings page Vboxes */
+.settings-card {
+    -fx-background-color: #1a1a1a;
+    -fx-border-color: #ffff00;
+    -fx-border-radius: 16;
+    -fx-border-width: 2px;
+}
+
+.article-scroll, .article-scroll .viewport {
+    -fx-background: #000000;
+    -fx-background-color: #000000;
+}
+
+.nav-bar {
+    -fx-background-color: #000000;
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px 0 0 0;
+}
+
+.quick-exit-icon-label {
+    -fx-text-fill: #ffff00;
+}
+
+.search-bar-field {
+    -fx-background-color: #1a1a1a;
+    -fx-text-fill: #ffff00;
+    -fx-prompt-text-fill: #cccc00;
+    -fx-border-color: #ffff00;
+}
+
+/* yellow glow for settings icon */
+.settings-icon {
+    -fx-effect: dropshadow(three-pass-box, #ffff00, 10, 0.8, 0, 0);
+}
+
 .list-view, .list-cell {
+    -fx-background-color: #000000;
+}
+
+.vbox, .hbox, .border-pane {
     -fx-background-color: #000000;
 }
 

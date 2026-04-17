@@ -32,18 +32,19 @@ public class SearchBar extends HBox {
         settingsIcon.setFitWidth(20);
         settingsIcon.setFitHeight(20);
         settingsIcon.setPreserveRatio(true);
+        settingsIcon.getStyleClass().add("settings-icon");
         settingsIcon.setStyle("-fx-cursor: hand;");
         settingsIcon.setOnMouseClicked(event -> goToSettings());
 
         TextField searchField = new TextField();
         searchField.setPromptText("Search...");
-        searchField.setStyle("-fx-background-radius: 15; -fx-background-color: #f0f0f0;");
+        searchField.getStyleClass().add("search-bar-field");
         HBox.setHgrow(searchField, Priority.ALWAYS);
 
         searchField.setText(SearchState.getInstance().getSearchQuery());
 
         Label iconLabel = new Label("!");
-        iconLabel.setTextFill(Color.BLACK);
+        iconLabel.getStyleClass().add("quick-exit-icon-label");
         iconLabel.setFont(Font.font("System", FontWeight.BOLD, 24.0));
         iconLabel.setStyle("-fx-cursor: hand;");
 

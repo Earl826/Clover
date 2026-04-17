@@ -41,19 +41,23 @@ public class NavigationBar extends HBox {
         BackgroundImage homeIcon = bgIcon("/com/group32/sexual_health_app/images/home.png");
         home.setBackground(new Background(homeIcon));
         home.setPrefSize(buttonSize, buttonSize);
+        home.getStyleClass().add("nav-button");
         BackgroundImage bookIcon = bgIcon("/com/group32/sexual_health_app/images/book.png");
         kBase.setBackground(new Background(bookIcon));
         kBase.setPrefSize(buttonSize, buttonSize);
+        kBase.getStyleClass().add("nav-button");
         BackgroundImage bellIcon = bgIcon("/com/group32/sexual_health_app/images/bell.png");
         notifs.setBackground(new Background(bellIcon));
         notifs.setPrefSize(buttonSize, buttonSize);
+        notifs.getStyleClass().add("nav-button");
         BackgroundImage flaskIcon = bgIcon("/com/group32/sexual_health_app/images/flask.png");
         testHub.setBackground(new Background(flaskIcon));
         testHub.setPrefSize(buttonSize, buttonSize);
+        testHub.getStyleClass().add("nav-button");
 
         setAlignment(Pos.BOTTOM_CENTER);
         setSpacing(50);
-        this.setStyle("-fx-background-color: #004D4F; -fx-padding: 10;");
+        this.getStyleClass().add("nav-bar");
     }
 
     private BackgroundImage bgIcon(String resource)
