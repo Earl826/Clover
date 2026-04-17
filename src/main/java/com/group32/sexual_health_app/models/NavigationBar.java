@@ -52,7 +52,7 @@ public class NavigationBar extends HBox {
 
         this.setMaxWidth(Double.MAX_VALUE);
         this.setAlignment(Pos.CENTER);
-        this.setSpacing(35);
+        this.setSpacing(50);
     }
 
     private ImageView createIcon(String resource) {
