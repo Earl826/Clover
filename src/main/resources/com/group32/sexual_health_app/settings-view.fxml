@@ -11,6 +11,7 @@
         xmlns:fx="http://javafx.com/fxml/1"
         fx:controller="com.group32.sexual_health_app.controllers.SettingsController">
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox alignment="TOP_LEFT"
             spacing="14.0">
 
@@ -38,7 +39,7 @@
             </Label>
 
             <CheckBox fx:id="notificationsEnabledCheckBox"
-                    text="Enable reminders"/>
+                    text="Enable reminders" wrapText="true"/>
 
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Label text="Reminder time:"/>
@@ -48,7 +49,7 @@
             </HBox>
 
             <CheckBox fx:id="hideSensitiveNotifsCheckBox"
-                    text="Hide sensitive notification content"/>
+                    text="Hide sensitive notification content" wrapText="true"/>
 
         </VBox>
 
@@ -66,7 +67,7 @@
             </Label>
 
             <CheckBox fx:id="appLockCheckBox"
-                    text="Enable app lock (PIN)"/>
+                    text="Enable app lock (PIN)" wrapText="true"/>
 
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Label text="PIN:"/>
@@ -89,7 +90,7 @@
                 </Label>
 
                 <CheckBox fx:id="highContrastCheckBox"
-                          text="Enable high contrast mode"/>
+                          text="Enable high contrast mode" wrapText="true"/>
 
                 <HBox spacing="10" alignment="CENTER_LEFT">
                     <Label text="Font size:"/>
@@ -111,7 +112,7 @@
                     onAction="#onResetClick"
                     styleClass="secondary-button"/>
 
-            <Label fx:id="statusLabel"/>
+            <Label fx:id="statusLabel" wrapText="true"/>
 
         </HBox>
             <Hyperlink text="View Privacy Policy"
@@ -127,7 +128,9 @@
                 </VBox.margin>
             </Button>
 
-        </VBox> </center>
+        </VBox>
+        </content></ScrollPane>
+    </center>
 
     <bottom>
         <NavigationBar/>
