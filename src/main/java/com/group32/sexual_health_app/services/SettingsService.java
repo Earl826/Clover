@@ -2,6 +2,7 @@ package com.group32.sexual_health_app.services;
 
 import com.google.gson.Gson;
 import com.group32.sexual_health_app.models.Settings;
+import com.group32.sexual_health_app.utils.UserSession;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -30,15 +31,22 @@ public class SettingsService {
     Gson gson = new Gson();
 
 
-    private static final Path SETTINGS_PATH =
-            Paths.get(System.getProperty("user.home"), ".sexual_health_app", "settings.json");
+    private Path getSettingsPath() {
+        String fileName = "settings_default.json";
+        UserSession session = UserSession.getInstance();
+
+        if (session != null && session.getUser() != null && !session.getUser().isGuest()) {
+            fileName = "settings_" + session.getUser().getUserId().toString() + ".json";
+        }
+        return Paths.get(System.getProperty("user.home"), ".sexual_health_app", fileName);
+    }
 
     public CompletableFuture<Settings> getSettings() {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 ensureFileExists();
 
-                String json = Files.readString(SETTINGS_PATH, StandardCharsets.UTF_8).trim();
+                String json = Files.readString(getSettingsPath(), StandardCharsets.UTF_8).trim();
                 if (json.isEmpty()) {
                     Settings defaults = new Settings();
                     saveSettingsSync(defaults);
@@ -80,11 +88,11 @@ public class SettingsService {
 
 
     private void ensureFileExists() throws IOException {
-        if (Files.notExists(SETTINGS_PATH.getParent())) {
-            Files.createDirectories(SETTINGS_PATH.getParent());
+        if (Files.notExists(getSettingsPath().getParent())) {
+            Files.createDirectories(getSettingsPath().getParent());
         }
-        if (Files.notExists(SETTINGS_PATH)) {
-            Files.writeString(SETTINGS_PATH, "", StandardCharsets.UTF_8,
+        if (Files.notExists(getSettingsPath())) {
+            Files.writeString(getSettingsPath(), "", StandardCharsets.UTF_8,
                     StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
         }
     }
@@ -92,7 +100,7 @@ public class SettingsService {
     private void saveSettingsSync(Settings settings) throws IOException {
         ensureFileExists();
         String json = gson.toJson(settings);
-        Files.writeString(SETTINGS_PATH, json, StandardCharsets.UTF_8,
+        Files.writeString(getSettingsPath(), json, StandardCharsets.UTF_8,
                 StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
     }
 

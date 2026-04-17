@@ -6,6 +6,7 @@ import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.services.OrderService;
 import com.group32.sexual_health_app.utils.FuzzySearch;
 import com.group32.sexual_health_app.utils.SearchState;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import com.group32.sexual_health_app.utils.UserSession;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -145,6 +146,7 @@ public class UserTestHubController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("order-kit-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
             stage.show();

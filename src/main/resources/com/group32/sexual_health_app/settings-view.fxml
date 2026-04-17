@@ -25,7 +25,7 @@
         </Label>
 
         <VBox spacing="8"
-            style="-fx-background-color: #f6f6f6; -fx-background-radius: 16;">
+              styleClass="settings-card">
 
             <padding>
                 <Insets top="14" right="14" bottom="14" left="14"/>
@@ -53,7 +53,7 @@
         </VBox>
 
         <VBox spacing="8"
-            style="-fx-background-color: #f6f6f6; -fx-background-radius: 16;">
+              styleClass="settings-card">
 
             <padding>
                 <Insets top="14" right="14" bottom="14" left="14"/>
@@ -74,6 +74,28 @@
                             prefWidth="140"
                              promptText="4 digits"/>
             </HBox>
+        </VBox>
+            <VBox spacing="8"
+                  styleClass="settings-card">
+
+                <padding>
+                    <Insets top="14" right="14" bottom="14" left="14"/>
+                </padding>
+
+                <Label text="Accessibility">
+                    <font>
+                        <Font name="System Bold" size="16"/>
+                    </font>
+                </Label>
+
+                <CheckBox fx:id="highContrastCheckBox"
+                          text="Enable high contrast mode"/>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Font size:"/>
+                    <ComboBox fx:id="fontSizeCombo"
+                              prefWidth="140"/>
+                </HBox>
 
         </VBox>
 
@@ -82,32 +104,30 @@
             <Button text="Save"
                     prefWidth="90"
                     onAction="#onSaveClick"
-                    style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 12;"/>
+                    styleClass="action-button"/>
 
             <Button text="Reset"
                     prefWidth="90"
                     onAction="#onResetClick"
-                    style="-fx-background-color: #e0e0e0; -fx-background-radius: 12;"/>
+                    styleClass="secondary-button"/>
 
             <Label fx:id="statusLabel"/>
 
         </HBox>
             <Hyperlink text="View Privacy Policy"
-                       onAction="#openPrivacyPolicy"
-                       style="-fx-text-fill: #00897b;"/>
+                       onAction="#openPrivacyPolicy"/>
 
             <Region VBox.vgrow="ALWAYS" />
 
             <Separator fx:id="deleteSeparator" />
 
-            <Button fx:id="deleteButton" text="Delete Account" maxWidth="Infinity" onAction="#onDeleteAccountClick" style="-fx-background-color: #d32f2f; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;">
+            <Button fx:id="deleteButton" text="Delete Account" maxWidth="Infinity" onAction="#onDeleteAccountClick" styleClass="danger-button">
                 <VBox.margin>
                     <Insets top="10.0" />
                 </VBox.margin>
             </Button>
-        </VBox>
 
-    </center>
+        </VBox> </center>
 
     <bottom>
         <NavigationBar/>

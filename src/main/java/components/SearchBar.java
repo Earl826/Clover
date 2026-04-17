@@ -2,6 +2,7 @@ package components;
 
 import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.utils.SearchState;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -31,18 +32,19 @@ public class SearchBar extends HBox {
         settingsIcon.setFitWidth(20);
         settingsIcon.setFitHeight(20);
         settingsIcon.setPreserveRatio(true);
+        settingsIcon.getStyleClass().add("settings-icon");
         settingsIcon.setStyle("-fx-cursor: hand;");
         settingsIcon.setOnMouseClicked(event -> goToSettings());
 
         TextField searchField = new TextField();
         searchField.setPromptText("Search...");
-        searchField.setStyle("-fx-background-radius: 15; -fx-background-color: #f0f0f0;");
+        searchField.getStyleClass().add("search-bar-field");
         HBox.setHgrow(searchField, Priority.ALWAYS);
 
         searchField.setText(SearchState.getInstance().getSearchQuery());
 
         Label iconLabel = new Label("!");
-        iconLabel.setTextFill(Color.BLACK);
+        iconLabel.getStyleClass().add("quick-exit-icon-label");
         iconLabel.setFont(Font.font("System", FontWeight.BOLD, 24.0));
         iconLabel.setStyle("-fx-cursor: hand;");
 
@@ -74,6 +76,7 @@ public class SearchBar extends HBox {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("settings-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) this.getScene().getWindow();
             stage.setTitle("Settings");
             stage.setScene(scene);
@@ -91,6 +94,7 @@ public class SearchBar extends HBox {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("search-results-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) this.getScene().getWindow();
             stage.setTitle("Search Results");
             stage.setScene(scene);

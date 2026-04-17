@@ -6,6 +6,8 @@ import com.group32.sexual_health_app.services.SettingsService;
 import com.group32.sexual_health_app.services.UserService;
 import com.group32.sexual_health_app.models.User;
 import com.group32.sexual_health_app.utils.UserSession;
+import com.group32.sexual_health_app.utils.ThemeManager;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.Scene;
@@ -34,6 +36,9 @@ public class SettingsController {
     @FXML private Separator deleteSeparator;
     @FXML private Label statusLabel;
 
+    @FXML private CheckBox highContrastCheckBox;
+    @FXML private ComboBox<String> fontSizeCombo;
+
     @FXML
     public void initialize() throws ExecutionException, InterruptedException {
         User currentUser = UserSession.getInstance().getUser();
@@ -52,6 +57,10 @@ public class SettingsController {
         Settings s = settingsService.getSettings().get();
 
         notificationsEnabledCheckBox.setSelected(s.isNotificationsEnabled());
+
+        fontSizeCombo.getItems().addAll("Default", "Large", "Extra Large");
+        highContrastCheckBox.setSelected(s.isHighContrastEnabled());
+        fontSizeCombo.setValue(s.getFontSize() != null ? s.getFontSize() : "Default");
 
 
         updateNotifControls();
@@ -88,9 +97,14 @@ public class SettingsController {
         Settings s = new Settings();
         s.setNotificationsEnabled(notificationsEnabledCheckBox.isSelected());
 
+        s.setHighContrastEnabled(highContrastCheckBox.isSelected());
+        s.setFontSize(fontSizeCombo.getValue());
+
 
         settingsService.saveSettings(s).get();
         statusLabel.setText("Saved ✓");
+
+        Platform.runLater(() -> ThemeManager.applyTheme(statusLabel.getScene()));
     }
 
     @FXML
@@ -99,11 +113,16 @@ public class SettingsController {
 
         notificationsEnabledCheckBox.setSelected(s.isNotificationsEnabled());
 
+        highContrastCheckBox.setSelected(s.isHighContrastEnabled());
+        fontSizeCombo.setValue("Default");
+
 
         updateNotifControls();
         updatePinControls();
 
         statusLabel.setText("Reset");
+
+        Platform.runLater(() -> ThemeManager.applyTheme(statusLabel.getScene()));
     }
     @FXML
     private void openPrivacyPolicy() {

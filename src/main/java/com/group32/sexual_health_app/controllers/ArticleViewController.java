@@ -2,6 +2,7 @@ package com.group32.sexual_health_app.controllers;
 
 import com.group32.sexual_health_app.SexualHealthApp;
 import com.group32.sexual_health_app.models.Article;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -51,8 +52,10 @@ public class ArticleViewController {
     public void onBackClicked(){
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("knowledge-base-view.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) titleLabel.getScene().getWindow();
-            stage.setScene(new Scene(fxmlLoader.load(), 335, 720));
+            stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }

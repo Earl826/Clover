@@ -7,6 +7,7 @@ import com.group32.sexual_health_app.services.OrderService;
 import com.group32.sexual_health_app.utils.FuzzySearch;
 import com.group32.sexual_health_app.utils.OrderStatus;
 import com.group32.sexual_health_app.utils.SearchState;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -83,13 +84,10 @@ public class AdminTestHubController {
 
     public void openOrderView(Order order) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/update-order-view.fxml"));
-        javafx.scene.Parent root = loader.load();
-
-        UpdateOrderController controller = loader.getController();
-        controller.setOrderData(order);
-
+        Scene scene = new Scene(loader.load(), 335, 720);
+        ThemeManager.applyTheme(scene);
         Stage stage = (Stage) createTestBtn.getScene().getWindow();
-        stage.setScene(new Scene(root, 335, 720));
+        stage.setScene(scene);
     }
 
     @FXML
@@ -97,6 +95,7 @@ public class AdminTestHubController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("testkit-creator-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             ((Stage) createTestBtn.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();

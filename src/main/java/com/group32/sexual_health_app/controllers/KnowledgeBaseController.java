@@ -8,6 +8,7 @@ import com.group32.sexual_health_app.services.KnowledgeBaseService;
 import com.group32.sexual_health_app.utils.UserSession;
 import com.group32.sexual_health_app.utils.SearchState;
 import com.group32.sexual_health_app.utils.FuzzySearch;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -74,6 +75,8 @@ public class KnowledgeBaseController {
             protected void updateItem(String tagName, boolean empty) {
                 super.updateItem(tagName, empty);
 
+                getStyleClass().removeAll("tag-active", "tag-inactive");
+
                 if (empty || tagName == null) {
                     setText(null);
                     setStyle(null);
@@ -83,9 +86,9 @@ public class KnowledgeBaseController {
                     boolean isActive = selectedTags.contains(tagName);
 
                     if (isActive) {
-                        setStyle("-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2; -fx-font-weight: bold;");
+                        getStyleClass().add("tag-active");
                     } else {
-                        setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2;");
+                        getStyleClass().add("tag-inactive");
                     }
                 }
             }
@@ -233,8 +236,10 @@ public class KnowledgeBaseController {
             EditorViewController controller = loader.getController();
             controller.setDraft(article);
 
+            Scene scene = new Scene(root, 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) articleListView.getScene().getWindow();
-            stage.setScene(new Scene(root, 335, 720));
+            stage.setScene(scene);
         }
         else {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/article-view.fxml"));
@@ -243,8 +248,10 @@ public class KnowledgeBaseController {
             ArticleViewController controller = loader.getController();
             controller.setArticleData(article);
 
+            Scene scene = new Scene(root, 335, 720);
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) articleListView.getScene().getWindow();
-            stage.setScene(new Scene(root, 335, 720));
+            stage.setScene(scene);
         }
     }
 
@@ -253,6 +260,7 @@ public class KnowledgeBaseController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("editor-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             ((Stage) createArticleBtn.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();

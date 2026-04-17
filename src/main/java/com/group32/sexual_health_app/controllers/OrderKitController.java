@@ -5,6 +5,7 @@ import com.group32.sexual_health_app.models.TestingKit;
 import com.group32.sexual_health_app.services.OrderService;
 import com.group32.sexual_health_app.services.TestKitService;
 import com.group32.sexual_health_app.models.User;
+import com.group32.sexual_health_app.utils.ThemeManager;
 import com.group32.sexual_health_app.utils.UserSession;
 import com.group32.sexual_health_app.services.UserService;
 import com.group32.sexual_health_app.SexualHealthApp;
@@ -187,7 +188,7 @@ public class OrderKitController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
-
+            ThemeManager.applyTheme(scene);
             Stage stage = (Stage) mainSelectButton.getScene().getWindow();
             stage.setScene(scene);
         } catch (IOException e) {
@@ -199,8 +200,9 @@ public class OrderKitController {
     public void onBackClicked(ActionEvent event){
         try{
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("user-testhub-view.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();

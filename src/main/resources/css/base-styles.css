@@ -1,0 +1,71 @@
+.article-scroll {
+    -fx-background: white;
+    -fx-background-color: transparent;
+}
+
+.settings-card {
+    -fx-background-color: #f6f6f6;
+    -fx-background-radius: 16;
+}
+
+.nav-bar {
+    -fx-background-color: #004D4F;
+    -fx-padding: 10;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.search-bar-field {
+    -fx-background-radius: 15;
+    -fx-background-color: #f0f0f0;
+}
+
+.quick-exit-icon-label {
+    -fx-text-fill: #000000;
+}
+
+.action-button {
+    -fx-background-color: #00897b;
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.secondary-button {
+    -fx-background-color: #e0e0e0;
+    -fx-text-fill: black;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+}
+
+.danger-button {
+    -fx-background-color: #d32f2f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.tag-active {
+    -fx-background-color: #f0f0f0;
+    -fx-text-fill: black;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10;
+    -fx-background-insets: 2;
+    -fx-cursor: hand;
+}
+
+.tag-inactive {
+    -fx-background-color: #00897b;
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-padding: 5 10;
+    -fx-background-insets: 2;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}

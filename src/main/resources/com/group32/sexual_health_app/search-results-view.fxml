@@ -8,8 +8,7 @@
 <?import javafx.geometry.Insets?>
 
 <VBox alignment="TOP_CENTER" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.group32.sexual_health_app.controllers.SearchResultsController"
-      style="-fx-background-color: white;">
+      fx:controller="com.group32.sexual_health_app.controllers.SearchResultsController">
 
     <VBox spacing="15" VBox.vgrow="ALWAYS">
         <padding>

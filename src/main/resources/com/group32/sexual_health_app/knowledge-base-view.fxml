@@ -31,15 +31,15 @@
 
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Button text="Filter Topics ▼" onAction="#onFilterButtonClick"
-                        style="-fx-background-color: #e0e0e0; -fx-background-radius: 15;"/>
+                        styleClass="secondary-button"/>
 
                 <Button fx:id="createArticleBtn" text="+ Create Article" onAction="#onCreateArticleClicked"
-                        style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 15; -fx-font-weight: bold;"/>
+                        styleClass="action-button"/>
             </HBox>
 
             <VBox fx:id="filterContainer" visible="false" spacing="5.0">
                 <ListView fx:id="tagListView" orientation="HORIZONTAL" prefHeight="50.0"
-                          style="-fx-background-color: #e0e0e0;"/>
+                          styleClass="action-button"/>
             </VBox>
 
             <Label fx:id="headerText" text="All Articles" textFill="#666666">
