@@ -12,16 +12,18 @@
 <?import javafx.scene.layout.BorderPane?>
 
 <?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ScrollPane?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.group32.sexual_health_app.controllers.EditorViewController"
             prefWidth="335.0" prefHeight="720.0">
 
    <center>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
       <VBox alignment="TOP_LEFT" spacing="10.0">
          <padding>
             <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
          </padding>
-         <Button text="← Back" onAction="#onBackClicked"/>
+         <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
 
          <Label text="Title">
             <font>
@@ -47,13 +49,14 @@
             </font>
          </Label>
          <TextArea promptText="Insert text here..." style="-fx-pref-height: 300;"
-                   fx:id="bodyField" VBox.vgrow="ALWAYS"/>
+                   fx:id="bodyField" VBox.vgrow="ALWAYS" wrapText="true"/>
          <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
-            <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" onAction="#onDeleteButtonClick"/>
-            <Button mnemonicParsing="false" text="Save draft" onAction="#onSaveDraftButtonClick"/>
-            <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick"/>
+            <Button fx:id="deleteButton" mnemonicParsing="false" text="Delete" onAction="#onDeleteButtonClick" styleClass="danger-button"/>
+            <Button mnemonicParsing="false" text="Save draft" onAction="#onSaveDraftButtonClick" styleClass="action-button"/>
+            <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick" styleClass="action-button"/>
          </HBox>
       </VBox>
+      </content></ScrollPane>
    </center>
 
    <bottom>

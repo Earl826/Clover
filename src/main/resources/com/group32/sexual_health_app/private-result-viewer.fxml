@@ -33,7 +33,7 @@
     <Label fx:id="statusLabel" text="Status: "/>
 
     <Label fx:id="resultLabel" alignment="CENTER" maxWidth="1.7976931348623157E308"
-           style="-fx-background-color: #e0e0e0; -fx-padding: 10; -fx-background-radius: 5;" text="HIDDEN FOR PRIVACY"
+           styleClass="secondary-button" text="HIDDEN FOR PRIVACY"
            wrapText="true">
 
         <font>
@@ -43,5 +43,5 @@
     </Label>
 
     <Button fx:id="revealButton" onAction="#toggleResult"
-            style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-cursor: hand;" text="Reveal Result"/>
+            styleClass="action-button" text="Reveal Result"/>
 </VBox>

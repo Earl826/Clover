@@ -10,12 +10,13 @@
             prefWidth="335.0" prefHeight="720.0">
 
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox alignment="TOP_LEFT" spacing="50.0">
             <padding>
                 <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
             </padding>
 
-            <Button text="← Back" onAction="#onBackClicked" />
+            <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
 
             <Label wrapText="true" text="Update Order">
                 <font>
@@ -42,12 +43,13 @@
             <TextField promptText="Enter result..." fx:id="resultField"/>
 
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
-                <Button mnemonicParsing="false" text="Save" onAction="#onSaveButtonClick"/>
+                <Button mnemonicParsing="false" text="Save" onAction="#onSaveButtonClick" styleClass="action-button"/>
             </HBox>
 
-            <Button mnemonicParsing="false" text="View Order Label" onAction="#onLabelClick"/>
+            <Button mnemonicParsing="false" text="View Order Label" onAction="#onLabelClick" styleClass="action-button"/>
 
         </VBox>
+        </content></ScrollPane>
     </center>
 
     <bottom>

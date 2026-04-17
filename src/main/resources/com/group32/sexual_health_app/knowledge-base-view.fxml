@@ -11,11 +11,13 @@
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import components.SearchBar?>
 
+<?import javafx.scene.control.ScrollPane?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.group32.sexual_health_app.controllers.KnowledgeBaseController"
             prefHeight="720.0" prefWidth="335.0">
 
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox spacing="10.0">
             <padding>
                 <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
@@ -51,6 +53,7 @@
             <ListView fx:id="articleListView" VBox.vgrow="ALWAYS"
                       style="-fx-background-color: transparent;"/>
         </VBox>
+        </content></ScrollPane>
     </center>
 
     <bottom>

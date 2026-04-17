@@ -8,6 +8,7 @@
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import components.SearchBar?>
 
+<?import javafx.scene.control.ScrollPane?>
 <BorderPane prefHeight="720.0" prefWidth="335.0"
             xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.group32.sexual_health_app.controllers.WelcomeController">
@@ -22,6 +23,7 @@
     </top>
 
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox alignment="CENTER" spacing="10.0">
             <padding>
                 <Insets top="20.0" left="20.0" right="20.0" bottom="20.0"/>
@@ -33,12 +35,13 @@
                 </font>
             </Label>
 
-            <Label text="How can we help you today?" textFill="#666666">
+            <Label text="How can we help you today?" textFill="#666666" wrapText="true">
                 <font>
                     <Font size="18.0"/>
                 </font>
             </Label>
         </VBox>
+        </content></ScrollPane>
     </center>
 
     <bottom>

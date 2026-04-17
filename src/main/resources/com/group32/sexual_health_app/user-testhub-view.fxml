@@ -11,6 +11,7 @@
 <BorderPane prefHeight="720.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.group32.sexual_health_app.controllers.UserTestHubController">
 
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox alignment="TOP_CENTER" spacing="10.0">
             <padding>
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
@@ -26,14 +27,14 @@
                 </Label>
             </HBox>
 
-            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
                 <content>
                     <VBox fx:id="ordersContainer" spacing="15.0" />
                 </content>
             </ScrollPane>
 
             <HBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #00897b; -fx-background-radius: 10;">
-                <Button onAction="#openOrderKitPage" alignment="CENTER" contentDisplay="RIGHT" text="Order new kit         " maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="60.0" style="-fx-background-color: #00897b; -fx-background-radius: 10; -fx-text-fill: #000000; -fx-font-size: 24px; -fx-font-weight: bold; -fx-cursor: hand;">
+                <Button onAction="#openOrderKitPage" alignment="CENTER" contentDisplay="RIGHT" text="Order new kit         " maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="60.0" styleClass="action-button">
                     <graphic>
                         <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
                             <image>
@@ -45,6 +46,7 @@
             </HBox>
 
         </VBox>
+        </content></ScrollPane>
     </center>
 
     <bottom>

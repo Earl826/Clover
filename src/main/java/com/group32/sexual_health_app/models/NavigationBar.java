@@ -16,7 +16,7 @@ import com.group32.sexual_health_app.utils.ThemeManager;
 
 import java.io.IOException;
 
-public class NavigationBar extends HBox {
+public class NavigationBar extends FlowPane {
     private Button home;
     private Button kBase;
     private Button notifs;
@@ -52,7 +52,8 @@ public class NavigationBar extends HBox {
 
         this.setMaxWidth(Double.MAX_VALUE);
         this.setAlignment(Pos.CENTER);
-        this.setSpacing(50);
+        this.setHgap(50);
+        this.setVgap(15);
     }
 
     private ImageView createIcon(String resource) {

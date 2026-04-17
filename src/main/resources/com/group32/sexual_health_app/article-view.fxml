@@ -15,16 +15,15 @@
             prefWidth="335.0" prefHeight="720.0">
 
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox alignment="TOP_LEFT" spacing="10.0">
             <padding>
                 <Insets top="20" left="15" right="15" bottom="20"/>
             </padding>
 
-            <Button text="← Back" onAction="#onBackClicked"/>
+            <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
 
-            <ScrollPane fitToWidth="true" VBox.vgrow="always" styleClass="article-scroll" vbarPolicy="AS_NEEDED">
-                <content>
-                    <VBox spacing="15.0">
+            <VBox spacing="15.0">
                         <padding>
                             <Insets top="10" left="10" right="10" bottom="20"/>
                         </padding>
@@ -35,7 +34,7 @@
                             </font>
                         </Label>
 
-                        <Label fx:id="authorLabel" textFill="#666666">
+                        <Label fx:id="authorLabel" textFill="#666666" wrapText="true">
                             <font>
                                 <Font name="System Italic" size="14.0"/>
                             </font>
@@ -49,9 +48,8 @@
                             </font>
                         </Label>
                     </VBox>
-                </content>
-            </ScrollPane>
         </VBox>
+        </content></ScrollPane>
     </center>
 
     <bottom>

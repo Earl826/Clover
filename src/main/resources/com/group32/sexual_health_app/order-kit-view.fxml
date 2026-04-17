@@ -10,8 +10,8 @@
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="30.0" style="-fx-padding: 20 20 10 20;">
-            <Button text="← Back" onAction="#onBackClicked" style="-fx-background-color: transparent; -fx-text-fill: #00897b; -fx-font-size: 15px; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 0;"/>
-            <Label text="Select a Test Kit" textFill="#004D4F">
+            <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
+            <Label text="Select a Test Kit" textFill="#004D4F" wrapText="true">
                 <font>
                     <Font name="System Bold" size="24.0"/>
                 </font>
@@ -20,6 +20,7 @@
     </top>
 
     <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox spacing="15.0" alignment="TOP_CENTER">
             <padding>
                 <Insets top="10.0" left="20.0" right="20.0" bottom="20.0"/>
@@ -34,10 +35,10 @@
                     </Label>
                     <Label fx:id="mainKitDescLabel" text="Fetching details..." textFill="#666666" wrapText="true"/>
                 </VBox>
-                <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" minWidth="85.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" minWidth="85.0" styleClass="action-button"/>
             </HBox>
             <Separator />
-            <Button fx:id="otherKitsButton" onAction="#handleOtherKitsSelect" text="Other testing kits &gt;" maxWidth="Infinity" alignment="CENTER_LEFT" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-text-fill: #333333; -fx-font-weight: bold; -fx-padding: 5 0 5 0; -fx-cursor: hand;">
+            <Button fx:id="otherKitsButton" onAction="#handleOtherKitsSelect" text="Other testing kits &gt;" maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="secondary-button">
                 <font>
                     <Font size="16.0"/>
                 </font>
@@ -53,11 +54,11 @@
                     <Label text="Default:" textFill="#666666"/>
                     <Label fx:id="addressLabel" text="123 Brookgrove Road, Cooltown, England" textFill="#666666" wrapText="true"/>
                 </VBox>
-                <Button onAction="#handleEditAddress" text="Edit" minWidth="60.0" style="-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"/>
+                <Button onAction="#handleEditAddress" text="Edit" minWidth="60.0" styleClass="action-button"/>
             </HBox>
             <Separator />
             <Region VBox.vgrow="ALWAYS" />
-            <Button onAction="#handleConfirmOrder" contentDisplay="RIGHT" text="Confirm Order    " maxWidth="Infinity" prefHeight="50.0" style="-fx-background-color: #00897b; -fx-border-radius: 10; -fx-background-radius: 10; -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: white; -fx-cursor: hand;">
+            <Button onAction="#handleConfirmOrder" contentDisplay="RIGHT" text="Confirm Order    " maxWidth="Infinity" prefHeight="50.0" styleClass="action-button">
                 <graphic>
                     <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
                         <image>
@@ -67,6 +68,7 @@
                 </graphic>
             </Button>
         </VBox>
+        </content></ScrollPane>
     </center>
 
 </BorderPane>
