@@ -26,7 +26,7 @@
 .nav-button {
     -fx-background-color: transparent;
     -fx-border-width: 0;
-    -fx-effect: dropshadow(three-pass-box, #ffff00, 10, 0.8, 0, 0); /* yellow glow for dark icons */
+    -fx-effect: dropshadow(three-pass-box, #ffff00, 2, 1.0, 0, 0); /* yellow glow for dark icons */
 }
 
 /* override for settings page Vboxes */
@@ -61,7 +61,7 @@
 
 /* yellow glow for settings icon */
 .settings-icon {
-    -fx-effect: dropshadow(three-pass-box, #ffff00, 10, 0.8, 0, 0);
+    -fx-effect: dropshadow(three-pass-box, #ffff00, 2, 1.0, 0, 0);
 }
 
 .list-view, .list-cell {

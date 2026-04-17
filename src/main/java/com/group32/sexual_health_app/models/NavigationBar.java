@@ -50,8 +50,9 @@ public class NavigationBar extends HBox {
         testHub.getStyleClass().add("nav-button");
         this.getStyleClass().add("nav-bar");
 
-        setAlignment(Pos.BOTTOM_CENTER);
-        setSpacing(50);
+        this.setMaxWidth(Double.MAX_VALUE);
+        this.setAlignment(Pos.CENTER);
+        this.setSpacing(35);
     }
 
     private ImageView createIcon(String resource) {

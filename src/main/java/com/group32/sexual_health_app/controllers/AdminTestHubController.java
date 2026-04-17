@@ -95,6 +95,7 @@ public class AdminTestHubController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(SexualHealthApp.class.getResource("testkit-creator-view.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 335, 720);
+            ThemeManager.applyTheme(scene);
             ((Stage) createTestBtn.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
