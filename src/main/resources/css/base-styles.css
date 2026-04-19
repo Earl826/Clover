@@ -131,3 +131,8 @@
 .massive-subtext {
     -fx-font-size: 1.5em;
 }
+
+.article-body-text {
+    -fx-font-size: 1.3em;
+    -fx-line-spacing: 5;
+}
