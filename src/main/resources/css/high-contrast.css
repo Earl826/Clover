@@ -139,3 +139,17 @@
 .label-page-bg {
     -fx-background-color: #000000;
 }
+
+.result-hidden {
+    -fx-background-color: #000000;
+    -fx-text-fill: #ffff00;
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px;
+}
+
+.result-revealed {
+    -fx-background-color: #ffff00;
+    -fx-text-fill: #000000;
+    -fx-border-color: #ffff00;
+    -fx-border-width: 2px;
+}

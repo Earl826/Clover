@@ -140,3 +140,17 @@
 .list-cell {
     -fx-font-size: 1.3em;
 }
+
+.result-hidden {
+    -fx-background-color: #e0e0e0;
+    -fx-padding: 10;
+    -fx-background-radius: 5;
+    -fx-text-fill: black;
+}
+
+.result-revealed {
+    -fx-background-color: #fff9c4;
+    -fx-padding: 10;
+    -fx-background-radius: 5;
+    -fx-text-fill: #d32f2f;
+}

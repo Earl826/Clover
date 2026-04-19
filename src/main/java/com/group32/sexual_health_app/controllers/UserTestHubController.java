@@ -125,9 +125,12 @@ public class UserTestHubController {
                 PrivateResultViewerController controller = fxmlLoader.getController();
                 controller.setOrder(order);
 
+                Scene scene = new Scene(root, 335, 450);
+                ThemeManager.applyTheme(scene);
+
                 Stage stage = new Stage();
                 stage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
-                stage.setScene(new Scene(root));
+                stage.setScene(scene);
                 stage.setResizable(false);
                 stage.showAndWait();
 
