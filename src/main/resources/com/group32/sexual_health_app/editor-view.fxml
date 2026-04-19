@@ -36,8 +36,7 @@
 
          <VBox fx:id="filterContainer" visible="false" spacing="5.0">
 
-            <TilePane fx:id="tagListView" prefHeight="50.0" prefColumns="3"
-                      style="-fx-background-color: #e0e0e0;"/>
+            <TilePane fx:id="tagListView" prefHeight="50.0" prefColumns="3" />
          </VBox>
          <HBox spacing="10.0" alignment="CENTER_LEFT">
             <Button text="Upload Image" onAction="#onUploadImageClick" styleClass="action-button" wrapText="true"/>
