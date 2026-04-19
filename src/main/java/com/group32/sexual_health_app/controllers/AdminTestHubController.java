@@ -14,7 +14,9 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -27,9 +29,8 @@ import static javafx.collections.FXCollections.observableArrayList;
 public class AdminTestHubController {
     private List<Order> allOrders = new ArrayList<>();
     public OrderService orderService;
-    private ObservableList<String> orderTitles = observableArrayList();
 
-    @FXML private ListView<String> orderListView;
+    @FXML private VBox orderListContainer;
     @FXML public Button createTestBtn;
 
     public void initialize() throws ExecutionException, InterruptedException {
@@ -39,29 +40,10 @@ public class AdminTestHubController {
         updateOrderList();
 
         SearchState.getInstance().searchQueryProperty().addListener((obs, oldVal, newVal) -> updateOrderList());
-
-        orderListView.setOnMouseClicked(event -> {
-            String selectedTitle = orderListView.getSelectionModel().getSelectedItem();
-            if (selectedTitle != null) {
-                String realTitle = selectedTitle.split(":")[0];
-                Order selectedOrder = allOrders.stream()
-                        .filter(k -> k.getID().toString().equals(realTitle))
-                        .findFirst()
-                        .orElse(null);
-
-                if (selectedOrder != null) {
-                    try {
-                        openOrderView(selectedOrder);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-            }
-        });
     }
 
     private void updateOrderList() {
-        orderTitles.clear();
+        orderListContainer.getChildren().clear();
         String currentQuery = SearchState.getInstance().getSearchQuery();
 
         for (Order order : allOrders) {
@@ -75,11 +57,33 @@ public class AdminTestHubController {
                 }
 
                 if (currentQuery == null || currentQuery.trim().isEmpty() || FuzzySearch.isMatch(currentQuery, title)) {
-                    orderTitles.add(title);
+                    Label orderLabel = new Label(title);
+                    orderLabel.setWrapText(true);
+                    orderLabel.getStyleClass().add("list-cell");
+                    orderLabel.setMaxWidth(Double.MAX_VALUE);
+                    orderLabel.setStyle("-fx-padding: 10px; -fx-cursor: hand;");
+
+                    orderLabel.setOnMouseClicked(event -> handleOrderClick(title));
+
+                    orderListContainer.getChildren().add(orderLabel);
                 }
             }
         }
-        orderListView.setItems(orderTitles);
+    }
+
+    private void handleOrderClick(String selectedTitle) {
+        String realTitle = selectedTitle.split(":")[0];
+        Order selectedOrder = allOrders.stream()
+                .filter(k -> k.getID().toString().equals(realTitle))
+                .findFirst()
+                .orElse(null);
+        if (selectedOrder != null) {
+            try {
+                openOrderView(selectedOrder);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
     public void openOrderView(Order order) throws IOException {

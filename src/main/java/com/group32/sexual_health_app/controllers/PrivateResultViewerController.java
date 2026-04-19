@@ -36,13 +36,14 @@ public class PrivateResultViewerController {
 
     @FXML
     private void toggleResult(ActionEvent event) {
+        resultLabel.getStyleClass().removeAll("result-hidden", "result-revealed");
         if (revealButton.getText().equals("Reveal Result")) {
             resultLabel.setText(resultString);
-            resultLabel.setStyle("-fx-background-color: #fff9c4; -fx-padding: 10; -fx-background-radius: 5; -fx-text-fill: #d32f2f;");
+            resultLabel.getStyleClass().add("result-revealed");
             revealButton.setText("Hide Result");
         } else {
             resultLabel.setText("HIDDEN FOR PRIVACY");
-            resultLabel.setStyle("-fx-background-color: #e0e0e0; -fx-padding: 10; -fx-background-radius: 5; -fx-text-fill: black;");
+            resultLabel.getStyleClass().add("result-hidden");
             revealButton.setText("Reveal Result");
         }
     }

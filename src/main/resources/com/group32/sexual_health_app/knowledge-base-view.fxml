@@ -7,6 +7,7 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.FlowPane?>
 <?import javafx.scene.text.Font?>
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import components.SearchBar?>
@@ -25,11 +26,7 @@
 
             <SearchBar />
 
-            <Label text="Knowledge Base">
-                <font>
-                    <Font name="System Bold" size="24.0"/>
-                </font>
-            </Label>
+            <Label text="Knowledge Base" styleClass="title-text" wrapText="true"/>
 
             <HBox spacing="10" alignment="CENTER_LEFT">
                 <Button text="Filter Topics ▼" onAction="#onFilterButtonClick"
@@ -39,19 +36,13 @@
                         styleClass="action-button"/>
             </HBox>
 
-            <VBox fx:id="filterContainer" visible="false" spacing="5.0">
-                <ListView fx:id="tagListView" orientation="HORIZONTAL" prefHeight="50.0"
-                          styleClass="action-button"/>
+            <VBox fx:id="filterContainer" visible="false" spacing="10.0">
+                <FlowPane fx:id="tagListView" hgap="10.0" vgap="10.0" />
             </VBox>
 
-            <Label fx:id="headerText" text="All Articles" textFill="#666666">
-                <font>
-                    <Font name="System Bold" size="12.0"/>
-                </font>
-            </Label>
+            <Label fx:id="headerText" text="All Articles" styleClass="subtitle-text" wrapText="true"/>
 
-            <ListView fx:id="articleListView" VBox.vgrow="ALWAYS"
-                      style="-fx-background-color: transparent;"/>
+            <VBox fx:id="articleListContainer" spacing="2.0" VBox.vgrow="ALWAYS" />
         </VBox>
         </content></ScrollPane>
     </center>

@@ -11,6 +11,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.VBox;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -19,10 +20,9 @@ import java.util.UUID;
 
 public class NotificationsController {
 
-    @FXML private ListView<String> notificationsListView;
+    @FXML private VBox notificationsListContainer;
     @FXML private Label emptyLabel;
 
-    private final ObservableList<String> items = FXCollections.observableArrayList();
     private SettingsService settingsService;
     private NotificationService notificationService;
 
@@ -30,15 +30,13 @@ public class NotificationsController {
     public void initialize() {
         settingsService = SettingsService.getInstance();
         notificationService = NotificationService.getInstance();
-        notificationsListView.setItems(items);
-
         loadNotifications();
     }
 
     private void loadNotifications() {
         try {
             Settings s = settingsService.getSettings().get();
-            items.clear();
+            notificationsListContainer.getChildren().clear();
 
             if (!s.isNotificationsEnabled()) {
                 emptyLabel.setText("Notifications are turned off in Settings.");
@@ -46,7 +44,6 @@ public class NotificationsController {
             }
 
             User currentUser = UserSession.getInstance().getUser();
-            NotificationService notificationService = NotificationService.getInstance();
 
             if (currentUser == null) {
                 emptyLabel.setText("No user logged in.");
@@ -54,12 +51,13 @@ public class NotificationsController {
             }
 
             if (currentUser.isGuest()) {
-
-                items.add(formatNotif(
+                Label guestLabel = createNotificationLabel(formatNotif(
                         "Guest Mode",
                         "You are using the app as a guest. Some features may be limited.",
                         LocalDateTime.now().minusMinutes(10)
                 ));
+                notificationsListContainer.getChildren().add(guestLabel);
+                emptyLabel.setText("");
 
             } else {
 
@@ -67,25 +65,34 @@ public class NotificationsController {
 
 
                 for (Notification notification : notifications) {
-                    items.add(formatNotif(
+                    Label notifLabel = createNotificationLabel(formatNotif(
                             notification.getTitle(),
                             notification.getBody(),
                             notification.getDate()
                     ));
+                    notificationsListContainer.getChildren().add(notifLabel);
                 }
 
-                if (items.isEmpty()) {
+                if (notificationsListContainer.getChildren().isEmpty()) {
                     emptyLabel.setText("No notifications.");
                 } else {
                     emptyLabel.setText("");
                 }
-
             }
 
         } catch (Exception e) {
             e.printStackTrace();
             emptyLabel.setText("Could not load notifications.");
         }
+    }
+
+    private Label createNotificationLabel(String text) {
+        Label label = new Label(text);
+        label.setWrapText(true);
+        label.getStyleClass().add("list-cell");
+        label.setMaxWidth(Double.MAX_VALUE);
+        label.setStyle("-fx-padding: 10px;");
+        return label;
     }
 
     private String formatNotif(String title, String message, LocalDateTime time) {
@@ -119,7 +126,7 @@ public class NotificationsController {
                 notificationService.clearAllForUser(currentUser.getUserId()).get();
             }
 
-            items.clear();
+            notificationsListContainer.getChildren().clear();
             emptyLabel.setText("No notifications.");
         } catch (Exception e) {
             e.printStackTrace();

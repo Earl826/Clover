@@ -17,11 +17,7 @@
                 <Insets top="20.0" left="15.0" right="15.0" bottom="10.0"/>
             </padding>
 
-            <Label text="Notifications">
-                <font>
-                    <Font name="System Bold" size="24.0"/>
-                </font>
-            </Label>
+            <Label text="Notifications" styleClass="title-text"/>
 
             <HBox spacing="10">
                 <Button text="Mark all as read" onAction="#onMarkAllRead"
@@ -34,7 +30,7 @@
                    wrapText="true"
                    style="-fx-text-fill: #666666;"/>
 
-            <ListView fx:id="notificationsListView" prefHeight="520"/>
+            <VBox fx:id="notificationsListContainer" spacing="10.0" VBox.vgrow="ALWAYS" />
         </VBox>
         </content></ScrollPane>
     </center>

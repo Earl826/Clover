@@ -93,7 +93,7 @@ public class EditorViewController {
         l.setPrefHeight(50);
         l.setMinWidth(75);
 
-        l.setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 5; -fx-background-insets: 2;");
+        l.getStyleClass().add("tag-inactive");
         l.setAlignment(Pos.CENTER);
 
         l.setOnMouseClicked(e -> {
@@ -107,14 +107,22 @@ public class EditorViewController {
     }
 
     private void selectLabel(Label label) {
-        label.setStyle("-fx-background-color: #00897b; -fx-text-fill: white; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2; -fx-font-weight: bold;");
-        selectedLabels.add(label);
-        selectedTags.add(labelToTag.get(label));
+        label.getStyleClass().remove("tag-inactive");
+        if (!label.getStyleClass().contains("tag-active")) {
+            label.getStyleClass().add("tag-active");
+
+            selectedLabels.add(label);
+            selectedTags.add(labelToTag.get(label));
+        }
     }
 
     private void clearSelection(Label label) {
         if (label != null){
-            label.setStyle("-fx-background-color: #f0f0f0; -fx-text-fill: black; -fx-background-radius: 20; -fx-padding: 5 10; -fx-background-insets: 2;");
+            label.getStyleClass().remove("tag-active");
+            if (!label.getStyleClass().contains("tag-inactive")) {
+                label.getStyleClass().add("tag-inactive");
+            }
+
             selectedLabels.remove(label);
             selectedTags.remove(labelToTag.get(label));
         }

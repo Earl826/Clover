@@ -5,43 +5,35 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ScrollPane?>
 
-<VBox alignment="CENTER" prefWidth="400.0" spacing="15.0" xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.group32.sexual_health_app.controllers.PrivateResultViewerController">
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.group32.sexual_health_app.controllers.PrivateResultViewerController">
+    <content>
+        <VBox alignment="CENTER" spacing="15.0">
 
-    <padding>
-        <Insets bottom="30.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
+            <padding>
+                <Insets bottom="30.0" left="20.0" right="20.0" top="20.0"/>
+            </padding>
 
-    <Label text="Private Medical Record">
-        <font>
-            <Font name="System Bold" size="18.0"/>
-        </font>
+            <Label text="Private Medical Record" styleClass="title-text" wrapText="true" minHeight="-Infinity" alignment="CENTER" textAlignment="CENTER">
+                <VBox.margin>
+                    <Insets bottom="10.0"/>
+                </VBox.margin>
+            </Label>
 
-        <VBox.margin>
-            <Insets bottom="10.0"/>
-        </VBox.margin>
-    </Label>
+            <Label fx:id="testTypeLabel" text="Kit Type: " styleClass="subtitle-text" wrapText="true" minHeight="-Infinity" alignment="CENTER" textAlignment="CENTER"/>
 
-    <Label fx:id="testTypeLabel" text="Kit Type: ">
-        <font>
-            <Font name="System Bold" size="14.0"/>
-        </font>
-    </Label>
+            <Label fx:id="statusLabel" text="Status: " styleClass="article-body-text" wrapText="true" minHeight="-Infinity" alignment="CENTER" textAlignment="CENTER"/>
 
-    <Label fx:id="statusLabel" text="Status: "/>
+            <Label fx:id="resultLabel" alignment="CENTER" maxWidth="1.7976931348623157E308"
+                   styleClass="title-text" text="HIDDEN FOR PRIVACY"
+                   wrapText="true" minHeight="-Infinity" textAlignment="CENTER">
+            </Label>
 
-    <Label fx:id="resultLabel" alignment="CENTER" maxWidth="1.7976931348623157E308"
-           styleClass="secondary-button" text="HIDDEN FOR PRIVACY"
-           wrapText="true">
-
-        <font>
-            <Font name="System Bold" size="14.0"/>
-        </font>
-
-    </Label>
-
-    <Button fx:id="revealButton" onAction="#toggleResult"
-            styleClass="action-button" text="Reveal Result"/>
-</VBox>
+            <Button fx:id="revealButton" onAction="#toggleResult"
+                    styleClass="action-button" text="Reveal Result" minHeight="-Infinity"/>
+        </VBox>
+    </content>
+</ScrollPane>

@@ -23,23 +23,17 @@
     </top>
 
     <center>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
+        <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
         <VBox alignment="CENTER" spacing="10.0">
             <padding>
                 <Insets top="20.0" left="20.0" right="20.0" bottom="20.0"/>
             </padding>
 
-            <Label fx:id="welcomeLabel" text="Welcome" textAlignment="CENTER" wrapText="true" textFill="#004D4F">
-                <font>
-                    <Font name="System Bold" size="48.0"/>
-                </font>
-            </Label>
+            <Label fx:id="welcomeLabel" text="Welcome" textAlignment="CENTER" wrapText="true" styleClass="massive-text"
+                   minHeight="-Infinity"/>
 
-            <Label text="How can we help you today?" textFill="#666666" wrapText="true">
-                <font>
-                    <Font size="18.0"/>
-                </font>
-            </Label>
+            <Label text="How can we help you today?" wrapText="true" styleClass="massive-subtext"
+                   minHeight="-Infinity"/>
         </VBox>
         </content></ScrollPane>
     </center>
