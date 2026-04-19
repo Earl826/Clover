@@ -25,10 +25,13 @@ public class Article {
     @SerializedName("is_draft")
     private boolean isDraft;
 
+    @SerializedName("test_kit")
+    private Integer test_kit;
+
     private List<Tag> tags;
 
     // constructor for existing articles. Has an id
-    public Article(int id, String title, String author, String body, String imagePath, Boolean isDraft) {
+    public Article(int id, String title, String author, String body, String imagePath, Boolean isDraft, Integer test_kit) {
         this.id = id;
         this.title = title;
         this.author = author;
@@ -36,16 +39,18 @@ public class Article {
         this.imagePath = imagePath;
         this.tags = new ArrayList<>();
         this.isDraft = isDraft;
+        this.test_kit = test_kit;
     }
 
     // constructor for new article with null id
-    public Article(String title, String author, String body, String imagePath, Boolean isDraft) {
+    public Article(String title, String author, String body, String imagePath, Boolean isDraft, Integer test_kit) {
         this.title = title;
         this.author = author;
         this.body = body;
         this.imagePath = imagePath;
         this.tags = new ArrayList<>();
         this.isDraft = isDraft;
+        this.test_kit = test_kit;
     }
 
 
@@ -56,6 +61,7 @@ public class Article {
     public List<Tag> getTags() {return tags;}
     public boolean isDraft(){return isDraft;}
     public Integer getID() {return id;}
+    public Integer getTestKit() {return test_kit;}
 
     public void addTag(Tag tag) {
         if (tag == null){

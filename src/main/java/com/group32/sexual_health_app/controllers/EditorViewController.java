@@ -147,9 +147,9 @@ public class EditorViewController {
 
         Article article;
         if (id != null) {
-            article = new Article(id, title.getValue(), author, body.getValue(), finalImagePath, true);
+            article = new Article(id, title.getValue(), author, body.getValue(), finalImagePath, true, null);
         } else {
-            article = new Article(title.getValue(), author, body.getValue(), finalImagePath, true);
+            article = new Article(title.getValue(), author, body.getValue(), finalImagePath, true, null);
         }
         for (Tag tag : selectedTags) {
             article.addTag(tag);
@@ -177,9 +177,9 @@ public class EditorViewController {
 
         Article article;
         if (id != null) {
-            article = new Article(id, title.getValue(), author, body.getValue(), finalImagePath, false);
+            article = new Article(id, title.getValue(), author, body.getValue(), finalImagePath, false, null);
         } else {
-            article = new Article(title.getValue(), author, body.getValue(), finalImagePath, false);
+            article = new Article(title.getValue(), author, body.getValue(), finalImagePath, false, null);
         }
         for (Tag tag : selectedTags) {
             article.addTag(tag);

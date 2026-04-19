@@ -9,7 +9,7 @@ public class ArticleTest {
 
     @Test
     void testAddTag(){
-        Article a = new Article("title", "author", "body", "imagepath", true);
+        Article a = new Article("title", "author", "body", "imagepath", true, null);
         assertTrue(a.getTags().isEmpty());
 
         a.addTag(new Tag("new tag"));
@@ -18,7 +18,7 @@ public class ArticleTest {
 
     @Test
     void testAddDuplicateTag(){
-        Article a = new Article("title", "author", "body", "imagepath", true);
+        Article a = new Article("title", "author", "body", "imagepath", true, null);
         a.addTag(new Tag("new tag"));
         a.addTag(new Tag("new tag"));
 
@@ -27,7 +27,7 @@ public class ArticleTest {
 
     @Test
     void testSerialisationNoId(){
-        Article a = new Article("title", "author", "body", "imagepath", true);
+        Article a = new Article("title", "author", "body", "imagepath", true, null);
         a.addTag(new Tag("tag"));
         a.addTag(new Tag("tag2"));
 
@@ -56,7 +56,7 @@ public class ArticleTest {
 
     @Test
     void testSerialisationWithId(){
-        Article a = new Article(16,"title", "author", "body", "imagepath", false);
+        Article a = new Article(16,"title", "author", "body", "imagepath", false, null);
         a.addTag(new Tag("tag"));
         a.addTag(new Tag("tag2"));
 
@@ -145,14 +145,14 @@ public class ArticleTest {
 
     @Test
     void testAddNullTag() {
-        Article a = new Article("title", "author", "body", "img", true);
+        Article a = new Article("title", "author", "body", "img", true, null);
         a.addTag(null);
          assertTrue(a.getTags().isEmpty());
     }
 
     @Test
     void testConstructorWithNulls() {
-        Article a = new Article(null, null, null, null, false);
+        Article a = new Article(null, null, null, null, false, null);
         assertNull(a.getTitle());
         assertNotNull(a.getTags());
     }
