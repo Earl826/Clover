@@ -17,6 +17,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -37,8 +39,8 @@ public class KnowledgeBaseController {
 
     public KnowledgeBaseService kbService;
 
-    @FXML private ListView<String> tagListView;
-    @FXML private ListView<String> articleListView;
+    @FXML private FlowPane tagListView;
+    @FXML private VBox articleListContainer;
     @FXML private Label headerText;
     @FXML private javafx.scene.layout.VBox filterContainer;
     @FXML private Button createArticleBtn;
@@ -57,12 +59,32 @@ public class KnowledgeBaseController {
         allArticles = kbService.getArticles().get();
         List<Tag> allTags = kbService.getAllTags().get();
 
-        List<String> tagNames = new  ArrayList<>();
-        for (Tag tag : allTags) {
-            tagNames.add(tag.getName());
-        }
+        tagListView.getChildren().clear();
 
-        tagListView.getItems().addAll(tagNames);
+        for (Tag tag : allTags) {
+            String tagName = tag.getName();
+            Label tagLabel = new Label(tagName);
+
+            tagLabel.getStyleClass().add("tag-inactive");
+
+            tagLabel.setOnMouseClicked(e -> {
+                if (selectedTags.contains(tagName)) {
+                    selectedTags.remove(tagName);
+                    tagLabel.getStyleClass().remove("tag-active");
+                    if (!tagLabel.getStyleClass().contains("tag-inactive")) {
+                        tagLabel.getStyleClass().add("tag-inactive");
+                    }
+                } else {
+                    selectedTags.add(tagName);
+                    tagLabel.getStyleClass().remove("tag-inactive");
+                    if (!tagLabel.getStyleClass().contains("tag-active")) {
+                        tagLabel.getStyleClass().add("tag-active");
+                    }
+                }
+                updateArticleList();
+            });
+            tagListView.getChildren().add(tagLabel);
+        }
 
         updateArticleList();
 
@@ -70,66 +92,6 @@ public class KnowledgeBaseController {
 
         filterContainer.managedProperty().bind(filterContainer.visibleProperty());
 
-        tagListView.setCellFactory(param -> new ListCell<>() {
-            @Override
-            protected void updateItem(String tagName, boolean empty) {
-                super.updateItem(tagName, empty);
-
-                getStyleClass().removeAll("tag-active", "tag-inactive");
-
-                if (empty || tagName == null) {
-                    setText(null);
-                    setStyle(null);
-                } else {
-                    setText(tagName);
-
-                    boolean isActive = selectedTags.contains(tagName);
-
-                    if (isActive) {
-                        getStyleClass().add("tag-active");
-                    } else {
-                        getStyleClass().add("tag-inactive");
-                    }
-                }
-            }
-        });
-
-        tagListView.setOnMouseClicked(event -> {
-            String clickedTag = tagListView.getSelectionModel().getSelectedItem();
-
-            if (clickedTag != null) {
-                if (selectedTags.contains(clickedTag)) {
-                    selectedTags.remove(clickedTag);
-                } else {
-                    selectedTags.add(clickedTag);
-                }
-
-                tagListView.getSelectionModel().clearSelection();
-
-                tagListView.refresh();
-
-                updateArticleList();
-            }
-        });
-
-        articleListView.setOnMouseClicked(event -> {
-            String selectedTitle = articleListView.getSelectionModel().getSelectedItem();
-            if (selectedTitle != null) {
-                String realTitle = selectedTitle.replace(" (DRAFT)", "");
-                Article selectedArticle = allArticles.stream()
-                        .filter(a -> a.getTitle().equals(realTitle))
-                        .findFirst()
-                        .orElse(null);
-
-                if (selectedArticle != null) {
-                    try {
-                        openArticleView(selectedArticle);
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
-            }
-        });
 
         User currentUser = UserSession.getInstance().getUser();
         boolean isAdmin = (currentUser != null && currentUser.isAdmin());
@@ -149,7 +111,7 @@ public class KnowledgeBaseController {
      */
 
     private void updateArticleList() {
-        filteredArticleTitles.clear();
+        articleListContainer.getChildren().clear();
         com.group32.sexual_health_app.models.User currentUser = com.group32.sexual_health_app.utils.UserSession.getInstance().getUser();
         boolean isAdmin = (currentUser != null && currentUser.isAdmin());
 
@@ -160,6 +122,8 @@ public class KnowledgeBaseController {
         } else {
             headerText.setText("Filtered Results");
         }
+
+        List<Article> displayArticles = new ArrayList<>();
 
         for (Article article : allArticles) {
             if (article.isDraft() && !isAdmin) {
@@ -183,15 +147,37 @@ public class KnowledgeBaseController {
 
             // Add if both conditions are met
             if (matchesSearch && matchesTags) {
-                String displayTitle = article.getTitle();
-                if (article.isDraft()) {
-                    displayTitle += " (DRAFT)";
-                }
-                filteredArticleTitles.add(displayTitle);
+                displayArticles.add(article);
             }
         }
-        filteredArticleTitles.sort(null);
-        articleListView.setItems(filteredArticleTitles);
+
+        // Sort alphabetically by title
+        displayArticles.sort((a1, a2) -> {
+            String t1 = a1.getTitle() + (a1.isDraft() ? " (DRAFT)" : "");
+            String t2 = a2.getTitle() + (a2.isDraft() ? " (DRAFT)" : "");
+            return t1.compareToIgnoreCase(t2);
+        });
+        for (Article article : displayArticles) {
+            String displayTitle = article.getTitle();
+            if (article.isDraft()) {
+                displayTitle += " (DRAFT)";
+            }
+
+            Label articleLabel = new Label(displayTitle);
+            articleLabel.setWrapText(true);
+            articleLabel.getStyleClass().add("list-cell");
+            articleLabel.setMaxWidth(Double.MAX_VALUE);
+            articleLabel.setStyle("-fx-padding: 10px; -fx-cursor: hand;");
+
+            articleLabel.setOnMouseClicked(event -> {
+                try {
+                    openArticleView(article);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            });
+            articleListContainer.getChildren().add(articleLabel);
+        }
     }
 
     @FXML
@@ -218,7 +204,7 @@ public class KnowledgeBaseController {
         a2.addTag(contraceptionTag);
 
         allArticles.addAll(java.util.Arrays.asList(a1, a2));
-        tagListView.getItems().addAll("STI Testing", "Contraception", "Heterosexual", "Clinic Information");
+        // tagListView.getItems().addAll("STI Testing", "Contraception", "Heterosexual", "Clinic Information");
 
         updateArticleList();
     }
@@ -238,7 +224,7 @@ public class KnowledgeBaseController {
 
             Scene scene = new Scene(root, 335, 720);
             ThemeManager.applyTheme(scene);
-            Stage stage = (Stage) articleListView.getScene().getWindow();
+            Stage stage = (Stage) articleListContainer.getScene().getWindow();
             stage.setScene(scene);
         }
         else {
@@ -250,7 +236,7 @@ public class KnowledgeBaseController {
 
             Scene scene = new Scene(root, 335, 720);
             ThemeManager.applyTheme(scene);
-            Stage stage = (Stage) articleListView.getScene().getWindow();
+            Stage stage = (Stage) articleListContainer.getScene().getWindow();
             stage.setScene(scene);
         }
     }
