@@ -162,7 +162,6 @@ public class KnowledgeBaseController {
         }
 
         for (Article article : allArticles) {
-            System.out.println(article.getTestKit());
             if (article.isDraft() && !isAdmin) {
                 continue;
             }

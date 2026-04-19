@@ -208,4 +208,9 @@ public class OrderKitController {
             e.printStackTrace();
         }
     }
+
+    public void setCurrentlySelectedKit(TestingKit kit) {
+        currentlySelectedKit = kit;
+        otherKitsButton.setText("Selected: " + currentlySelectedKit.getTestType());
+    }
 }
