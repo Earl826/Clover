@@ -27,7 +27,7 @@
                     <Label fx:id="mainKitNameLabel" text="Loading..." styleClass="subtitle-text" wrapText="true"/>
                     <Label fx:id="mainKitDescLabel" text="Fetching details..." wrapText="true" styleClass="article-body-text"/>
                 </VBox>
-                <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" minWidth="85.0" styleClass="action-button"/>
+                <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" minWidth="-Infinity" styleClass="action-button" />
             </HBox>
             <Separator />
             <Button fx:id="otherKitsButton" onAction="#handleOtherKitsSelect" text="Other testing kits &gt;" maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="secondary-button"/>
@@ -38,7 +38,7 @@
                     <Label text="Default:" styleClass="article-body-text"/>
                     <Label fx:id="addressLabel" text="123 Brookgrove Road, Cooltown, England" wrapText="true" styleClass="italic-subtext"/>
                 </VBox>
-                <Button onAction="#handleEditAddress" text="Edit" minWidth="60.0" styleClass="action-button" wrapText="true"/>
+                <Button onAction="#handleEditAddress" text="Edit" minWidth="-Infinity" styleClass="action-button"/>
             </HBox>
             <Separator />
             <Region VBox.vgrow="ALWAYS" />
