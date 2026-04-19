@@ -10,12 +10,8 @@
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="30.0" style="-fx-padding: 20 20 10 20;">
-            <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
-            <Label text="Select a Test Kit" textFill="#004D4F" wrapText="true">
-                <font>
-                    <Font name="System Bold" size="24.0"/>
-                </font>
-            </Label>
+            <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button" minWidth="-Infinity"/>
+            <Label text="Select a Test Kit" wrapText="true" styleClass="title-text"/>
         </HBox>
     </top>
 
@@ -28,33 +24,21 @@
 
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <VBox HBox.hgrow="ALWAYS">
-                    <Label fx:id="mainKitNameLabel" text="Loading..." textFill="BLACK">
-                        <font>
-                            <Font name="System Bold" size="18.0"/>
-                        </font>
-                    </Label>
-                    <Label fx:id="mainKitDescLabel" text="Fetching details..." textFill="#666666" wrapText="true"/>
+                    <Label fx:id="mainKitNameLabel" text="Loading..." styleClass="subtitle-text" wrapText="true"/>
+                    <Label fx:id="mainKitDescLabel" text="Fetching details..." wrapText="true" styleClass="article-body-text"/>
                 </VBox>
                 <Button fx:id="mainSelectButton" onAction="#handleMainKitSelect" text="Select" minWidth="85.0" styleClass="action-button"/>
             </HBox>
             <Separator />
-            <Button fx:id="otherKitsButton" onAction="#handleOtherKitsSelect" text="Other testing kits &gt;" maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="secondary-button">
-                <font>
-                    <Font size="16.0"/>
-                </font>
-            </Button>
+            <Button fx:id="otherKitsButton" onAction="#handleOtherKitsSelect" text="Other testing kits &gt;" maxWidth="Infinity" alignment="CENTER_LEFT" styleClass="secondary-button"/>
             <Separator />
             <HBox alignment="CENTER_LEFT" spacing="10.0">
                 <VBox HBox.hgrow="ALWAYS" spacing="5.0">
-                    <Label text="Delivery Address" textFill="#333333">
-                        <font>
-                            <Font name="System Bold" size="16.0"/>
-                        </font>
-                    </Label>
-                    <Label text="Default:" textFill="#666666"/>
-                    <Label fx:id="addressLabel" text="123 Brookgrove Road, Cooltown, England" textFill="#666666" wrapText="true"/>
+                    <Label text="Delivery Address" styleClass="subtitle-text" wrapText="true"/>
+                    <Label text="Default:" styleClass="article-body-text"/>
+                    <Label fx:id="addressLabel" text="123 Brookgrove Road, Cooltown, England" wrapText="true" styleClass="italic-subtext"/>
                 </VBox>
-                <Button onAction="#handleEditAddress" text="Edit" minWidth="60.0" styleClass="action-button"/>
+                <Button onAction="#handleEditAddress" text="Edit" minWidth="60.0" styleClass="action-button" wrapText="true"/>
             </HBox>
             <Separator />
             <Region VBox.vgrow="ALWAYS" />
