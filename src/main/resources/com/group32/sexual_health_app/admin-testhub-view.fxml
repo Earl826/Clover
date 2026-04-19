@@ -25,23 +25,14 @@
 
             <SearchBar/>
 
-            <Label text="Test Kit Orders">
-                <font>
-                    <Font name="System Bold" size="24.0"/>
-                </font>
-            </Label>
+            <Label text="Test Kit Orders" styleClass="title-text"/>
 
             <Button fx:id="createTestBtn" text="+ Create Test Kit" onAction="#onCreateTestClicked"
                     styleClass="action-button"/>
 
-            <Label fx:id="headerText" text="Incomplete tests" textFill="#666666">
-                <font>
-                    <Font name="System Bold" size="12.0"/>
-                </font>
-            </Label>
+            <Label fx:id="headerText" text="Incomplete tests" styleClass="subtitle-text"/>
 
-            <ListView fx:id="orderListView" VBox.vgrow="ALWAYS"
-                      style="-fx-background-color: transparent;"/>
+            <VBox fx:id="orderListContainer" spacing="2.0" VBox.vgrow="ALWAYS" />
         </VBox>
         </content></ScrollPane>
     </center>
