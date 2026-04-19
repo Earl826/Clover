@@ -106,3 +106,28 @@
 .label, .check-box, .radio-button {
     -fx-text-fill: #000000;
 }
+
+.title-text {
+    -fx-font-size: 2em;
+    -fx-font-weight: bold;
+}
+
+.subtitle-text {
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+}
+
+.italic-subtext {
+    -fx-font-size: 1.1em;
+    -fx-font-style: italic;
+    -fx-text-fill: #666666;
+}
+
+.massive-text {
+    -fx-font-size: 3em;
+    -fx-font-weight: bold;
+}
+
+.massive-subtext {
+    -fx-font-size: 1.5em;
+}
