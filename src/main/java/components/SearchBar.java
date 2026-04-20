@@ -34,6 +34,7 @@ public class SearchBar extends HBox {
         settingsIcon.setPreserveRatio(true);
         settingsIcon.getStyleClass().add("settings-icon");
         settingsIcon.setStyle("-fx-cursor: hand;");
+        settingsIcon.setPickOnBounds(true);
         settingsIcon.setOnMouseClicked(event -> goToSettings());
 
         TextField searchField = new TextField();
