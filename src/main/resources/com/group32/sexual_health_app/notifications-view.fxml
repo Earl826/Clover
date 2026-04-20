@@ -28,7 +28,7 @@
 
             <Label fx:id="emptyLabel" text=""
                    wrapText="true"
-                   style="-fx-text-fill: #666666;"/>
+                   styleClass = "article-body-text"/>
 
             <VBox fx:id="notificationsListContainer" spacing="10.0" VBox.vgrow="ALWAYS" />
         </VBox>
