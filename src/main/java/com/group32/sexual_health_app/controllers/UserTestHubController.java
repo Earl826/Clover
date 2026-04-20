@@ -78,19 +78,23 @@ public class UserTestHubController {
 
     private VBox createOrderDisplay(Order order, User currentUser) {
         VBox card = new VBox();
-        card.setStyle("-fx-background-color: #ffffff; -fx-background-radius: 10; -fx-border-color: #cccccc; -fx-border-radius: 10;");
+        card.getStyleClass().add("settings-card");
+        card.setStyle("-fx-border-color: #cccccc; -fx-border-width: 2; -fx-border-radius: 8;");
 
         VBox topSection = new VBox(10.0);
         topSection.setStyle("-fx-padding: 15;");
 
         String status = (order.getStatus() != null) ? order.getStatus().toString() : "Ordered";
         Label statusLabel = new Label("Status: " + status);
-        statusLabel.setStyle("-fx-text-fill: #00897b; -fx-font-weight: bold; -fx-font-size: 18px;");
+        statusLabel.getStyleClass().add("subtitle-text");
+        statusLabel.setWrapText(true);
+        statusLabel.setMinHeight(Region.USE_PREF_SIZE);
 
         String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
         Label addressLabel = new Label("Testing kit en route to:\n" + order.getAddress());
-        addressLabel.setStyle("-fx-text-fill: #333333; -fx-font-size: 15px;");
+        addressLabel.getStyleClass().add("article-body-text");
         addressLabel.setWrapText(true);
+        addressLabel.setMinHeight(Region.USE_PREF_SIZE);
         topSection.getChildren().addAll(statusLabel, addressLabel);
 
         Separator separator = new Separator();
@@ -98,6 +102,7 @@ public class UserTestHubController {
         HBox bottomSection = new HBox();
         bottomSection.setAlignment(Pos.CENTER_LEFT);
         bottomSection.setStyle("-fx-padding: 5 15 5 15;");
+        bottomSection.setSpacing(15.0);
 
         ImageView truckIcon = new ImageView();
         try {
@@ -114,7 +119,10 @@ public class UserTestHubController {
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
         Button detailsBtn = new Button("Tap for more details >");
-        detailsBtn.setStyle("-fx-background-color: transparent; -fx-text-fill: black; -fx-font-size: 14px; -fx-cursor: hand;");
+        detailsBtn.getStyleClass().add("secondary-button");
+        detailsBtn.setWrapText(true);
+        detailsBtn.setMinHeight(Region.USE_PREF_SIZE);
+        detailsBtn.setTextAlignment(javafx.scene.text.TextAlignment.CENTER);
         String kitName = (order.getKit() != null) ? order.getKit().getTestType() : "Custom Kit";
 
         detailsBtn.setOnAction(e -> {
