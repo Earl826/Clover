@@ -36,8 +36,8 @@
                     <Font name="System Bold" size="12.0" />
                 </font>
             </Label>
-            <TextArea promptText="Insert description here..." style="-fx-pref-height: 300;"
-                      fx:id="descField" VBox.vgrow="ALWAYS"/>
+            <TextArea promptText="Insert description here..."
+                      fx:id="descField" VBox.vgrow="ALWAYS" wrapText="true"/>
             <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
                 <Button mnemonicParsing="false" text="Publish" onAction="#onPublishButtonClick" styleClass="action-button"/>
             </HBox>

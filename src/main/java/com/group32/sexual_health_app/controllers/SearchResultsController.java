@@ -14,7 +14,9 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -24,14 +26,11 @@ import static javafx.collections.FXCollections.observableArrayList;
 
 public class SearchResultsController {
 
-    @FXML private ListView<String> articleListView;
-    @FXML private ListView<String> orderListView;
+    @FXML private VBox articleListContainer;
+    @FXML private VBox orderListContainer;
 
     private List<Article> allArticles;
     private List<Order> allOrders;
-
-    private ObservableList<String> filteredArticleTitles = observableArrayList();
-    private ObservableList<String> filteredOrderStrings = observableArrayList();
 
     @FXML
     public void initialize() {
@@ -56,41 +55,11 @@ public class SearchResultsController {
 
         updateSearchResults();
         SearchState.getInstance().searchQueryProperty().addListener((obs, old, val) -> updateSearchResults());
-
-        articleListView.setOnMouseClicked(event -> {
-            String selectedTitle = articleListView.getSelectionModel().getSelectedItem();
-            if (selectedTitle != null && allArticles != null) {
-                String realTitle = selectedTitle.replace(" (DRAFT)", "");
-                allArticles.stream().filter(a -> a.getTitle().equals(realTitle)).findFirst().ifPresent(this::openArticleView);
-            }
-        });
-
-        orderListView.setOnMouseClicked(event -> {
-            String selectedOrderString = orderListView.getSelectionModel().getSelectedItem();
-            if (selectedOrderString != null && allOrders != null) {
-                User clickUser = UserSession.getInstance().getUser();
-                boolean clickIsAdmin = clickUser != null && clickUser.isAdmin();
-                allOrders.stream()
-                        .filter(o -> {
-                            String matchString;
-                            if (clickIsAdmin) {
-                                matchString = "Order #" + o.getID() + " - Status: " + o.getStatus();
-                            } else {
-                                String kitName = (o.getKit() != null) ? o.getKit().getTestType() : "Custom Kit";
-                                String userAddress = clickUser.hasAddress() ? clickUser.getAddress() : "your saved address";
-                                matchString = kitName + " - Delivered to: " + o.getAddress();
-                            }
-                            return matchString.equals(selectedOrderString);
-                        })
-                        .findFirst()
-                        .ifPresent(this::openOrderExpandedView);
-            }
-        });
     }
 
     private void updateSearchResults() {
-        filteredArticleTitles.clear();
-        filteredOrderStrings.clear();
+        articleListContainer.getChildren().clear();
+        orderListContainer.getChildren().clear();
 
         String currentQuery = SearchState.getInstance().getSearchQuery();
 
@@ -100,37 +69,46 @@ public class SearchResultsController {
         if (allArticles != null) {
             allArticles.stream()
                     .filter(a -> (!a.isDraft() || isAdmin) && FuzzySearch.isMatch(currentQuery, a.getTitle()))
-                    .map(a -> a.getTitle() + (a.isDraft() ? " (DRAFT)" : ""))
-                    .forEach(filteredArticleTitles::add);
+                    .sorted((a1, a2) -> a1.getTitle().compareToIgnoreCase(a2.getTitle()))
+                    .forEach(a -> {
+                        String displayTitle = a.getTitle() + (a.isDraft() ? " (DRAFT)" : "");
+                        Label label = createListLabel(displayTitle);
+                        label.setOnMouseClicked(event -> openArticleView(a));
+                        articleListContainer.getChildren().add(label);
+                    });
         }
-        filteredArticleTitles.sort(null);
-        articleListView.setItems(filteredArticleTitles);
 
         if (allOrders != null) {
             allOrders.stream()
                     .filter(o -> {
-                        String orderString;
-                        if (isAdmin) {
-                            orderString = "Order #" + o.getID() + " - Status: " + o.getStatus();
-                        } else {
-                            String kitName = (o.getKit() != null) ? o.getKit().getTestType() : "Custom Kit";
-                            String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
-                            orderString = kitName + " - Delivered to: " + o.getAddress();
-                        }
+                        String orderString = getOrderDisplayString(o, isAdmin, currentUser);
                         return currentQuery == null || currentQuery.trim().isEmpty() || FuzzySearch.isMatch(currentQuery, orderString);
                     })
-                    .map(o -> {
-                        if (isAdmin) {
-                            return "Order #" + o.getID() + " - Status: " + o.getStatus();
-                        } else {
-                            String kitName = (o.getKit() != null) ? o.getKit().getTestType() : "Custom Kit";
-                            String userAddress = currentUser.hasAddress() ? currentUser.getAddress() : "your saved address";
-                            return kitName + " - Delivered to: " + o.getAddress();
-                        }
-                    })
-                    .forEach(filteredOrderStrings::add);
+                    .forEach(o -> {
+                        String displayString = getOrderDisplayString(o, isAdmin, currentUser);
+                        Label label = createListLabel(displayString);
+                        label.setOnMouseClicked(event -> openOrderExpandedView(o));
+                        orderListContainer.getChildren().add(label);
+                    });
         }
-        orderListView.setItems(filteredOrderStrings);
+    }
+
+    private String getOrderDisplayString(Order o, boolean isAdmin, User currentUser) {
+        if (isAdmin) {
+            return "Order #" + o.getID() + " - Status: " + o.getStatus();
+        } else {
+            String kitName = (o.getKit() != null) ? o.getKit().getTestType() : "Custom Kit";
+            return kitName + " - Delivered to: " + o.getAddress();
+        }
+    }
+
+    private Label createListLabel(String text) {
+        Label label = new Label(text);
+        label.setWrapText(true);
+        label.getStyleClass().add("list-cell");
+        label.setMaxWidth(Double.MAX_VALUE);
+        label.setStyle("-fx-padding: 10px; -fx-cursor: hand;");
+        return label;
     }
 
     private void openArticleView(Article article) {
@@ -146,7 +124,7 @@ public class SearchResultsController {
                 ((ArticleViewController) loader.getController()).setArticleData(article);
             }
 
-            ((Stage) articleListView.getScene().getWindow()).setScene(scene);
+            ((Stage) articleListContainer.getScene().getWindow()).setScene(scene);
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -164,12 +142,12 @@ public class SearchResultsController {
 
                 ((UpdateOrderController) loader.getController()).setOrderData(order);
 
-                ((Stage) orderListView.getScene().getWindow()).setScene(scene);
+                ((Stage) orderListContainer.getScene().getWindow()).setScene(scene);
             } else {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/group32/sexual_health_app/user-testhub-view.fxml"));
                 Scene scene = new Scene(loader.load(), 335, 720);
                 ThemeManager.applyTheme(scene);
-                ((Stage) orderListView.getScene().getWindow()).setScene(scene);
+                ((Stage) orderListContainer.getScene().getWindow()).setScene(scene);
 
                 String kitName = (order.getKit() != null) ? order.getKit().getTestType() : "Custom Kit";
                 String status = (order.getStatus() != null) ? order.getStatus().toString() : "Ordered";

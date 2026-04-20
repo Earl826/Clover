@@ -43,6 +43,26 @@
     -fx-cursor: hand;
 }
 
+.action-button:hover {
+    -fx-background-color: #00695c;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #d0d0d0;
+    -fx-cursor: hand;
+}
+
+.action-button:pressed {
+    -fx-background-color: #004d40;
+    -fx-translate-y: 2px;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #bdbdbd;
+    -fx-translate-y: 2px;
+}
+
 .danger-button {
     -fx-background-color: #d32f2f;
     -fx-text-fill: white;

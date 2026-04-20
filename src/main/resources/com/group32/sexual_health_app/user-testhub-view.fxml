@@ -12,7 +12,7 @@
 
     <center>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
-        <VBox alignment="TOP_CENTER" spacing="10.0">
+        <VBox alignment="TOP_CENTER" spacing="15.0">
             <padding>
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
@@ -20,30 +20,25 @@
             <SearchBar/>
 
             <HBox alignment="CENTER_LEFT">
-                <Label text="Testing Hub" textFill="BLACK">
-                    <font>
-                        <Font name="System Bold" size="26.0" />
-                    </font>
-                </Label>
+                <Label text="Testing Hub" styleClass="title-text" minHeight="-Infinity"/>
             </HBox>
 
-            <ScrollPane fitToWidth="true" styleClass="page-scroll" VBox.vgrow="ALWAYS">
-                <content>
-                    <VBox fx:id="ordersContainer" spacing="15.0" />
-                </content>
-            </ScrollPane>
+            <VBox fx:id="ordersContainer" spacing="15.0" VBox.vgrow="ALWAYS" />
 
-            <HBox alignment="CENTER" prefHeight="80.0" style="-fx-background-color: #00897b; -fx-background-radius: 10;">
-                <Button onAction="#openOrderKitPage" alignment="CENTER" contentDisplay="RIGHT" text="Order new kit         " maxWidth="Infinity" HBox.hgrow="ALWAYS" prefHeight="60.0" styleClass="action-button">
-                    <graphic>
-                        <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
-                            <image>
-                                <Image url="@images/add.png" />
-                            </image>
-                        </ImageView>
-                    </graphic>
-                </Button>
-            </HBox>
+
+            <Button onAction="#openOrderKitPage" alignment="CENTER" contentDisplay="RIGHT" text="Order new kit         " maxWidth="Infinity" prefHeight="60.0" styleClass="action-button">
+                <graphic>
+                    <ImageView fitHeight="28.0" fitWidth="28.0" pickOnBounds="true" preserveRatio="true">
+                        <image>
+                            <Image url="@images/add.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+                <VBox.margin>
+                    <Insets top="10.0"/>
+                </VBox.margin>
+            </Button>
+
 
         </VBox>
         </content></ScrollPane>
