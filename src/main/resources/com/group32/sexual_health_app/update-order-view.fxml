@@ -11,38 +11,25 @@
 
     <center>
         <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll"><content>
-        <VBox alignment="TOP_LEFT" spacing="50.0">
+        <VBox alignment="TOP_LEFT" spacing="25.0">
             <padding>
                 <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
             </padding>
 
-            <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
+            <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button" minWidth="-Infinity"/>
 
-            <Label wrapText="true" text="Update Order">
-                <font>
-                    <Font name="System Bold" size="22.0"/>
-                </font>
-            </Label>
+            <Label wrapText="true" text="Update Order" styleClass="title-text" minHeight="-Infinity"/>
 
-            <Label fx:id="infoLabel" textFill="#666666">
-                <font>
-                    <Font name="System Italic" size="18.0"/>
-                </font>
-            </Label>
+            <Label fx:id="infoLabel" styleClass="italic-subtext" wrapText="true" minHeight="-Infinity"/>
 
-            <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
-                <Label wrapText="true" text="Change Status">
-                    <font>
-                        <Font name="System Bold" size="18.0"/>
-                    </font>
-                </Label>
-
-                <ComboBox fx:id="statusChoices"/>
-            </HBox>
+            <FlowPane hgap = "10" vgap = "10" alignment="CENTER_LEFT">
+                <Label wrapText="true" text="Change Status" styleClass="subtitle-text" minWidth="-Infinity"/>
+                <ComboBox fx:id="statusChoices" minWidth="-Infinity"/>
+            </FlowPane>
 
             <TextField promptText="Enter result..." fx:id="resultField"/>
 
-            <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" alignment="CENTER">
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
                 <Button mnemonicParsing="false" text="Save" onAction="#onSaveButtonClick" styleClass="action-button"/>
             </HBox>
 
