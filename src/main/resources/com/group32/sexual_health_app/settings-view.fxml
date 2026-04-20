@@ -19,11 +19,7 @@
             <Insets top="20.0" left="15.0" right="15.0" bottom="20.0"/>
         </padding>
 
-        <Label text="Settings">
-            <font>
-                <Font name="System Bold" size="24.0"/>
-            </font>
-        </Label>
+        <Label text="Settings" styleClass="title-text"/>
 
         <VBox spacing="8"
               styleClass="settings-card">
@@ -32,21 +28,17 @@
                 <Insets top="14" right="14" bottom="14" left="14"/>
             </padding>
 
-            <Label text="Notifications">
-                <font>
-                    <Font name="System Bold" size="16"/>
-                </font>
-            </Label>
+            <Label text="Notifications" styleClass="subtitle-text"/>
 
             <CheckBox fx:id="notificationsEnabledCheckBox"
                     text="Enable reminders" wrapText="true"/>
 
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="Reminder time:"/>
-                <Spinner fx:id="hourSpinner" prefWidth="70"/>
-                <Label text=":"/>
-                <Spinner fx:id="minuteSpinner" prefWidth="70"/>
-            </HBox>
+            <FlowPane hgap = "10" vgap = "10" alignment="CENTER_LEFT">
+                <Label text="Reminder time:" minWidth="-Infinity"/>
+                <Spinner fx:id="hourSpinner" prefWidth="80"/>
+                <Label text=":" minWidth="-Infinity"/>
+                <Spinner fx:id="minuteSpinner" prefWidth="80"/>
+            </FlowPane>
 
             <CheckBox fx:id="hideSensitiveNotifsCheckBox"
                     text="Hide sensitive notification content" wrapText="true"/>
@@ -60,21 +52,17 @@
                 <Insets top="14" right="14" bottom="14" left="14"/>
             </padding>
 
-            <Label text="Privacy">
-                <font>
-                    <Font name="System Bold" size="16"/>
-                </font>
-            </Label>
+            <Label text="Privacy" styleClass="subtitle-text"/>
 
             <CheckBox fx:id="appLockCheckBox"
                     text="Enable app lock (PIN)" wrapText="true"/>
 
-            <HBox spacing="10" alignment="CENTER_LEFT">
-                <Label text="PIN:"/>
+            <FlowPane hgap = "10" vgap = "10" alignment="CENTER_LEFT">
+                <Label text="PIN:" minWidth="-Infinity"/>
                 <PasswordField fx:id="pinField"
                             prefWidth="140"
                              promptText="4 digits"/>
-            </HBox>
+            </FlowPane>
         </VBox>
             <VBox spacing="8"
                   styleClass="settings-card">
@@ -83,20 +71,16 @@
                     <Insets top="14" right="14" bottom="14" left="14"/>
                 </padding>
 
-                <Label text="Accessibility">
-                    <font>
-                        <Font name="System Bold" size="16"/>
-                    </font>
-                </Label>
+                <Label text="Accessibility" styleClass="subtitle-text"/>
 
                 <CheckBox fx:id="highContrastCheckBox"
                           text="Enable high contrast mode" wrapText="true"/>
 
-                <HBox spacing="10" alignment="CENTER_LEFT">
+                <FlowPane hgap = "10" vgap = "10" alignment="CENTER_LEFT">
                     <Label text="Font size:"/>
                     <ComboBox fx:id="fontSizeCombo"
-                              prefWidth="140"/>
-                </HBox>
+                              minWidth="-Infinity"/>
+                </FlowPane>
 
         </VBox>
 
