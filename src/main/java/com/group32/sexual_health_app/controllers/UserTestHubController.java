@@ -111,6 +111,7 @@ public class UserTestHubController {
             truckIcon.setFitHeight(40.0);
             truckIcon.setFitWidth(40.0);
             truckIcon.setPreserveRatio(true);
+            truckIcon.getStyleClass().add("settings-icon");
         } catch (Exception e) {
             System.out.println("Could not load truck icon.");
         }
