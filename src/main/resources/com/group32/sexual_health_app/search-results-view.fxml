@@ -6,28 +6,37 @@
 <?import components.SearchBar?>
 <?import com.group32.sexual_health_app.models.NavigationBar?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.control.ScrollPane?>
 
-<VBox alignment="TOP_CENTER" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="com.group32.sexual_health_app.controllers.SearchResultsController">
+<BorderPane prefHeight="720.0" prefWidth="335.0" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.group32.sexual_health_app.controllers.SearchResultsController">
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="page-scroll">
+            <content>
+                <VBox spacing="15" alignment="TOP_CENTER">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
 
-    <VBox spacing="15" VBox.vgrow="ALWAYS">
-        <padding>
-            <Insets top="20" right="20" bottom="15" left="20"/>
-        </padding>
+                    <SearchBar />
 
-        <SearchBar />
+                    <VBox spacing="5" VBox.vgrow="ALWAYS">
+                        <Label text="Knowledge Base" styleClass="subtitle-text"/>
+                        <VBox fx:id="articleListContainer" spacing="2.0" VBox.vgrow="ALWAYS"/>
+                    </VBox>
 
-        <VBox spacing="5" VBox.vgrow="ALWAYS" prefHeight="200">
-            <Label text="Knowledge Base" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
-            <ListView fx:id="articleListView" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10;"/>
-        </VBox>
+                    <VBox spacing="5" VBox.vgrow="ALWAYS">
+                        <Label text="Testing" styleClass="subtitle-text"/>
+                        <VBox fx:id="orderListContainer" spacing="2.0" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
 
-        <VBox spacing="5" VBox.vgrow="ALWAYS" prefHeight="200">
-            <Label text="Testing" style="-fx-font-weight: bold; -fx-font-size: 16;"/>
-            <ListView fx:id="orderListView" VBox.vgrow="ALWAYS" style="-fx-background-radius: 10;"/>
-        </VBox>
-    </VBox>
+    <bottom>
+        <NavigationBar/>
+    </bottom>
 
-    <NavigationBar maxWidth="Infinity" />
-
-</VBox>
+</BorderPane>
