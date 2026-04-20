@@ -24,6 +24,20 @@
     -fx-border-radius: 12;
 }
 
+.action-button:hover, .secondary-button:hover {
+    -fx-background-color: #ffff00;
+    -fx-text-fill: #000000;
+    -fx-border-color: #ffff00;
+    -fx-cursor: hand;
+}
+
+.action-button:pressed, .secondary-button:pressed {
+  -fx-background-color: #ffffff;
+  -fx-text-fill: #000000;
+  -fx-border-color: #ffffff;
+  -fx-translate-y: 2px;
+}
+
 /* override for navigation bar icons */
 .nav-button {
     -fx-effect: dropshadow(three-pass-box, #ffff00, 2, 1.0, 0, 0); /* yellow glow for dark icons */
