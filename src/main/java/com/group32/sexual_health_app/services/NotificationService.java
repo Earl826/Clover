@@ -13,9 +13,16 @@ import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.logging.Level;
 
+import javafx.application.Platform;
+import javafx.geometry.Pos;
+
+import org.controlsfx.control.Notifications;
+
 public class NotificationService extends BaseService {
 
     private static NotificationService instance;
+
+    private final List<Integer> seenNotificationIds = new ArrayList<>();
 
     public static NotificationService getInstance() {
         if (instance == null) {
@@ -40,7 +47,6 @@ public class NotificationService extends BaseService {
                     return new ArrayList<>();
                 });
     }
-
     public CompletableFuture<List<Notification>> getAllNotifications() {
 
         UserSession session = UserSession.getInstance();
@@ -51,21 +57,63 @@ public class NotificationService extends BaseService {
 
         UUID user_id = session.getUser().getUserId();
 
-        HttpRequest request = getBaseRequest("/notification?select=*&user_id=eq." + user_id + "&order=date.asc").GET().build();
+        HttpRequest request = getBaseRequest(
+                "/notification?select=*&user_id=eq." + user_id + "&order=date.asc"
+        ).GET().build();
+
         return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(response -> {
-                    if (response.statusCode() == 200) {
-                        Notification[] notificationArray = gson.fromJson(response.body(), Notification[].class);
-                        LOGGER.info("Retrieved notifications from DB: " + notificationArray.length);
-                        return Arrays.asList(notificationArray);
+
+                    if (response.statusCode() != 200) {
+                        LOGGER.warning("Failed to retrieve notifications: " + response.statusCode());
+                        return new ArrayList<Notification>();
                     }
-                    LOGGER.warning("Failed to retrieve notifications from DB: " + response.statusCode());
-                    return new ArrayList<Notification>();
-                }).exceptionally(ex -> {
+
+                    Notification[] notificationArray =
+                            gson.fromJson(response.body(), Notification[].class);
+
+                    List<Notification> result =
+                            new ArrayList<>(Arrays.asList(notificationArray));
+
+                    for (Notification n : result) {
+                        if (!seenNotificationIds.contains(n.getNotificationId())) {
+                            seenNotificationIds.add(n.getNotificationId());
+                            showPopup(n.getTitle(), n.getBody());
+                        }
+                    }
+
+                    return result;
+                })
+                .exceptionally(ex -> {
                     LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
-                    return new ArrayList<>();
+                    return new ArrayList<Notification>();
                 });
     }
+//    public CompletableFuture<List<Notification>> getAllNotifications() {
+//
+//        UserSession session = UserSession.getInstance();
+//        if (session == null || session.getUser() == null || session.getUser().isGuest()) {
+//            LOGGER.info("User is not logged in");
+//            return CompletableFuture.completedFuture(new ArrayList<>());
+//        }
+//
+//        UUID user_id = session.getUser().getUserId();
+//
+//        HttpRequest request = getBaseRequest("/notification?select=*&user_id=eq." + user_id + "&order=date.asc").GET().build();
+//        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+//                .thenApply(response -> {
+//                    if (response.statusCode() == 200) {
+//                        Notification[] notificationArray = gson.fromJson(response.body(), Notification[].class);
+//                        LOGGER.info("Retrieved notifications from DB: " + notificationArray.length);
+//                        return Arrays.asList(notificationArray);
+//                    }
+//                    LOGGER.warning("Failed to retrieve notifications from DB: " + response.statusCode());
+//                    return new ArrayList<Notification>();
+//                }).exceptionally(ex -> {
+//                    LOGGER.log(Level.SEVERE, ex.getMessage(), ex);
+//                    return new ArrayList<>();
+//                });
+//    }
 
 
     public CompletableFuture<Void> markAllAsRead(UUID userId) {
@@ -96,5 +144,16 @@ public class NotificationService extends BaseService {
                         LOGGER.warning("Failed to clear notifications: " + response.body());
                     }
                 });
+    }
+
+
+    private void showPopup(String title, String message) {
+        Platform.runLater(() -> {
+            Notifications.create()
+                    .title(title)
+                    .text(message)
+                    .position(Pos.TOP_RIGHT)
+                    .showInformation();
+        });
     }
 }

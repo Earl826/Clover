@@ -17,6 +17,9 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.UUID;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
 
 public class NotificationsController {
 
@@ -31,6 +34,12 @@ public class NotificationsController {
         settingsService = SettingsService.getInstance();
         notificationService = NotificationService.getInstance();
         loadNotifications();
+
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.seconds(5), e -> loadNotifications())
+        );
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
     }
 
     private void loadNotifications() {
