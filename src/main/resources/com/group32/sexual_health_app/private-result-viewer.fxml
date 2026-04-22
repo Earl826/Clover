@@ -36,6 +36,9 @@
 
                     <Button fx:id="revealButton" onAction="#toggleResult"
                         styleClass="action-button" text="Reveal Result" minHeight="-Infinity"/>
+
+
+                    <Button mnemonicParsing="false" text="View Order Label" onAction="#onLabelClick" styleClass="action-button"/>
                 </VBox>
             </content>
         </ScrollPane>
