@@ -12,6 +12,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.group32.sexual_health_app.controllers.AdminTestHubController"
             prefHeight="720.0" prefWidth="335.0">
@@ -27,8 +28,13 @@
 
             <Label text="Test Kit Orders" styleClass="title-text"/>
 
-            <Button fx:id="createTestBtn" text="+ Create Test Kit" onAction="#onCreateTestClicked"
-                    styleClass="action-button"/>
+            <HBox spacing="10.0" alignment="CENTER_LEFT">
+                <Button fx:id="createTestBtn" text="+ Create Test Kit" onAction="#onCreateTestClicked"
+                        styleClass="action-button"/>
+
+                <Button text="Scan QR Label" onAction="#onScanQrClicked"
+                        styleClass="action-button" style="-fx-background-color: #333333; -fx-text-fill: white;" />
+            </HBox>
 
             <Label fx:id="headerText" text="Incomplete tests" styleClass="subtitle-text"/>
 

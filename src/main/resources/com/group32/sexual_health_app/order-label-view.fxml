@@ -15,6 +15,8 @@
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
 
+    <Button text="← Back" onAction="#onBackClicked" styleClass="secondary-button"/>
+
     <VBox fx:id="printableLabel" alignment="CENTER" prefWidth="350.0" styleClass="printable-label-card">
         <padding>
             <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />

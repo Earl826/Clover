@@ -8,6 +8,9 @@ module com.group32.sexual_health_app {
     requires jdk.incubator.vector;
     requires com.google.zxing;
     requires org.controlsfx.controls;
+    requires webcam.capture;
+    requires com.google.zxing.javase;
+    requires javafx.swing;
 
 
     opens com.group32.sexual_health_app to javafx.fxml;

@@ -109,4 +109,23 @@ public class AdminTestHubController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    public void onScanQrClicked(javafx.event.ActionEvent actionEvent) {
+        try {
+            javafx.fxml.FXMLLoader fxmlLoader = new javafx.fxml.FXMLLoader(
+                    com.group32.sexual_health_app.SexualHealthApp.class.getResource("qr-scanner-view.fxml")
+            );
+            javafx.scene.Parent root = fxmlLoader.load();
+            javafx.scene.Scene scene = new javafx.scene.Scene(root, 335, 720);
+
+            com.group32.sexual_health_app.utils.ThemeManager.applyTheme(scene);
+
+            javafx.stage.Stage stage = (javafx.stage.Stage) createTestBtn.getScene().getWindow();
+            stage.setScene(scene);
+
+        } catch (java.io.IOException e) {
+            e.printStackTrace();
+        }
+    }
 }
