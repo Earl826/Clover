@@ -151,5 +151,25 @@ public class OrderService extends BaseService {
         }
     }
 
+    public CompletableFuture<Order> getOrderById(Integer orderId) {
+        HttpRequest request = getBaseRequest("/order_json_view?select=*&order_id=eq." + orderId).GET().build();
+
+        return client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
+                .thenApply(response -> {
+                    if (response.statusCode() == 200) {
+                        JsonArray jsonArray = gson.fromJson(response.body(), JsonArray.class);
+                        if (!jsonArray.isEmpty()) {
+                            JsonObject data = jsonArray.get(0).getAsJsonObject();
+                            JsonElement order_data = data.get("order_data");
+                            return gson.fromJson(order_data, Order.class);
+                        }
+                    }
+                    return null;
+                }).exceptionally(ex -> {
+                    LOGGER.log(Level.SEVERE, "Network error fetching order by ID", ex);
+                    return null;
+                });
+    }
+
 
 }
