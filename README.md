@@ -21,7 +21,9 @@ A privacy-first desktop application engineered to manage sensitive medical diagn
 
 ## Visuals
 <img width="229" height="454" alt="image" src="https://github.com/user-attachments/assets/61ae3818-d235-4f18-ae00-10510d077238" />
+
 <img width="332" height="751" alt="image" src="https://github.com/user-attachments/assets/0298778b-6cb7-4c83-b828-e49e1fe00114" />
+
 <img width="331" height="716" alt="image" src="https://github.com/user-attachments/assets/59269c95-a787-464b-bf57-35066c7a9192" />
 
 ## Installation & Setup
